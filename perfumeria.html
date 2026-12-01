@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfumería al 100%, Esencias Puras y Frascos Finos | Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <meta name="description" content="Laboratorio de Perfumería al 100%: fragancias personalizadas desde el 5% hasta el 100%, esencias puras, frascos finos, arte del layering y paquetes mayoristas." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="core-fito.js" onerror="var s=document.createElement('script');s.src='js/core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #18271e 0%, #0d1712 52%, #070d0a 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .perf-card {
+      background: linear-gradient(165deg, rgba(16, 30, 23, 0.94) 0%, rgba(10, 19, 15, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .perf-card:hover {
+      transform: translateY(-2px);
+      border-color: #d4af37;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CINTILLO PRELANZAMIENTO -->
+  <div id="fitoPrelaunchBanner" class="bg-[#082315] text-[#d4af37] text-center py-2 px-3 text-xs font-bold border-b border-[#d4af37]/30 sticky top-0 z-50">
+    Sitio en etapa de prelanzamiento / Catálogo informativo — Próximamente apertura oficial
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="bg-[#0d1712]/95 backdrop-blur border-b border-[#d4af37]/40 sticky top-[33px] z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-emerald-950/90 border border-[#d4af37]/50 flex items-center justify-center text-[#d4af37] hover:bg-emerald-900 transition" title="Volver al Portal Matriz">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-400 block">División Alta Perfumería • Del 5% al 100%</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Perfumería al 100% y Laboratorio</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="bg-black/60 border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-right">
+          <span class="text-[10px] text-gray-400 block">Tasa Oficial BCV</span>
+          <span id="headerBcvDisplay" class="text-xs font-extrabold text-emerald-400">Bs. 1.000,00 / $</span>
+        </div>
+
+        <button type="button" onclick="toggleCartDrawer(true)" class="relative bg-[#0f6b43] hover:bg-emerald-700 text-white font-bold px-3.5 py-2.5 rounded-xl border border-[#d4af37]/50 text-xs flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-cart-shopping text-[#d4af37]"></i>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="perfCartBadge" class="bg-[#d4af37] text-black font-extrabold px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN ENTRE DEPARTAMENTOS -->
+    <nav class="bg-black/50 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold"><i class="fa-solid fa-house mr-1 text-[#d4af37]"></i>Inicio</a>
+        <span class="px-3 py-1 rounded-lg bg-[#0f6b43] text-white font-extrabold border border-[#d4af37]/60 shadow">✨ Perfumería al 100%</span>
+        <a href="fitocosmetica.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🌿 Fitocosmética</a>
+        <a href="alimentos.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🍰 Alimentos y Postres</a>
+        <a href="multirrubro-fitocuotas.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🛍️ Variedades y Cuotas</a>
+        <a href="construccion-inmobiliaria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🏗️ Bienes Raíces y Obras (C.A.)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+
+    <!-- HERO Y VIDEO OFICIAL -->
+    <section class="rounded-2xl bg-gradient-to-br from-[#132a1e] via-[#0d1712] to-[#08100c] border border-[#d4af37]/40 p-5 sm:p-7 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-flex items-center gap-1.5 bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/40 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
+            <i class="fa-solid fa-flask"></i> Formulación Personalizada • 5% hasta 100% Puro
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Crea tu Perfume a Medida: Elige Fragancia, Envase y Concentración
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Preparamos tu fragancia favorita desde concentraciones ligeras (5% - 30%) hasta alta perfumería (70%) o esencia 100% pura, con fijador de larga duración y opción de feromonas.
+          </p>
+
+          <div id="advisorBannerBox" class="hidden bg-emerald-950/80 border border-emerald-400/40 rounded-xl px-3.5 py-2 text-xs text-emerald-200">
+            <i class="fa-solid fa-user-check mr-1 text-emerald-400"></i> Asesor Perfumista Asignado: <b id="advisorNameSpan"></b>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-black/70 border border-[#d4af37]/40 rounded-2xl p-2.5 shadow-lg">
+            <div class="flex items-center justify-between px-1 pb-2 text-[11px]">
+              <span class="font-bold text-[#d4af37]"><i class="fa-solid fa-circle-play mr-1"></i> Video Oficial • Perfumería y Layering</span>
+              <a id="ytPerfChannelBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:underline font-bold">
+                <i class="fa-brands fa-youtube mr-1"></i>YouTube
+              </a>
+            </div>
+            <div id="videoContainerPerfumeria" class="w-full aspect-video bg-black rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
+              <p class="text-xs text-gray-500 p-4 text-center">Cargando video de Perfumería...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURADOR DE PERFUME A MEDIDA -->
+    <section class="rounded-2xl bg-[#0d1712]/95 border-2 border-[#d4af37]/50 p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-[#d4af37] tracking-wider">Laboratorio Interactivo</span>
+          <h3 class="text-lg font-extrabold text-white">Configurador de Perfume Personalizado (Detal y Mayor)</h3>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" id="btnPerfRetail" onclick="setPerfWholesale(false)" class="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl">Al Detal</button>
+          <button type="button" id="btnPerfWholesale" onclick="setPerfWholesale(true)" class="bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">Mayorista (Mín. 12)</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">1. Esencia / Fragancia:</label>
+          <select id="cfgPerfumeSel" onchange="recalcCustomPerfume()" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2.5 text-white"></select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">2. Frasco / Capacidad:</label>
+          <select id="cfgBottleSel" onchange="recalcCustomPerfume()" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2.5 text-white"></select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">3. Concentración (% Esencia):</label>
+          <select id="cfgPuritySel" onchange="recalcCustomPerfume()" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2.5 text-white">
+            <option value="100">100% Esencia Pura (Sin diluir)</option>
+            <option value="70" selected>70% Alta Perfumería (Recomendado)</option>
+            <option value="50">50% Eau de Parfum Intenso</option>
+            <option value="30">30% Eau de Parfum Clásico</option>
+            <option value="15">15% Eau de Toilette</option>
+            <option value="5">5% Splash / Bruma Ligera</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">4. Cantidad de Unidades:</label>
+          <input type="number" id="cfgPerfQty" value="1" min="1" onchange="recalcCustomPerfume()" oninput="recalcCustomPerfume()" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+        </div>
+      </div>
+
+      <div class="bg-black/60 border border-white/10 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="text-xs space-y-1">
+          <p id="cfgFormulaBreakdown" class="text-gray-300">Selecciona esencia y frasco para calcular tu fórmula exacta.</p>
+          <p id="cfgWholesaleHint" class="hidden text-amber-300 text-[11px] font-bold"><i class="fa-solid fa-circle-info mr-1"></i>Tarifa mayorista activa (pedido mínimo sugerido: 12 perfumes combinables).</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <span class="text-[11px] text-gray-400 block">Total Estimado:</span>
+            <span id="cfgTotalUsd" class="text-xl font-extrabold text-[#d4af37]">$0.00</span>
+            <span id="cfgTotalBs" class="block text-xs text-emerald-400 font-bold">Bs. 0,00</span>
+          </div>
+          <button type="button" onclick="addConfiguredPerfumeToCart()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-4 py-3 rounded-xl text-xs border border-[#d4af37]/50 shadow-lg">
+            <i class="fa-solid fa-plus mr-1"></i> Agregar Fórmula
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE ESENCIAS DISPONIBLES POR GÉNERO -->
+    <section class="space-y-4">
+      <div class="bg-[#0d1712]/90 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-spray-can-sparkles text-[#d4af37] mr-2"></i>Carta Olfativa Disponible</h3>
+          <p class="text-xs text-gray-400">Explora nuestras esencias por género y selecciónalas directo en el configurador.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" onclick="setGenderFilter('ALL')" data-g="ALL" class="g-filter-btn bg-[#0f6b43] text-white font-bold px-3 py-1.5 rounded-xl">Todas</button>
+          <button type="button" onclick="setGenderFilter('Dama')" data-g="Dama" class="g-filter-btn bg-white/10 text-gray-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">👗 Dama</button>
+          <button type="button" onclick="setGenderFilter('Caballero')" data-g="Caballero" class="g-filter-btn bg-white/10 text-gray-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">👔 Caballero</button>
+          <button type="button" onclick="setGenderFilter('Unisex')" data-g="Unisex" class="g-filter-btn bg-white/10 text-gray-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">⚧️ Unisex</button>
+        </div>
+      </div>
+
+      <div id="perfumeCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="col-span-full text-center py-8 text-xs text-gray-400">Sincronizando carta olfativa...</div>
+      </div>
+    </section>
+
+    <!-- VITRINA DE FRASCOS FINOS E INSUMOS DE PERFUMERÍA -->
+    <section class="space-y-3">
+      <h3 class="text-base font-extrabold text-[#d4af37]"><i class="fa-solid fa-wine-bottle mr-2"></i>Frascos Finos y Envases Disponibles</h3>
+      <div id="bottlesCatalogGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+  </main>
+
+  <!-- DRAWER CARRITO COMPARTIDO -->
+  <div id="perfCartModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex justify-end">
+    <div class="bg-[#0d1712] border-l border-[#d4af37]/40 w-full max-w-md h-full flex flex-col p-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/15">
+        <h3 class="font-extrabold text-white text-base"><i class="fa-solid fa-basket-shopping text-[#d4af37] mr-2"></i>Tu Pedido Global</h3>
+        <button type="button" onclick="toggleCartDrawer(false)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-lg text-xs font-bold">Cerrar</button>
+      </div>
+      <div id="perfCartItemsList" class="flex-grow overflow-y-auto py-3 space-y-2 text-xs"></div>
+      <div class="pt-3 border-t border-white/15 space-y-3">
+        <div class="flex justify-between items-baseline text-xs">
+          <span class="text-gray-400">Total Referencial:</span>
+          <div class="text-right">
+            <span id="perfCartTotalUsd" class="text-lg font-extrabold text-[#d4af37]">$0.00</span>
+            <span id="perfCartTotalBs" class="block text-xs text-emerald-400 font-bold">Bs. 0,00</span>
+          </div>
+        </div>
+        <button type="button" onclick="FitoCore.checkoutCartWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-3 rounded-xl text-xs shadow-lg">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE FISCAL BLINDADO -->
+  <footer id="fitoFiscalFooter" class="bg-[#070d0a] border-t border-[#d4af37]/30 py-4 px-4 text-center text-xs text-gray-400 mt-8">
+    © Fitocosmética, Perfumes, Productos y Servicios al 100% — Ocumare del Tuy, Edo. Miranda, Venezuela.
+  </footer>
+
+  <script>
+    let currentGender = "ALL";
+    let perfWholesale = false;
+    let lastCalcData = null;
+
+    function toggleCartDrawer(open) {
+      const m = document.getElementById("perfCartModal");
+      if (m) m.classList.toggle("hidden", !open);
+    }
+
+    function setGenderFilter(g) {
+      currentGender = g;
+      document.querySelectorAll(".g-filter-btn").forEach(b => {
+        const active = b.getAttribute("data-g") === g;
+        b.className = active
+          ? "g-filter-btn bg-[#0f6b43] text-white font-bold px-3 py-1.5 rounded-xl"
+          : "g-filter-btn bg-white/10 text-gray-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl";
+      });
+      if (window.FitoCore) renderPerfumeriaView(FitoCore.getState(), FitoCore.getCart(), FitoCore.getAdvisor());
+    }
+
+    function setPerfWholesale(flag) {
+      perfWholesale = Boolean(flag);
+      document.getElementById("btnPerfRetail").className = !perfWholesale
+        ? "bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl"
+        : "bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl";
+      document.getElementById("btnPerfWholesale").className = perfWholesale
+        ? "bg-amber-600 text-white font-bold px-3 py-1.5 rounded-xl"
+        : "bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl";
+      const hint = document.getElementById("cfgWholesaleHint");
+      if (hint) hint.classList.toggle("hidden", !perfWholesale);
+      recalcCustomPerfume();
+    }
+
+    function selectPerfumeInBuilder(perfId) {
+      const sel = document.getElementById("cfgPerfumeSel");
+      if (sel) {
+        sel.value = String(perfId);
+        recalcCustomPerfume();
+        sel.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function recalcCustomPerfume() {
+      if (!window.FitoCore) return;
+      const state = FitoCore.getState();
+      const perfId = document.getElementById("cfgPerfumeSel")?.value;
+      const botId = document.getElementById("cfgBottleSel")?.value;
+      const purity = Number(document.getElementById("cfgPuritySel")?.value || 70);
+      const qty = Math.max(1, parseInt(document.getElementById("cfgPerfQty")?.value || 1, 10));
+
+      const perf = (state.perfumes || []).find(p => String(p.id) === String(perfId));
+      const bot = (state.bottles || []).find(b => String(b.id) === String(botId));
+      if (!perf || !bot) {
+        lastCalcData = null;
+        return;
+      }
+
+      const mlCap = Number(bot.ml) || 30;
+      const essenceMl = Number(((mlCap * purity) / 100).toFixed(2));
+      const costPerMl = Number(perf.rawCostPerMl) || ((Number(perf.costLot || perf.cost || 0)) / 1000) || 0.05;
+      const bottleCost = Number(bot.cost || bot.costUsdt || 0);
+      const rawUnitCost = (essenceMl * costPerMl) + bottleCost;
+
+      const priceInfo = FitoCore.calcDepartmentPrice(rawUnitCost, "Perfumería", perfWholesale, null);
+      const totalUsd = Number((priceInfo.usd * qty).toFixed(2));
+      const totalBs = Number((priceInfo.bs * qty).toFixed(2));
+
+      lastCalcData = {
+        perf,
+        bot,
+        purity,
+        essenceMl,
+        qty,
+        unitUsd: priceInfo.usd,
+        totalUsd,
+        totalBs
+      };
+
+      document.getElementById("cfgFormulaBreakdown").innerHTML =
+        `<b>${perf.name}</b> en frasco <b>${bot.name} (${mlCap} ml)</b> al <b>${purity}%</b> (${essenceMl} ml de esencia pura) • Unitario: <b>$${priceInfo.usd.toFixed(2)}</b>`;
+      document.getElementById("cfgTotalUsd").textContent = `$${totalUsd.toFixed(2)}`;
+      document.getElementById("cfgTotalBs").textContent = `Bs. ${FitoCore.formatBs(totalBs)}`;
+    }
+
+    function addConfiguredPerfumeToCart() {
+      if (!lastCalcData || !window.FitoCore) return alert("Selecciona una fragancia y un envase válido.");
+      FitoCore.addToCart({
+        kind: perfWholesale ? "MayoristaPerfume" : "PerfumePersonalizado",
+        refId: `${lastCalcData.perf.id}_${lastCalcData.bot.id}_${lastCalcData.purity}`,
+        name: `${lastCalcData.perf.name} (${lastCalcData.purity}%)`,
+        dept: "Perfumería",
+        detail: `${lastCalcData.qty}x ${lastCalcData.bot.name} (${lastCalcData.bot.ml}ml • ${perfWholesale ? "Mayor" : "Detal"})`,
+        qtyUnits: lastCalcData.qty,
+        unitUsd: lastCalcData.unitUsd
+      });
+      toggleCartDrawer(true);
+    }
+
+    function renderPerfumeriaView(state, cart, advisor) {
+      const cfg = state.config || {};
+      FitoCore.renderVideoBox("videoContainerPerfumeria", cfg.videoHome || cfg.videoLayering, "Video Oficial de Perfumería y Layering");
+
+      const ytBtn = document.getElementById("ytPerfChannelBtn");
+      if (ytBtn && cfg.socialLinks && cfg.socialLinks.youtube) ytBtn.href = cfg.socialLinks.youtube;
+
+      const advBox = document.getElementById("advisorBannerBox");
+      const advSpan = document.getElementById("advisorNameSpan");
+      if (advBox && advSpan) {
+        if (advisor && advisor.name) {
+          advSpan.textContent = advisor.name;
+          advBox.classList.remove("hidden");
+        } else {
+          advBox.classList.add("hidden");
+        }
+      }
+
+      const perfumes = (state.perfumes || []).filter(p => Number(p.stockMl ?? p.stock ?? 1) > 0);
+      const bottles = (state.bottles || []).filter(b => Number(b.stock ?? 1) > 0);
+
+      const pSel = document.getElementById("cfgPerfumeSel");
+      const bSel = document.getElementById("cfgBottleSel");
+      if (pSel) {
+        const prevP = pSel.value;
+        pSel.innerHTML = perfumes.map(p => `<option value="${p.id}">${p.name} [${p.gender || "Unisex"}]</option>`).join("");
+        if (perfumes.some(p => String(p.id) === prevP)) pSel.value = prevP;
+      }
+      if (bSel) {
+        const prevB = bSel.value;
+        bSel.innerHTML = bottles.map(b => `<option value="${b.id}">${b.name} (${b.ml} ml)</option>`).join("");
+        if (bottles.some(b => String(b.id) === prevB)) bSel.value = prevB;
+      }
+      recalcCustomPerfume();
+
+      // Render carta olfativa
+      const filteredPerf = perfumes.filter(p => {
+        if (currentGender === "ALL") return true;
+        return String(p.gender || "").toLowerCase().includes(currentGender.toLowerCase());
+      });
+
+      const pGrid = document.getElementById("perfumeCatalogGrid");
+      if (!filteredPerf.length) {
+        pGrid.innerHTML = `<p class="col-span-full text-center text-xs text-gray-400 py-6">No hay fragancias registradas en esta categoría.</p>`;
+      } else {
+        pGrid.innerHTML = filteredPerf.map(p => {
+          const imgHtml = p.img
+            ? `<img src="${p.img}" alt="${p.name}" class="w-full h-40 object-contain bg-black/70 rounded-xl mb-3 border border-white/10" loading="lazy" />`
+            : `<div class="w-full h-32 bg-black/50 rounded-xl mb-3 flex items-center justify-center border border-white/10 text-[#d4af37]/70 text-xs"><i class="fa-solid fa-spray-can-sparkles text-2xl mr-2"></i> Esencia Pura</div>`;
+          return `
+            <article class="perf-card rounded-2xl p-4 flex flex-col justify-between">
+              <div>
+                ${imgHtml}
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">${p.gender || "Unisex"}</span>
+                  <span class="text-[11px] text-gray-400">Stock: <b>${p.stockMl ?? p.stock ?? 0} ml</b></span>
+                </div>
+                <h4 class="font-extrabold text-white text-base">${p.name}</h4>
+                <p class="text-xs text-gray-300 mt-1">${p.notes || "Fragancia concentrada de alta fijación."}</p>
+              </div>
+              <button type="button" onclick="selectPerfumeInBuilder('${p.id}')" class="mt-4 w-full bg-[#0f6b43] hover:bg-emerald-700 text-white font-bold py-2 rounded-xl text-xs border border-[#d4af37]/40">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1 text-[#d4af37]"></i> Preparar este Perfume
+              </button>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Render frascos
+      const bGrid = document.getElementById("bottlesCatalogGrid");
+      if (bGrid) {
+        bGrid.innerHTML = bottles.map(b => {
+          const bPrice = FitoCore.calcDepartmentPrice(b.cost || b.costUsdt || 0, "Perfumería", false, b);
+          return `
+            <div class="bg-black/60 border border-white/10 rounded-xl p-3 text-xs space-y-1.5">
+              ${b.img ? `<img src="${b.img}" alt="${b.name}" class="w-full h-28 object-contain bg-black rounded-lg mb-2" loading="lazy" />` : ""}
+              <p class="font-bold text-white truncate">${b.name}</p>
+              <p class="text-[11px] text-gray-400">Capacidad: <b>${b.ml} ml</b> • Disp: ${b.stock}</p>
+              <p class="text-[#d4af37] font-extrabold">$${bPrice.usd.toFixed(2)} <span class="text-[10px] text-emerald-400 font-normal">(Bs. ${FitoCore.formatBs(bPrice.bs)})</span></p>
+            </div>
+          `;
+        }).join("") || `<p class="col-span-full text-xs text-gray-500">Sin frascos registrados.</p>`;
+      }
+
+      // Carrito compartido
+      const badge = document.getElementById("perfCartBadge");
+      if (badge) badge.textContent = cart.reduce((s, x) => s + (Number(x.qtyUnits) || 1), 0);
+
+      const listEl = document.getElementById("perfCartItemsList");
+      if (listEl) {
+        listEl.innerHTML = cart.length
+          ? cart.map((c, idx) => `
+              <div class="bg-black/60 border border-white/10 rounded-xl p-2.5 flex justify-between items-center gap-2">
+                <div>
+                  <span class="text-[10px] font-bold text-[#d4af37] uppercase">[${c.dept}]</span>
+                  <p class="font-bold text-white">${c.name}</p>
+                  <span class="text-[11px] text-gray-400">${c.detail} • $${Number(c.usd).toFixed(2)}</span>
+                </div>
+                <button type="button" onclick="FitoCore.removeFromCart(${idx})" class="bg-red-900/70 hover:bg-red-800 text-white px-2.5 py-1.5 rounded-lg text-[11px]">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            `).join("")
+          : `<p class="text-gray-500 text-center py-8">Tu carrito está vacío.</p>`;
+      }
+
+      const totUsd = cart.reduce((s, x) => s + (Number(x.usd) || 0), 0);
+      const totBs = cart.reduce((s, x) => s + (Number(x.bs) || 0), 0);
+      document.getElementById("perfCartTotalUsd").textContent = `$${totUsd.toFixed(2)}`;
+      document.getElementById("perfCartTotalBs").textContent = `Bs. ${FitoCore.formatBs(totBs)}`;
+    }
+
+    window.addEventListener("load", () => {
+      if (window.FitoCore) FitoCore.onStateReady(renderPerfumeriaView);
+    });
+  </script>
+</body>
+</html>
