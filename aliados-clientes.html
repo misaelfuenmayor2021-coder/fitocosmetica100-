@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Aliados Comerciales y Clientes | Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <meta name="description" content="Portal unificado de Aliados Comerciales Independientes por Comisiones y Consulta de Estado de Cuenta de Clientes." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0c1f38 0%, #091526 52%, #050b14 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .glass-box {
+      background: rgba(13, 28, 50, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CINTILLO PRELANZAMIENTO -->
+  <div id="fitoPrelaunchBanner" class="bg-[#04101e] text-[#d4af37] text-center py-2 px-3 text-xs font-bold border-b border-[#d4af37]/30 sticky top-0 z-50">
+    Sitio en etapa de prelanzamiento / Catálogo informativo — Próximamente apertura oficial
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="bg-[#091526]/95 backdrop-blur border-b border-[#d4af37]/40 sticky top-[33px] z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-sky-950/90 border border-[#d4af37]/50 flex items-center justify-center text-[#d4af37] hover:bg-sky-900 transition" title="Volver al Portal Matriz">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-extrabold text-[#d4af37] block">Ecosistema de Alianzas & Clientes</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Aliados Comerciales y Estado de Cuenta</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="bg-black/60 border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-right">
+          <span class="text-[10px] text-gray-400 block">Tasa Oficial BCV</span>
+          <span id="headerBcvDisplay" class="text-xs font-extrabold text-emerald-400">Bs. 1.000,00 / $</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-black/50 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold"><i class="fa-solid fa-house mr-1 text-[#d4af37]"></i>Inicio</a>
+        <a href="perfumeria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">✨ Perfumería al 100%</a>
+        <a href="fitocosmetica.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🌿 Fitocosmética</a>
+        <a href="alimentos.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🍰 Alimentos y Postres</a>
+        <a href="multirrubro-fitocuotas.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🛍️ Variedades y Cuotas</a>
+        <a href="construccion-inmobiliaria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🏗️ Bienes Raíces y Obras (C.A.)</a>
+        <span class="px-3 py-1 rounded-lg bg-sky-700 text-white font-extrabold shadow">🤝 Aliados y Clientes</span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+
+    <!-- SELECTOR DE VISTA: CLIENTES VS ALIADOS COMERCIALES -->
+    <div class="flex flex-wrap gap-2 bg-black/50 p-2 rounded-2xl border border-white/10">
+      <button type="button" id="tabBtnAliados" onclick="switchPortalMode('aliados')" class="flex-1 bg-[#d4af37] text-black font-extrabold py-2.5 px-4 rounded-xl text-xs shadow">
+        <i class="fa-solid fa-medal mr-1.5"></i> Red de Aliados Independientes por Comisiones
+      </button>
+      <button type="button" id="tabBtnClientes" onclick="switchPortalMode('clientes')" class="flex-1 bg-white/10 text-gray-200 hover:bg-white/20 font-bold py-2.5 px-4 rounded-xl text-xs">
+        <i class="fa-solid fa-file-invoice-dollar mr-1.5"></i> Consulta Estado de Cuenta (Clientes)
+      </button>
+    </div>
+
+    <!-- ==================== SECCIÓN A: ALIADOS COMERCIALES ==================== -->
+    <div id="sectionAliados" class="space-y-6">
+      <section class="glass-box rounded-2xl p-5 sm:p-7 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="inline-flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
+              <i class="fa-solid fa-handshake-angle"></i> Aliados Independientes por Comisiones • LOTTT Compliant
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              Genera Comisiones Mercantiles desde tu Teléfono o en Campo
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Únete como aliado comercial independiente sin horarios fijos ni subordinación laboral. Obtén tu enlace rastreador personalizado (<code class="text-[#d4af37]">?asesor=FITO-XXXX</code>) para comercializar Perfumería al 100%, Fitocosmética, Alimentos, FitoCuotas o intermediar activos de la Compañía Anónima.
+            </p>
+            <div class="bg-black/50 border border-amber-400/40 rounded-xl p-3 text-xs text-amber-200">
+              <i class="fa-solid fa-shield-halved mr-1 text-amber-400"></i> <strong>Compromiso de Alianza:</strong> Operamos estrictamente bajo comisiones mercantiles por cierres verificados y liquidados.
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-black/75 border border-[#d4af37]/40 rounded-2xl p-2.5 shadow-lg">
+              <div class="flex items-center justify-between px-1 pb-2 text-[11px]">
+                <span class="font-bold text-[#d4af37]"><i class="fa-solid fa-circle-play mr-1"></i> Inducción Aliados Independientes</span>
+              </div>
+              <div id="videoContainerSales" class="w-full aspect-video bg-black rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
+                <p class="text-xs text-gray-500 p-4 text-center">Cargando video de inducción...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCESO RÁPIDO A ENLACE DE ALIADO EXISTENTE -->
+      <section class="glass-box rounded-2xl p-5 space-y-3">
+        <h3 class="text-base font-extrabold text-[#d4af37]"><i class="fa-solid fa-link mr-2"></i>¿Ya tienes Código de Aliado? Genera tu Enlace de Tienda</h3>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <input type="text" id="myAdvisorCodeInput" placeholder="Escribe tu código (Ej. FITO-4821)" class="flex-grow bg-black/70 border border-white/20 rounded-xl px-3.5 py-2.5 text-white uppercase" />
+          <button type="button" onclick="generateMyStoreLinks()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl">
+            Generar Mis Enlaces
+          </button>
+        </div>
+        <div id="generatedLinksBox" class="hidden bg-black/60 border border-emerald-500/40 rounded-xl p-3.5 space-y-2 text-xs"></div>
+      </section>
+
+      <!-- FORMULARIO DE POSTULACIÓN DE NUEVO ALIADO -->
+      <section class="glass-box rounded-2xl p-5 sm:p-7 space-y-4">
+        <h3 class="text-lg font-extrabold text-white"><i class="fa-solid fa-file-signature text-[#d4af37] mr-2"></i>Registro de Nueva Alianza Comercial</h3>
+        <form id="newAllyForm" onsubmit="submitNewAlly(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <label class="block font-bold text-slate-200 mb-1">Modalidad de Alianza *</label>
+            <select id="allyRole" required class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white">
+              <option value="ventas_web">💻 Comisionista de Ventas Web (1% a 3%+ y Estrella)</option>
+              <option value="fitocuotas">💳 Aliado de Fitocuotas y Crédito</option>
+              <option value="cobranzas">💰 Agente Independiente de Cobranzas (Hasta 20%)</option>
+              <option value="campo_patio">🚶 Comisionista de Campo / Punto Libre</option>
+              <option value="bienes_raices">🏠 Corredor Aliado Bienes Raíces y Autos (C.A.)</option>
+              <option value="captador_embajador">📣 Captador de Proveedores / Freelancer Digital</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-slate-200 mb-1">Nombres y Apellidos Completos *</label>
+            <input type="text" id="allyName" required placeholder="Ej. Carlos Alberto Mendoza" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-200 mb-1">Cédula de Identidad *</label>
+            <input type="text" id="allyCedula" required placeholder="Ej. V-20123456" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-slate-200 mb-1">WhatsApp Principal (con código país) *</label>
+            <input type="tel" id="allyWa" required placeholder="Ej. 584121234567" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-200 mb-1">Ubicación y Herramientas Disponibles *</label>
+            <input type="text" id="allyTools" required placeholder="Ej. Ocumare del Tuy — Teléfono inteligente propio e internet estable" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block font-bold text-slate-200 mb-1">Firma Digital de Aceptación (Nombre y Cédula) *</label>
+            <input type="text" id="allySign" required placeholder="Declaro que opero como aliado mercantil independiente bajo comisiones por resultados" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" id="btnSubmitAlly" class="w-full bg-[#d4af37] hover:bg-amber-400 text-black font-extrabold py-3 rounded-xl text-xs shadow-lg">
+              🚀 Enviar Solicitud de Alianza Comercial
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- ==================== SECCIÓN B: ESTADO DE CUENTA DE CLIENTES ==================== -->
+    <div id="sectionClientes" class="hidden space-y-6">
+      <section class="glass-box rounded-2xl p-5 sm:p-7 space-y-4">
+        <span class="text-[10px] font-extrabold uppercase text-emerald-400">Transparencia y Control</span>
+        <h2 class="text-xl font-extrabold text-white">Consulta tu Estado de Cuenta y Cuotas FitoCuotas</h2>
+        <p class="text-xs text-slate-300">Ingresa tu código de cliente, cédula o teléfono registrado para verificar tu saldo pendiente, cuotas abonadas y reportar pagos.</p>
+
+        <div class="flex flex-wrap gap-2 text-xs">
+          <input type="text" id="clientLookupInput" placeholder="Ej. V-12345678 o 04121234567" class="flex-grow bg-black/70 border border-white/20 rounded-xl px-3.5 py-2.5 text-white" />
+          <button type="button" onclick="lookupClientAccount()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl">
+            <i class="fa-solid fa-magnifying-glass mr-1"></i> Consultar Saldo
+          </button>
+        </div>
+
+        <div id="clientAccountResultBox" class="space-y-3"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- PIE FISCAL BLINDADO -->
+  <footer id="fitoFiscalFooter" class="bg-[#050b14] border-t border-[#d4af37]/30 py-4 px-4 text-center text-xs text-gray-400 mt-8">
+    © Fitocosmética, Perfumes, Productos y Servicios al 100% — Ocumare del Tuy, Edo. Miranda, Venezuela.
+  </footer>
+
+  <script>
+    function switchPortalMode(mode) {
+      const isAliados = mode === "aliados";
+      document.getElementById("sectionAliados").classList.toggle("hidden", !isAliados);
+      document.getElementById("sectionClientes").classList.toggle("hidden", isAliados);
+      if (window.FitoCore && !isAliados) FitoCore.silenceAllMedia();
+      document.getElementById("tabBtnAliados").className = isAliados
+        ? "flex-1 bg-[#d4af37] text-black font-extrabold py-2.5 px-4 rounded-xl text-xs shadow"
+        : "flex-1 bg-white/10 text-gray-200 hover:bg-white/20 font-bold py-2.5 px-4 rounded-xl text-xs";
+      document.getElementById("tabBtnClientes").className = !isAliados
+        ? "flex-1 bg-[#d4af37] text-black font-extrabold py-2.5 px-4 rounded-xl text-xs shadow"
+        : "flex-1 bg-white/10 text-gray-200 hover:bg-white/20 font-bold py-2.5 px-4 rounded-xl text-xs";
+    }
+
+    function generateMyStoreLinks() {
+      const code = (document.getElementById("myAdvisorCodeInput")?.value || "").trim().toUpperCase();
+      if (!code) return alert("Escribe tu código de aliado.");
+      const base = window.location.origin + window.location.pathname.replace("aliados-clientes.html", "");
+      const pages = [
+        { label: "Portal Principal", file: "index.html" },
+        { label: "Perfumería al 100%", file: "perfumeria.html" },
+        { label: "Fitocosmética", file: "fitocosmetica.html" },
+        { label: "Alimentos y Postres", file: "alimentos.html" },
+        { label: "Variedades y Cuotas", file: "multirrubro-fitocuotas.html" },
+        { label: "Bienes Raíces y Obras (C.A.)", file: "construccion-inmobiliaria.html" }
+      ];
+      const box = document.getElementById("generatedLinksBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `<p class="font-bold text-emerald-300 mb-2">Tus enlaces personales con atribución automática (${code}):</p>` +
+        pages.map(p => {
+          const url = `${base}${p.file}?asesor=${encodeURIComponent(code)}`;
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-black/50 p-2 rounded-lg border border-white/10">
+              <span class="font-bold text-white">${p.label}</span>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="navigator.clipboard.writeText('${url}'); alert('Enlace copiado');" class="bg-white/15 hover:bg-white/25 text-[#d4af37] px-2.5 py-1 rounded font-bold">Copiar</button>
+                <a href="https://wa.me/?text=${encodeURIComponent('Explora nuestro catálogo de ' + p.label + ': ' + url)}" target="_blank" class="bg-[#25D366] text-black px-2.5 py-1 rounded font-bold">WhatsApp</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function submitNewAlly(ev) {
+      ev.preventDefault();
+      if (!window.firebase || !firebase.database) return alert("Conectando con servidor...");
+      const btn = document.getElementById("btnSubmitAlly");
+      btn.disabled = true;
+
+      const cargo = document.getElementById("allyRole").value;
+      const nombre = document.getElementById("allyName").value.trim();
+      const cedula = document.getElementById("allyCedula").value.trim();
+      const whatsapp = document.getElementById("allyWa").value.replace(/\D/g, "");
+      const tools = document.getElementById("allyTools").value.trim();
+      const firma = document.getElementById("allySign").value.trim();
+
+      const newRef = firebase.database().ref("buzon_aspirantes_trabajo").push();
+      newRef.set({
+        id: newRef.key,
+        cargo,
+        cargoNombre: cargo,
+        nombre,
+        cedula,
+        whatsapp,
+        direccion: tools,
+        herramientas: [tools],
+        firma,
+        fechaPostulacion: Date.now(),
+        estado: "pendiente"
+      }).then(() => {
+        alert("✅ Solicitud de alianza registrada. La dirección comercial validará tus datos y te asignará tu código por WhatsApp.");
+        document.getElementById("newAllyForm").reset();
+      }).catch(err => alert("Error: " + err.message))
+        .finally(() => { btn.disabled = false; });
+    }
+
+    function lookupClientAccount() {
+      const q = (document.getElementById("clientLookupInput")?.value || "").trim().toLowerCase();
+      const box = document.getElementById("clientAccountResultBox");
+      if (!q || !window.FitoCore) return;
+      const state = FitoCore.getState();
+
+      const cliRegular = (state.clients || []).find(c =>
+        String(c.id || "").toLowerCase() === q ||
+        String(c.cedula || "").toLowerCase().includes(q) ||
+        String(c.phone || "").toLowerCase().includes(q) ||
+        String(c.name || "").toLowerCase().includes(q)
+      );
+
+      const cliFc = (state.fitocuotasClients || []).find(c =>
+        String(c.id || "").toLowerCase() === q ||
+        String(c.cedula || "").toLowerCase().includes(q) ||
+        String(c.phone || "").toLowerCase().includes(q) ||
+        String(c.name || "").toLowerCase().includes(q)
+      );
+
+      if (!cliRegular && !cliFc) {
+        box.innerHTML = `<div class="bg-amber-950/60 border border-amber-500/40 rounded-xl p-4 text-xs text-amber-200">No se encontró un estado de cuenta con ese dato. Verifica tu cédula o teléfono o consulta por WhatsApp.</div>`;
+        return;
+      }
+
+      let html = "";
+      if (cliRegular) {
+        html += `
+          <div class="bg-black/60 border border-emerald-500/40 rounded-xl p-4 text-xs space-y-2">
+            <div class="flex justify-between items-center">
+              <strong class="text-white text-sm">${cliRegular.name}</strong>
+              <span class="bg-emerald-900 text-emerald-200 px-2.5 py-0.5 rounded-full font-bold">Cuenta Comercial</span>
+            </div>
+            <p class="text-slate-300">Saldo Pendiente Actual: <b class="text-[#d4af37] text-base">$${Number(cliRegular.balance || 0).toFixed(2)}</b></p>
+          </div>
+        `;
+      }
+      if (cliFc) {
+        html += `
+          <div class="bg-black/60 border border-[#d4af37]/50 rounded-xl p-4 text-xs space-y-2">
+            <div class="flex justify-between items-center">
+              <strong class="text-white text-sm">${cliFc.name} — ${cliFc.planName || "Plan FitoCuotas"}</strong>
+              <span class="bg-amber-900 text-amber-200 px-2.5 py-0.5 rounded-full font-bold">Apartado FitoCuotas</span>
+            </div>
+            <p class="text-slate-300">Cuotas Pagadas: <b>${cliFc.paidInstallments || 0} / ${cliFc.totalInstallments || 0}</b> • Abonado: <b class="text-emerald-400">$${Number(cliFc.paidUsd || 0).toFixed(2)}</b></p>
+          </div>
+        `;
+      }
+      box.innerHTML = html;
+    }
+
+    window.addEventListener("load", () => {
+      const params = new URLSearchParams(window.location.search);
+      const verCuenta = params.get("ver_cuenta");
+      const rolParam = params.get("rol");
+      if (rolParam) {
+        const roleSel = document.getElementById("allyRole");
+        if (roleSel) roleSel.value = rolParam;
+      }
+      if (verCuenta) {
+        switchPortalMode("clientes");
+        document.getElementById("clientLookupInput").value = verCuenta;
+      }
+      if (window.FitoCore) {
+        FitoCore.onStateReady((state) => {
+          FitoCore.renderVideoBox("videoContainerSales", (state.config && state.config.videoSales) || "", "Video de Inducción: Aliados Independientes por Comisiones");
+          if (verCuenta) lookupClientAccount();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
