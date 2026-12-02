@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Consola Gerencial Privada | Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='js/core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body { background: #070d0a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- PANTALLA DE BLOQUEO -->
+  <div id="masterAuthGate" class="fixed inset-0 bg-[#050a08] z-50 flex items-center justify-center p-4">
+    <div class="bg-[#0d1712] border-2 border-[#d4af37]/60 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <span class="inline-block bg-[#d4af37]/20 text-[#d4af37] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Seguridad Cero Exposición</span>
+        <h1 class="text-xl font-extrabold text-white">Consola Gerencial Privada</h1>
+        <p class="text-xs text-gray-400">Validación criptográfica SHA-256 contra Firebase.</p>
+      </div>
+
+      <div id="firstTimeSetupBox" class="hidden bg-amber-950/70 border border-amber-400/50 rounded-xl p-3 text-xs text-amber-200">
+        <i class="fa-solid fa-key mr-1"></i> <b>Primera Configuración Detectada:</b> Escribe tu nueva clave maestra abajo para registrarla encriptada en Firebase.
+      </div>
+
+      <form onsubmit="verifyMasterGate(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">Clave Maestra Gerencial:</label>
+          <input type="password" id="masterPassInput" required autocomplete="current-password" placeholder="••••••••" class="w-full bg-black border border-white/25 rounded-xl px-3.5 py-3 text-white text-center text-base tracking-widest" />
+        </div>
+        <button type="submit" id="btnUnlockMaster" class="w-full bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl border border-[#d4af37]/50">
+          <i class="fa-solid fa-lock-open mr-1.5"></i> Desbloquear Sistema Central
+        </button>
+      </form>
+      <div class="text-center">
+        <a href="index.html" class="text-[11px] text-gray-400 hover:text-white underline">← Volver a la tienda pública</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL PRINCIPAL DESBLOQUEADO -->
+  <div id="masterWorkspace" class="hidden flex-col min-h-screen">
+    <header class="bg-[#0d1712] border-b border-[#d4af37]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-40">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase text-[#d4af37]">Control Maestro Operacional</span>
+        <h2 class="text-base font-extrabold text-white">Fitocosmética, Perfumes, Productos y Servicios al 100%</h2>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <a href="operaciones.html" target="_blank" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold">Oficina Aliados</a>
+        <a href="index.html" target="_blank" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg font-bold">Ver Portal</a>
+        <button type="button" onclick="logoutMaster()" class="bg-red-900/80 hover:bg-red-800 text-white px-3 py-1.5 rounded-lg font-bold">Bloquear</button>
+      </div>
+    </header>
+
+    <!-- PESTAÑAS DEL CEREBRO CENTRAL -->
+    <nav class="bg-black/70 border-b border-white/10 px-4 py-2 flex gap-2 overflow-x-auto text-xs whitespace-nowrap">
+      <button type="button" onclick="showBrainTab('config')" data-btab="config" class="btab-btn bg-[#d4af37] text-black font-extrabold px-3 py-1.5 rounded-lg">1. Tasas, Fiscal y Videos</button>
+      <button type="button" onclick="showBrainTab('calle')" data-btab="calle" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">2. Control de Calle, Cobradores y FitoCuotas</button>
+      <button type="button" onclick="showBrainTab('inventario')" data-btab="inventario" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">3. Inventario y Precios</button>
+      <button type="button" onclick="showBrainTab('proveedores')" data-btab="proveedores" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">4. Buzón Proveedores y Aliados</button>
+      <button type="button" onclick="showBrainTab('construccion')" data-btab="construccion" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">5. Bienes Raíces y Obras (C.A.)</button>
+      <button type="button" onclick="showBrainTab('llaves')" data-btab="llaves" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">6. Llaves Operativas (7 Áreas)</button>
+    </nav>
+
+    <main class="max-w-6xl mx-auto w-full p-4 flex-grow space-y-6 text-xs">
+
+      <!-- TAB 1: CONFIGURACIÓN BCV, BLINDAJE FISCAL Y VIDEOS -->
+      <section id="btab-config" class="btab-panel space-y-5">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-[#d4af37]">💱 Tasas Cambiarias y Blindaje Fiscal (SENIAT)</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-building-columns"></i> Consultar Portal Oficial BCV ↗
+              </a>
+              <button type="button" id="btnSyncBcvAuto" onclick="triggerAutoBcvFetch()" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg border border-emerald-400/40 flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate"></i> Sincronizar Tasa BCV Automática
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-gray-300 font-bold">Tasa Oficial BCV (Bs/$):</label>
+                <span id="bcvLastSyncBadge" class="text-[10px] text-emerald-400 font-semibold">Manual / En línea</span>
+              </div>
+              <input type="number" step="0.01" id="mBcvRate" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+              <label class="flex items-center gap-1.5 mt-1.5 cursor-pointer text-[11px] text-gray-300">
+                <input type="checkbox" id="mAutoBcvEnabled" class="accent-emerald-500" checked /> Actualizar tasa BCV automáticamente al abrir el sistema
+              </label>
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Tasa Reposición USDT (Bs/$):</label>
+              <input type="number" step="0.01" id="mUsdtRate" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">WhatsApp Central de Ventas:</label>
+              <input type="text" id="mSalesWa" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+            </div>
+          </div>
+
+          <div class="bg-black/50 border border-amber-500/30 rounded-xl p-4 space-y-3">
+            <h4 class="font-bold text-amber-300"><i class="fa-solid fa-shield-halved mr-1"></i> Control de Exposición de RIF y Prelanzamiento</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-gray-300 font-bold mb-1">Razón Social Comercial:</label>
+                <input type="text" id="mRazonSocial" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              </div>
+              <div>
+                <label class="block text-gray-300 font-bold mb-1">RIF Comercial (Oculto mientras no actives el check):</label>
+                <input type="text" id="mRifComercial" placeholder="Dejar vacío o en reserva hasta declarar" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer text-white font-bold">
+                <input type="checkbox" id="mModoPrelanzamiento" class="accent-[#d4af37]" /> Mostrar cintillo de Prelanzamiento en todas las páginas
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-amber-300 font-bold">
+                <input type="checkbox" id="mMostrarRifPublico" class="accent-amber-500" /> Hacer visible el RIF en pies de página públicos
+              </label>
+            </div>
+          </div>
+
+          <!-- SIMULADOR DE SEPARACIÓN CONTABLE PROVEEDORES / SENIAT -->
+          <div class="bg-black/60 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+            <h4 class="font-bold text-emerald-300">⚖️ Calculadora de Separación Contable (Capital Terceros vs Utilidad Gravable SENIAT)</h4>
+            <p class="text-gray-400">Calcula cuánto corresponde al proveedor dueño del bien (no gravable para ti) y cuál es tu utilidad neta real tras descontar la comisión del aliado.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input type="number" step="0.01" id="simVentaUsd" placeholder="Precio Venta Cliente ($)" oninput="calcSeniatPreview()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <input type="number" step="0.01" id="simProvUsd" placeholder="Capital Proveedor ($)" oninput="calcSeniatPreview()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <input type="number" step="1" id="simComPct" value="20" placeholder="% Comisión Aliado" oninput="calcSeniatPreview()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <div id="simSeniatResult" class="bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-2 text-[11px] text-emerald-200 flex items-center">
+                Ingresa montos para ver desglose...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-[#d4af37]">🎬 Videos Informativos Editables por Módulo</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Principal / Perfumería (`videoHome`):</label>
+              <input type="url" id="mVidHome" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-[#d4af37] font-bold mb-1">✨ Video Arte del Layering (`videoLayering`):</label>
+              <input type="url" id="mVidLayering" placeholder="URL Video Oficial Layering (YouTube / Shorts / MP4)" class="w-full bg-black border border-[#d4af37]/50 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Fitocosmética (`videoFitocosmetica`):</label>
+              <input type="url" id="mVidFito" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Alimentos y Postres (`videoAlimentos`):</label>
+              <input type="url" id="mVidAlimentos" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Variedades y FitoCuotas (`videoCatalogos`):</label>
+              <input type="url" id="mVidCatalogos" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Bienes Raíces y Obras C.A. (`videoConstruccionInmob`):</label>
+              <input type="url" id="mVidConstruccion" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-purple-300 font-bold mb-1">🚀 Video Agencia Digital & Impulso IA (`videoAgencia` — TikTok / YouTube / MP4):</label>
+              <input type="url" id="mVidAgencia" placeholder="URL Video Muestra Agencia Digital (TikTok / YouTube / Shorts / MP4)" class="w-full bg-black border border-purple-500/40 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-emerald-300 font-bold mb-1">🤝 Video Inducción Aliados Independientes por Comisiones (`videoSales`):</label>
+              <input type="url" id="mVidSales" placeholder="URL Video Capacitación y Comisiones 20% (Aparece en Aliados y Oficina Digital)" class="w-full bg-black border border-emerald-500/40 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <button type="button" onclick="saveMasterConfig()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl border border-[#d4af37]/50">
+            💾 Guardar y Sincronizar en Todo el Ecosistema
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONTROL DE CALLE, TRABAJADORES INDEPENDIENTES MULTI-ROL Y FITOCUOTAS -->
+      <section id="btab-calle" class="btab-panel hidden space-y-5">
+        <!-- CREACIÓN DIRECTA DE ALIADO INDEPENDIENTE MULTI-ROL -->
+        <div class="bg-[#0d1712] border border-[#d4af37]/40 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-[#d4af37]">🤝 Crear Trabajador Independiente por Comisiones (Multi-Rol)</h3>
+              <p class="text-gray-400">Genera su código personal y enlace de sesión aislada. Puedes activar 1 o los 4 roles para la misma persona.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Nombre Completo *</label>
+              <input type="text" id="newIndNombre" placeholder="Ej. Luis Ramírez" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">WhatsApp (58...) *</label>
+              <input type="tel" id="newIndWa" placeholder="Ej. 584121234567" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Zona / Ruta *</label>
+              <input type="text" id="newIndZona" placeholder="Ej. Ocumare / Ciudad Bolívar" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">% Comisión</label>
+              <input type="number" id="newIndComPct" value="20" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4 bg-black/50 p-3 rounded-xl border border-white/10">
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-white">
+              <input type="checkbox" id="roleVentas" checked class="accent-[#d4af37]" /> 💻 Ventas Web y Catálogos
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-emerald-300">
+              <input type="checkbox" id="roleCobranzas" checked class="accent-emerald-500" /> 💵 Cobranzas en Calle
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-amber-300">
+              <input type="checkbox" id="roleFitocuotas" checked class="accent-amber-500" /> 💳 Ejecutivo FitoCuotas
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-sky-300">
+              <input type="checkbox" id="roleInmob" class="accent-sky-500" /> 🏗️ Agente Inmobiliario (C.A.)
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-purple-300">
+              <input type="checkbox" id="roleAgenciaIA" class="accent-purple-500" /> 🚀 Especialista Agencia IA / Web
+            </label>
+          </div>
+
+          <button type="button" onclick="createDirectIndependentAlly()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl border border-[#d4af37]/50">
+            🚀 Generar Código y Ventana Aislada de Aliado
+          </button>
+
+          <div id="activeAlliesList" class="space-y-2 pt-2"></div>
+        </div>
+
+        <!-- BASE DE DATOS MAESTRA DE CLIENTES EN CALLE Y REASIGNACIÓN -->
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-300">📋 Base de Datos Maestra de Clientes en Calle & FitoCuotas</h3>
+              <p class="text-gray-400">Supervisa todos los clientes registrados por tus cobradores, cobra directo por WhatsApp o reasigna cualquier cliente a otro cobrador con un clic.</p>
+            </div>
+          </div>
+          <div id="masterClientsStreetList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: INVENTARIO RÁPIDO -->
+      <section id="btab-inventario" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#d4af37]">📦 Agregar Producto Rápido a Vitrina</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+            <input type="text" id="qProdName" placeholder="Nombre del producto" class="sm:col-span-2 bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <select id="qProdDept" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white">
+              <option value="Alimentos">Alimentos</option>
+              <option value="Fitocosmética">Fitocosmética</option>
+              <option value="Variedades">Variedades</option>
+              <option value="Perfumería">Perfumería</option>
+            </select>
+            <input type="number" step="0.01" id="qProdCost" placeholder="Costo USDT ($)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="number" id="qProdStock" placeholder="Stock (und)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <button type="button" onclick="quickAddProduct()" class="bg-[#0f6b43] text-white font-bold px-4 py-2 rounded-xl">+ Guardar en Catálogo</button>
+        </div>
+
+        <div id="masterInventoryList" class="space-y-2"></div>
+      </section>
+
+      <!-- TAB 4: BUZÓN PROVEEDORES Y ALIADOS -->
+      <section id="btab-proveedores" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#d4af37]">🏭 Solicitudes de Proveedores Externos</h3>
+          <div id="inboxProveedoresList" class="space-y-2">Cargando...</div>
+        </div>
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-sky-300">🤝 Solicitudes de Aliados Comerciales</h3>
+          <div id="inboxAliadosList" class="space-y-2">Cargando...</div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MÓDULO C.A. BIENES RAÍCES Y CONSTRUCCIÓN -->
+      <section id="btab-construccion" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1b31] border border-sky-500/40 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-sky-300">🏗️ Configuración Compañía Anónima Aliada (Bienes Raíces y Obras)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Razón Social de la C.A.:</label>
+              <input type="text" id="caRazSocInput" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">RIF / Estatus Legal C.A.:</label>
+              <input type="text" id="caRifInput" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <button type="button" onclick="saveCaEntityConfig()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2 rounded-xl">Guardar Datos Entidad C.A.</button>
+        </div>
+
+        <div class="bg-[#0d1b31] border border-[#d4af37]/40 rounded-2xl p-5 space-y-3">
+          <h4 class="font-bold text-[#d4af37]">+ Publicar Inmueble, Terreno, Vehículo o Maquinaria</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="newAssetTipo" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white">
+              <option value="Inmueble">Casa / Terreno</option>
+              <option value="Vehiculo">Vehículo</option>
+              <option value="Maquinaria">Maquinaria</option>
+            </select>
+            <input type="text" id="newAssetTitulo" placeholder="Título (Ej. Casa 3H Ocumare)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="newAssetUbic" placeholder="Ubicación" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="number" id="newAssetUsd" placeholder="Precio USD ($)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <button type="button" onclick="addCaAsset()" class="bg-[#d4af37] text-black font-extrabold px-4 py-2 rounded-xl">Publicar Activo en Vitrina C.A.</button>
+          <div id="caPresupuestosInbox" class="pt-3 space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: LLAVES OPERATIVAS DELEGADAS (7 ÁREAS) -->
+      <section id="btab-llaves" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#d4af37]">🔑 Control de Llaves Rotativas (`operaciones.html`)</h3>
+          <p class="text-gray-400">Libera o revoca accesos temporales por área sin compartir tu clave maestra gerencial.</p>
+          <div id="keysGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const MASTER_SESSION_KEY = "fito_master_unlocked_v20";
+    const MODULOS_7 = [
+      { id: "almacen", nombre: "1. Almacén e Inventario", prefijo: "ALM" },
+      { id: "contabilidad", nombre: "2. Contabilidad y SENIAT", prefijo: "CON" },
+      { id: "redes", nombre: "3. Redes Sociales e IA", prefijo: "RED" },
+      { id: "soporte", nombre: "4. Atención y Despachos", prefijo: "SOP" },
+      { id: "laboratorio", nombre: "5. Laboratorio y Calidad", prefijo: "LAB" },
+      { id: "territorio", nombre: "6. Territorio y Cobranza", prefijo: "TER" },
+      { id: "inmobiliaria", nombre: "7. Bienes Raíces y Obras (C.A.)", prefijo: "OBR" }
+    ];
+
+    let activeAlliesCache = [];
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function checkFirstTimeSetup() {
+      if (window.FitoCore && typeof FitoCore.init === "function") {
+        FitoCore.init();
+      }
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
+      try {
+        const snap = await firebase.database().ref("sistema_seguridad/master_pin_hash").once("value");
+        if (!snap.exists()) {
+          document.getElementById("firstTimeSetupBox").classList.remove("hidden");
+        }
+      } catch (err) {}
+    }
+
+    async function verifyMasterGate(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById("btnUnlockMaster");
+      const rawPass = document.getElementById("masterPassInput").value.trim();
+      if (!rawPass) return;
+
+      if (window.FitoCore && typeof FitoCore.init === "function") {
+        FitoCore.init();
+      }
+
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) {
+        alert("⚠️ Error de conexión con Firebase.");
+        return;
+      }
+
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Verificando...';
+
+      try {
+        const hash = await sha256Hex(rawPass);
+        const refHash = firebase.database().ref("sistema_seguridad/master_pin_hash");
+        const snap = await refHash.once("value");
+
+        if (!snap.exists()) {
+          await refHash.set(hash);
+          unlockMasterSession();
+          alert("✅ Clave maestra encriptada registrada en Firebase.");
+        } else if (snap.val() === hash) {
+          unlockMasterSession();
+        } else {
+          alert("❌ Clave maestra incorrecta.");
+        }
+      } catch (err) {
+        alert("❌ Error: " + (err.message || "Revisa permisos de Firebase."));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    function unlockMasterSession() {
+      sessionStorage.setItem(MASTER_SESSION_KEY, "1");
+      document.getElementById("masterAuthGate").classList.add("hidden");
+      document.getElementById("masterWorkspace").classList.remove("hidden");
+      document.getElementById("masterWorkspace").classList.add("flex");
+      initMasterListeners();
+    }
+
+    function logoutMaster() {
+      sessionStorage.removeItem(MASTER_SESSION_KEY);
+      location.reload();
+    }
+
+    function showBrainTab(tabId) {
+      document.querySelectorAll(".btab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("btab-" + tabId)?.classList.remove("hidden");
+      document.querySelectorAll(".btab-btn").forEach(b => {
+        const active = b.getAttribute("data-btab") === tabId;
+        b.className = active
+          ? "btab-btn bg-[#d4af37] text-black font-extrabold px-3 py-1.5 rounded-lg"
+          : "btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg";
+      });
+    }
+
+    function calcSeniatPreview() {
+      const venta = parseFloat(document.getElementById("simVentaUsd").value) || 0;
+      const prov = parseFloat(document.getElementById("simProvUsd").value) || 0;
+      const pct = parseFloat(document.getElementById("simComPct").value) || 0;
+      if (!window.FitoCore || venta <= 0) return;
+      const res = FitoCore.calcSeniatSplit(venta, prov, pct);
+      document.getElementById("simSeniatResult").innerHTML =
+        `Proveedor: <b>$${res.capitalTerceroProveedorUsd}</b> | Base SENIAT: <b>$${res.margenIntermediacionGravableUsd}</b> | Aliado: <b>$${res.comisionAliadoUsd}</b> | Tu Neto: <b class="text-emerald-400">$${res.utilidadNetaEmpresaUsd}</b>`;
+    }
+
+    async function triggerAutoBcvFetch() {
+      const btn = document.getElementById("btnSyncBcvAuto");
+      const badge = document.getElementById("bcvLastSyncBadge");
+      if (!window.FitoCore || typeof FitoCore.fetchOfficialBcvRate !== "function") {
+        alert("⚠️ Actualiza también el archivo js_core-fito.js para habilitar la consulta automática.");
+        return;
+      }
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Consultando BCV...';
+      try {
+        const result = await FitoCore.fetchOfficialBcvRate(true);
+        if (result && result.ok) {
+          document.getElementById("mBcvRate").value = result.rate;
+          if (badge) badge.textContent = `Sincronizado (${result.source})`;
+          alert(`✅ Tasa BCV actualizada automáticamente: Bs. ${result.rate} / $ (Fuente: ${result.source})`);
+        } else {
+          if (badge) badge.textContent = "Sin respuesta en línea (Usa ingreso manual)";
+          alert("⚠️ No se pudo leer la tasa automática en este instante (posible bloqueo de red del servidor BCV). Usa el botón 'Consultar Portal Oficial BCV ↗' e ingrésala manualmente.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    function initMasterListeners() {
+      if (window.FitoCore) {
+        FitoCore.onStateReady(renderMasterState);
+      }
+      loadInboxesAndKeys();
+    }
+
+    function renderMasterState(state) {
+      const cfg = state.config || {};
+      const fiscal = cfg.fiscal || {};
+      document.getElementById("mBcvRate").value = cfg.bcvRate || 1000;
+      document.getElementById("mUsdtRate").value = cfg.usdtRate || 1200;
+      document.getElementById("mSalesWa").value = cfg.salesWa || "584164030696";
+      document.getElementById("mAutoBcvEnabled").checked = cfg.autoBcvSync !== false;
+
+      const badge = document.getElementById("bcvLastSyncBadge");
+      if (badge && cfg.bcvLastUpdated) {
+        badge.textContent = `Última sync: ${cfg.bcvLastUpdated}`;
+      }
+
+      document.getElementById("mRazonSocial").value = fiscal.razonSocialComercial || "";
+      document.getElementById("mRifComercial").value = fiscal.rifComercial || "";
+      document.getElementById("mModoPrelanzamiento").checked = fiscal.modoPrelanzamiento !== false;
+      document.getElementById("mMostrarRifPublico").checked = Boolean(fiscal.mostrarRifPublico);
+
+      document.getElementById("mVidHome").value = cfg.videoHome || "";
+      document.getElementById("mVidLayering").value = cfg.videoLayering || "";
+      document.getElementById("mVidFito").value = cfg.videoFitocosmetica || "";
+      document.getElementById("mVidAlimentos").value = cfg.videoAlimentos || "";
+      document.getElementById("mVidCatalogos").value = cfg.videoCatalogos || "";
+      document.getElementById("mVidConstruccion").value = cfg.videoConstruccionInmob || "";
+      document.getElementById("mVidAgencia").value = cfg.videoAgencia || "";
+      document.getElementById("mVidSales").value = cfg.videoSales || "";
+
+      const modCA = state.construccion_inmobiliaria || {};
+      const entCA = modCA.entidadOperadora || {};
+      document.getElementById("caRazSocInput").value = entCA.razonSocial || "";
+      document.getElementById("caRifInput").value = entCA.rif || "";
+
+      // Renderizar Base de Datos Maestra de Clientes en Calle
+      const streetEl = document.getElementById("masterClientsStreetList");
+      if (streetEl) {
+        const clientes = state.fitocuotasClients || [];
+        streetEl.innerHTML = clientes.map((c, idx) => {
+          const saldo = Math.max(0, Number((Number(c.totalUsd || 0) - Number(c.paidUsd || 0)).toFixed(2)));
+          const tel = String(c.phone || "").replace(/\D/g, "");
+          const msgDir = `Hola *${c.name}*, te contactamos desde la administración de *Fitocosmética, Perfumes, Productos y Servicios al 100%* respecto a tu cuenta (${c.planName}). Saldo pendiente: $${saldo.toFixed(2)}.`;
+          return `
+            <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <b class="text-white">${c.name}</b> (${c.cedula || "S/C"}) • Zona: <span class="text-amber-300">${c.zone || "General"}</span><br>
+                <span class="text-gray-300">Plan: ${c.planName} | Total: $${Number(c.totalUsd || 0).toFixed(2)} | Pagado: <b class="text-emerald-400">$${Number(c.paidUsd || 0).toFixed(2)}</b> | Saldo: <b class="text-red-400">$${saldo.toFixed(2)}</b></span><br>
+                <span class="text-[11px] text-sky-300">Cobrador Asignado: <b>${c.agentName || "Sin asignar"} (${c.agentCode || "N/A"})</b></span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="reassignStreetClient(${idx})" class="bg-sky-700 hover:bg-sky-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Reasignar Cobrador</button>
+                ${tel ? `<a href="https://wa.me/${tel}?text=${encodeURIComponent(msgDir)}" target="_blank" class="bg-[#25D366] text-black px-2.5 py-1.5 rounded-lg font-extrabold">WhatsApp Directo</a>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("") || `<p class="text-gray-500">Aún no hay clientes registrados en calle.</p>`;
+      }
+
+      // Inventario
+      const invEl = document.getElementById("masterInventoryList");
+      if (invEl) {
+        invEl.innerHTML = (state.multirrubro || []).map((m, idx) => `
+          <div class="bg-[#0d1712] border border-white/10 rounded-xl p-3 flex justify-between items-center">
+            <div>
+              <span class="text-[10px] text-emerald-400 font-bold uppercase">[${m.dept}]</span>
+              <b class="text-white ml-1">${m.name}</b> • Costo: $${m.costUsdt} • Stock: ${m.stock}
+            </div>
+            <button type="button" onclick="deleteMultiItem(${idx})" class="bg-red-900/70 text-white px-2.5 py-1 rounded">Eliminar</button>
+          </div>
+        `).join("") || `<p class="text-gray-500">Sin productos en vitrina.</p>`;
+      }
+
+      // Presupuestos C.A.
+      const presEl = document.getElementById("caPresupuestosInbox");
+      if (presEl) {
+        const list = modCA.presupuestosCotizaciones || [];
+        presEl.innerHTML = list.length
+          ? `<h5 class="font-bold text-sky-300">Solicitudes de Presupuesto de Obra Recibidas:</h5>` + list.map(p => `
+              <div class="bg-black/60 border border-white/10 rounded-xl p-3">
+                <b>${p.id}</b> — ${p.cliente} (${p.telefono}) • <span class="text-sky-300">${p.tipoObra}</span>
+                <p class="text-gray-400 mt-1">${p.ubicacionArea || ""} | ${p.detalle || ""}</p>
+              </div>
+            `).join("")
+          : "";
+      }
+    }
+
+    function createDirectIndependentAlly() {
+      const nombre = document.getElementById("newIndNombre").value.trim();
+      const whatsapp = document.getElementById("newIndWa").value.replace(/\D/g, "");
+      const zona = document.getElementById("newIndZona").value.trim() || "General";
+      const comisionPct = parseFloat(document.getElementById("newIndComPct").value) || 20;
+
+      if (!nombre || !whatsapp) return alert("Indica nombre y WhatsApp del aliado.");
+
+      const roles = [];
+      if (document.getElementById("roleVentas").checked) roles.push("ventas_web");
+      if (document.getElementById("roleCobranzas").checked) roles.push("cobranzas");
+      if (document.getElementById("roleFitocuotas").checked) roles.push("fitocuotas");
+      if (document.getElementById("roleInmob").checked) roles.push("bienes_raices");
+      if (document.getElementById("roleAgenciaIA").checked) roles.push("especialista_ia");
+
+      const code = "FITO-" + Math.floor(1000 + Math.random() * 9000);
+      const newRef = firebase.database().ref("equipo_comercial_activo").push();
+      newRef.set({
+        id: newRef.key,
+        nombre,
+        whatsapp,
+        zona,
+        comisionPct,
+        roles,
+        cargo: roles[0] || "ventas_web",
+        codigo: code,
+        estado: "ACTIVO",
+        aprobadoEn: Date.now()
+      }).then(() => {
+        document.getElementById("newIndNombre").value = "";
+        document.getElementById("newIndWa").value = "";
+        alert(`✅ Aliado independiente creado con código ${code}. Usa el botón verde de WhatsApp en su tarjeta para enviarle su enlace de acceso.`);
+      });
+    }
+
+    function reassignStreetClient(idx) {
+      const state = FitoCore.getState();
+      const cli = state.fitocuotasClients[idx];
+      if (!cli) return;
+      const nuevoCodigo = prompt(`Reasignar a "${cli.name}" (Cobrador actual: ${cli.agentCode}).\n\nEscribe el CÓDIGO del nuevo cobrador (Ej. FITO-4821):`);
+      if (!nuevoCodigo) return;
+      const codeClean = nuevoCodigo.trim().toUpperCase();
+      const aliado = activeAlliesCache.find(a => String(a.codigo || "").toUpperCase() === codeClean);
+      cli.agentCode = codeClean;
+      cli.agentName = aliado ? aliado.nombre : "Aliado " + codeClean;
+      FitoCore.persistState();
+      alert(`✅ Cliente reasignado correctamente a ${cli.agentName} (${codeClean}).`);
+    }
+
+    function saveMasterConfig() {
+      const state = FitoCore.getState();
+      state.config.bcvRate = parseFloat(document.getElementById("mBcvRate").value) || 1000;
+      state.config.usdtRate = parseFloat(document.getElementById("mUsdtRate").value) || 1200;
+      state.config.salesWa = document.getElementById("mSalesWa").value.replace(/\D/g, "");
+      state.config.autoBcvSync = document.getElementById("mAutoBcvEnabled").checked;
+      state.config.bcvLastUpdated = new Date().toLocaleString("es-VE") + " (Manual)";
+
+      if (!state.config.fiscal) state.config.fiscal = {};
+      state.config.fiscal.razonSocialComercial = document.getElementById("mRazonSocial").value.trim();
+      state.config.fiscal.rifComercial = document.getElementById("mRifComercial").value.trim();
+      state.config.fiscal.modoPrelanzamiento = document.getElementById("mModoPrelanzamiento").checked;
+      state.config.fiscal.mostrarRifPublico = document.getElementById("mMostrarRifPublico").checked;
+
+      state.config.videoHome = document.getElementById("mVidHome").value.trim();
+      state.config.videoLayering = document.getElementById("mVidLayering").value.trim();
+      state.config.videoFitocosmetica = document.getElementById("mVidFito").value.trim();
+      state.config.videoAlimentos = document.getElementById("mVidAlimentos").value.trim();
+      state.config.videoCatalogos = document.getElementById("mVidCatalogos").value.trim();
+      state.config.videoConstruccionInmob = document.getElementById("mVidConstruccion").value.trim();
+      state.config.videoAgencia = document.getElementById("mVidAgencia").value.trim();
+      state.config.videoSales = document.getElementById("mVidSales").value.trim();
+
+      FitoCore.persistState();
+      alert("✅ Configuración, Tasa BCV y videos sincronizados en todo el ecosistema.");
+    }
+
+    function quickAddProduct() {
+      const name = document.getElementById("qProdName").value.trim();
+      const dept = document.getElementById("qProdDept").value;
+      const costUsdt = parseFloat(document.getElementById("qProdCost").value) || 0;
+      const stock = parseInt(document.getElementById("qProdStock").value, 10) || 1;
+      if (!name || costUsdt <= 0) return alert("Indica nombre y costo válido.");
+      const state = FitoCore.getState();
+      state.multirrubro.unshift({ id: "multi_" + Date.now(), name, dept, costUsdt, stock, desc: "Disponible" });
+      FitoCore.persistState();
+      document.getElementById("qProdName").value = "";
+      document.getElementById("qProdCost").value = "";
+      document.getElementById("qProdStock").value = "";
+    }
+
+    function deleteMultiItem(idx) {
+      if (!confirm("¿Eliminar producto?")) return;
+      const state = FitoCore.getState();
+      state.multirrubro.splice(idx, 1);
+      FitoCore.persistState();
+    }
+
+    function saveCaEntityConfig() {
+      const state = FitoCore.getState();
+      if (!state.construccion_inmobiliaria) state.construccion_inmobiliaria = { entidadOperadora: {} };
+      state.construccion_inmobiliaria.entidadOperadora.razonSocial = document.getElementById("caRazSocInput").value.trim();
+      state.construccion_inmobiliaria.entidadOperadora.rif = document.getElementById("caRifInput").value.trim();
+      FitoCore.persistState();
+      alert("✅ Datos de la Compañía Anónima actualizados.");
+    }
+
+    function addCaAsset() {
+      const tipo = document.getElementById("newAssetTipo").value;
+      const titulo = document.getElementById("newAssetTitulo").value.trim();
+      const ubicacion = document.getElementById("newAssetUbic").value.trim();
+      const precioUsd = parseFloat(document.getElementById("newAssetUsd").value) || 0;
+      if (!titulo || precioUsd <= 0) return alert("Completa título y precio referencial.");
+      const state = FitoCore.getState();
+      if (!state.construccion_inmobiliaria.inmueblesVehiculos) state.construccion_inmobiliaria.inmueblesVehiculos = [];
+      state.construccion_inmobiliaria.inmueblesVehiculos.unshift({
+        id: "act_" + Date.now(),
+        tipo,
+        titulo,
+        ubicacion,
+        precioUsd,
+        disponible: true
+      });
+      FitoCore.persistState();
+      document.getElementById("newAssetTitulo").value = "";
+      document.getElementById("newAssetUbic").value = "";
+      document.getElementById("newAssetUsd").value = "";
+      alert("✅ Activo publicado en construccion-inmobiliaria.html");
+    }
+
+    function loadInboxesAndKeys() {
+      const db = firebase.database();
+      const baseOrigin = window.location.origin + window.location.pathname.replace("cerebro-master.html", "");
+
+      // Lista de Aliados Independientes Activos con envío directo de sesión por WhatsApp
+      db.ref("equipo_comercial_activo").on("value", snap => {
+        const el = document.getElementById("activeAlliesList");
+        const val = snap.val();
+        if (!val) {
+          activeAlliesCache = [];
+          el.innerHTML = `<p class="text-gray-500">Aún no hay aliados independientes registrados.</p>`;
+          return;
+        }
+        activeAlliesCache = Object.entries(val).map(([k, v]) => ({ firebaseKey: k, ...v }));
+        el.innerHTML = activeAlliesCache.map(a => {
+          const linkOficina = `${baseOrigin}operaciones.html?aliado=${encodeURIComponent(a.codigo)}`;
+          const linkTienda = `${baseOrigin}index.html?ruta=${encodeURIComponent(a.codigo)}`;
+          const rolesTxt = Array.isArray(a.roles) ? a.roles.join(", ") : (a.cargo || "ventas_web");
+          const msgAccess = `🌿 *ACCESO ACTIVADO — FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%*\nHola *${a.nombre}*, tu código de aliado independiente es: *${a.codigo}* (Comisión: ${a.comisionPct || 20}%).\n\n1️⃣ *Tu Oficina Digital (Cobranzas, Clientes y Comisiones):*\n${linkOficina}\n\n2️⃣ *Tu Enlace Personal de Ventas (Directo a tu WhatsApp):*\n${linkTienda}`;
+          const waPhone = String(a.whatsapp || "").replace(/\D/g, "");
+
+          return `
+            <div class="bg-black/60 border border-white/15 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <b class="text-white">${a.nombre}</b> • Código: <code class="text-[#d4af37] font-bold">${a.codigo}</code> • Zona: <span class="text-emerald-300">${a.zona || "General"}</span><br>
+                <span class="text-[11px] text-gray-400">Roles: ${rolesTxt} | Banco: ${a.banco ? (a.banco.nombre + " " + a.banco.pagoMovil) : "En reserva"}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent(msgAccess)}" target="_blank" class="bg-[#25D366] text-black px-3 py-1.5 rounded-lg font-extrabold">📲 Enviar Acceso WhatsApp</a>` : ""}
+                <button type="button" onclick="db.ref('equipo_comercial_activo/${a.firebaseKey}').remove()" class="bg-red-900/80 text-white px-2.5 py-1.5 rounded-lg">Revocar</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      // Buzón Proveedores
+      db.ref("buzon_proveedores_pendientes").on("value", snap => {
+        const el = document.getElementById("inboxProveedoresList");
+        const val = snap.val();
+        if (!val) { el.innerHTML = `<p class="text-gray-500">Sin solicitudes de proveedores.</p>`; return; }
+        el.innerHTML = Object.values(val).map(p => `
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <b class="text-white">${p.nombreProd}</b> (${p.negocio}) • Rubro: <span class="text-amber-300">${p.categoria}</span> • $${p.precio}
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="approveProvider('${p.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-bold">Aprobar</button>
+              <button type="button" onclick="db.ref('buzon_proveedores_pendientes/${p.id}').remove()" class="bg-red-800 text-white px-2.5 py-1 rounded">Borrar</button>
+            </div>
+          </div>
+        `).join("");
+      });
+
+      // Buzón Aliados Postulados
+      db.ref("buzon_aspirantes_trabajo").on("value", snap => {
+        const el = document.getElementById("inboxAliadosList");
+        const val = snap.val();
+        if (!val) { el.innerHTML = `<p class="text-gray-500">Sin solicitudes pendientes de aliados.</p>`; return; }
+        el.innerHTML = Object.values(val).map(a => `
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <b class="text-white">${a.nombre}</b> (${a.cedula}) • <span class="text-sky-300">${a.cargo}</span> • WA: ${a.whatsapp}
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="approveAlly('${a.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-bold">Aprobar Multi-Rol</button>
+              <button type="button" onclick="db.ref('buzon_aspirantes_trabajo/${a.id}').remove()" class="bg-red-800 text-white px-2.5 py-1 rounded">Borrar</button>
+            </div>
+          </div>
+        `).join("");
+      });
+
+      // Llaves Operativas
+      const refLlaves = db.ref("sistema_operaciones/llaves");
+      refLlaves.on("value", snap => {
+        const data = snap.val() || {};
+        const grid = document.getElementById("keysGridContainer");
+        grid.innerHTML = MODULOS_7.map(m => {
+          const info = data[m.id] || { estado: "BLOQUEADO", clave: m.prefijo + "-" + Math.floor(1000 + Math.random() * 9000), asignado: "", nota_tarea: "" };
+          if (!data[m.id]) refLlaves.child(m.id).set(info);
+          const activo = info.estado === "ACTIVO";
+          return `
+            <div class="bg-black/60 border ${activo ? 'border-emerald-500' : 'border-white/15'} rounded-xl p-3 space-y-2">
+              <div class="flex justify-between items-center">
+                <b class="text-white">${m.nombre}</b>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${activo ? 'bg-emerald-600 text-white' : 'bg-red-900 text-red-200'}">${info.estado}</span>
+              </div>
+              <p class="text-gray-300">Llave: <code class="text-[#d4af37] font-bold">${info.clave}</code></p>
+              <input type="text" id="kAsig_${m.id}" value="${info.asignado || ''}" placeholder="Aliado asignado" class="w-full bg-black border border-white/20 rounded px-2 py-1 text-white" />
+              <input type="text" id="kNota_${m.id}" value="${info.nota_tarea || ''}" placeholder="Tarea puntual" class="w-full bg-black border border-white/20 rounded px-2 py-1 text-white" />
+              <div class="flex gap-1.5">
+                <button type="button" onclick="toggleKeyState('${m.id}', '${m.prefijo}', '${info.clave}', ${activo})" class="flex-1 ${activo ? 'bg-red-700' : 'bg-emerald-600'} text-white font-bold py-1.5 rounded">
+                  ${activo ? 'Revocar y Rotar' : 'Liberar Módulo'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    async function approveProvider(id) {
+      const snap = await firebase.database().ref(`buzon_proveedores_pendientes/${id}`).once("value");
+      const p = snap.val();
+      if (!p) return;
+      const state = FitoCore.getState();
+      const netCost = Number((p.precio * (1 - ((p.comisionPct || 15) / 100))).toFixed(2));
+      state.supplierStock.unshift({
+        id: "sup_" + Date.now(),
+        name: `${p.nombreProd} (${p.negocio})`,
+        dept: p.categoria,
+        costUsdt: netCost,
+        stock: 20,
+        supplier: p.negocio,
+        desc: p.descripcion
+      });
+      FitoCore.persistState();
+      await firebase.database().ref(`buzon_proveedores_pendientes/${id}`).remove();
+      alert("✅ Proveedor aprobado y publicado en su catálogo.");
+    }
+
+    async function approveAlly(id) {
+      const snap = await firebase.database().ref(`buzon_aspirantes_trabajo/${id}`).once("value");
+      const a = snap.val();
+      if (!a) return;
+      const code = "FITO-" + Math.floor(1000 + Math.random() * 9000);
+      await firebase.database().ref(`equipo_comercial_activo/${id}`).set({
+        ...a,
+        codigo: code,
+        roles: ["ventas_web", "cobranzas", "fitocuotas", "bienes_raices"],
+        comisionPct: 20,
+        estado: "ACTIVO",
+        aprobadoEn: Date.now()
+      });
+      await firebase.database().ref(`buzon_aspirantes_trabajo/${id}`).remove();
+      alert(`✅ Aliado aprobado con código multi-rol: ${code}`);
+    }
+
+    function toggleKeyState(id, prefijo, claveActual, estabaActivo) {
+      const asignado = document.getElementById("kAsig_" + id).value.trim();
+      const nota = document.getElementById("kNota_" + id).value.trim();
+      const nuevaClave = estabaActivo ? `${prefijo}-${Math.floor(1000 + Math.random() * 9000)}` : claveActual;
+      firebase.database().ref("sistema_operaciones/llaves/" + id).update({
+        estado: estabaActivo ? "BLOQUEADO" : "ACTIVO",
+        clave: nuevaClave,
+        asignado,
+        nota_tarea: nota
+      });
+    }
+
+    window.addEventListener("load", () => {
+      checkFirstTimeSetup();
+      if (sessionStorage.getItem(MASTER_SESSION_KEY) === "1") {
+        unlockMasterSession();
+      }
+    });
+  </script>
+</body>
+</html>
