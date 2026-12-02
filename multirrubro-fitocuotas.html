@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Variedades, Proveedores Externos y Apartado FitoCuotas | Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <meta name="description" content="Catálogo de variedades, mercancía de proveedores aliados y sistema de Apartado FitoCuotas por rubros." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1b2216 0%, #0d1712 52%, #070d0a 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .multi-card {
+      background: linear-gradient(165deg, rgba(19, 28, 22, 0.94) 0%, rgba(10, 18, 14, 0.97) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .multi-card:hover {
+      transform: translateY(-2px);
+      border-color: #d4af37;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CINTILLO PRELANZAMIENTO -->
+  <div id="fitoPrelaunchBanner" class="bg-[#082315] text-[#d4af37] text-center py-2 px-3 text-xs font-bold border-b border-[#d4af37]/30 sticky top-0 z-50">
+    Sitio en etapa de prelanzamiento / Catálogo informativo — Próximamente apertura oficial
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="bg-[#0d1712]/95 backdrop-blur border-b border-[#d4af37]/40 sticky top-[33px] z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-emerald-950/90 border border-[#d4af37]/50 flex items-center justify-center text-[#d4af37] hover:bg-emerald-900 transition" title="Volver al Portal Matriz">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-extrabold text-[#d4af37] block">Catálogo Multirrubro & Planes en Cuotas</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Variedades, Aliados y FitoCuotas</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="bg-black/60 border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-right">
+          <span class="text-[10px] text-gray-400 block">Tasa Oficial BCV</span>
+          <span id="headerBcvDisplay" class="text-xs font-extrabold text-emerald-400">Bs. 1.000,00 / $</span>
+        </div>
+
+        <button type="button" onclick="toggleCartDrawer(true)" class="relative bg-[#0f6b43] hover:bg-emerald-700 text-white font-bold px-3.5 py-2.5 rounded-xl border border-[#d4af37]/50 text-xs flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-cart-shopping text-[#d4af37]"></i>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="multiCartBadge" class="bg-[#d4af37] text-black font-extrabold px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-black/50 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold"><i class="fa-solid fa-house mr-1 text-[#d4af37]"></i>Inicio</a>
+        <a href="perfumeria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">✨ Perfumería al 100%</a>
+        <a href="fitocosmetica.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🌿 Fitocosmética</a>
+        <a href="alimentos.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🍰 Alimentos y Postres</a>
+        <span class="px-3 py-1 rounded-lg bg-[#d4af37] text-black font-extrabold shadow">🛍️ Variedades y Cuotas</span>
+        <a href="construccion-inmobiliaria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🏗️ Bienes Raíces y Obras (C.A.)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow space-y-8">
+
+    <!-- HERO Y VIDEO -->
+    <section class="rounded-2xl bg-gradient-to-br from-[#1b2418] via-[#0d1712] to-[#08100c] border border-[#d4af37]/40 p-5 sm:p-7 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-flex items-center gap-1.5 bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/40 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
+            <i class="fa-solid fa-tags"></i> Variedades • Stock de Proveedores • Apartado FitoCuotas
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Tienda Multirrubro y Sistema de Apartado Programado
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Encuentra ropa, calzado, hogar, tecnología y mercancía de nuestros proveedores aliados (totalmente separados del rubro de Alimentos), además de planes flexibles en cuotas con garantía de cambio de 60 días.
+          </p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a id="multiDirectWaBtn" href="https://wa.me/584164030696?text=Hola%2C%20quiero%20consultar%20Variedades%20y%20Planes%20FitoCuotas." target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold px-4 py-2.5 rounded-xl text-xs shadow-lg inline-flex items-center gap-2">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Consultar por WhatsApp
+            </a>
+          </div>
+          <div id="advisorBannerBox" class="hidden bg-emerald-950/80 border border-emerald-400/40 rounded-xl px-3.5 py-2 text-xs text-emerald-200">
+            <i class="fa-solid fa-user-check mr-1 text-emerald-400"></i> Aliado Comercial Asignado: <b id="advisorNameSpan"></b>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-black/70 border border-[#d4af37]/40 rounded-2xl p-2.5 shadow-lg">
+            <div class="flex items-center justify-between px-1 pb-2 text-[11px]">
+              <span class="font-bold text-[#d4af37]"><i class="fa-solid fa-circle-play mr-1"></i> Video • Catálogos y FitoCuotas</span>
+              <a id="ytMultiChannelBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:underline font-bold">
+                <i class="fa-brands fa-youtube mr-1"></i>YouTube
+              </a>
+            </div>
+            <div id="videoContainerCatalogos" class="w-full aspect-video bg-black rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
+              <p class="text-xs text-gray-500 p-4 text-center">Cargando video de Catálogos y Cuotas...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: APARTADO FITOCUOTAS -->
+    <section id="seccion-fitocuotas" class="space-y-4">
+      <div class="bg-[#0d1712]/90 border border-[#d4af37]/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-[#d4af37]">Compra Planificada</span>
+          <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-calendar-check text-[#d4af37] mr-2"></i>Apartado FitoCuotas por Rubro</h3>
+        </div>
+        <div id="fcRubroFilterBar" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+
+      <div id="fcPlansGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SECCIÓN 2: VITRINA DE VARIEDADES Y PROVEEDORES EXTERNOS (SIN ALIMENTOS) -->
+    <section id="seccion-variedades" class="space-y-4">
+      <div class="bg-[#0d1712]/90 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-store text-emerald-400 mr-2"></i>Catálogo de Variedades y Proveedores Aliados</h3>
+          <p class="text-xs text-gray-400">Para alimentos, yogures y postres visita la pestaña exclusiva de <a href="alimentos.html" class="text-amber-300 underline font-bold">Alimentos y Postres</a>.</p>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <button type="button" id="btnMultiRetail" onclick="setMultiWholesale(false)" class="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl">Al Detal</button>
+          <button type="button" id="btnMultiWholesale" onclick="setMultiWholesale(true)" class="bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">Al Mayor</button>
+        </div>
+      </div>
+
+      <div id="multiCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- DRAWER CARRITO -->
+  <div id="multiCartModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex justify-end">
+    <div class="bg-[#0d1712] border-l border-[#d4af37]/40 w-full max-w-md h-full flex flex-col p-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/15">
+        <h3 class="font-extrabold text-white text-base"><i class="fa-solid fa-basket-shopping text-[#d4af37] mr-2"></i>Tu Pedido Global</h3>
+        <button type="button" onclick="toggleCartDrawer(false)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-lg text-xs font-bold">Cerrar</button>
+      </div>
+      <div id="multiCartItemsList" class="flex-grow overflow-y-auto py-3 space-y-2 text-xs"></div>
+      <div class="pt-3 border-t border-white/15 space-y-3">
+        <div class="flex justify-between items-baseline text-xs">
+          <span class="text-gray-400">Total Referencial:</span>
+          <div class="text-right">
+            <span id="multiCartTotalUsd" class="text-lg font-extrabold text-[#d4af37]">$0.00</span>
+            <span id="multiCartTotalBs" class="block text-xs text-emerald-400 font-bold">Bs. 0,00</span>
+          </div>
+        </div>
+        <button type="button" onclick="FitoCore.checkoutCartWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-3 rounded-xl text-xs shadow-lg">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE FISCAL BLINDADO -->
+  <footer id="fitoFiscalFooter" class="bg-[#070d0a] border-t border-[#d4af37]/30 py-4 px-4 text-center text-xs text-gray-400 mt-8">
+    © Fitocosmética, Perfumes, Productos y Servicios al 100% — Ocumare del Tuy, Edo. Miranda, Venezuela.
+  </footer>
+
+  <script>
+    let currentFcRubro = "ALL";
+    let multiWholesale = false;
+
+    function toggleCartDrawer(open) {
+      const m = document.getElementById("multiCartModal");
+      if (m) m.classList.toggle("hidden", !open);
+    }
+
+    function setFcRubro(rubro) {
+      currentFcRubro = rubro;
+      if (window.FitoCore) renderMultirrubroView(FitoCore.getState(), FitoCore.getCart(), FitoCore.getAdvisor());
+    }
+
+    function setMultiWholesale(flag) {
+      multiWholesale = Boolean(flag);
+      document.getElementById("btnMultiRetail").className = !multiWholesale
+        ? "bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-xl"
+        : "bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl";
+      document.getElementById("btnMultiWholesale").className = multiWholesale
+        ? "bg-amber-600 text-white font-bold px-3 py-1.5 rounded-xl"
+        : "bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl";
+      if (window.FitoCore) renderMultirrubroView(FitoCore.getState(), FitoCore.getCart(), FitoCore.getAdvisor());
+    }
+
+    function requestFitoCuotasWA(name, count, freq, perUsd, delivInst, totalUsd) {
+      const phone = window.FitoCore ? FitoCore.getWhatsAppPhone() : "584164030696";
+      const adv = window.FitoCore ? FitoCore.getAdvisor() : null;
+      const msg = [
+        `📅 *SOLICITUD DE APARTADO FITOCUOTAS — FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%*`,
+        `🛍️ *Producto:* ${name}`,
+        `💳 *Plan:* ${count} cuotas (${freq}) de $${Number(perUsd).toFixed(2)} c/u`,
+        `📦 *Entrega programada:* Al pagar la ${delivInst}ª cuota`,
+        `💰 *Total del Plan:* $${Number(totalUsd).toFixed(2)}`,
+        adv ? `👤 *Aliado Comercial:* ${adv.name}` : "",
+        `Deseo iniciar mi apartado con garantía de cambio de 60 días.`
+      ].filter(Boolean).join("\n");
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function addMultiItemToCart(id, name, dept, unitUsd, minQty) {
+      if (!window.FitoCore) return;
+      const inp = document.getElementById("qty_multi_" + id);
+      const qty = Math.max(minQty || 1, parseInt(inp ? inp.value : 1, 10) || 1);
+      FitoCore.addToCart({
+        kind: multiWholesale ? "MultirrubroMayor" : "MultirrubroDetal",
+        refId: id,
+        name,
+        dept: dept || "Variedades",
+        detail: `${qty} und (${multiWholesale ? "Mayor" : "Detal"})`,
+        qtyUnits: qty,
+        unitUsd
+      });
+      toggleCartDrawer(true);
+    }
+
+    function renderMultirrubroView(state, cart, advisor) {
+      const cfg = state.config || {};
+      const bcv = Number(cfg.bcvRate) || 1000;
+      const mWa = document.getElementById("multiDirectWaBtn");
+      if (mWa && window.FitoCore) { mWa.href = "https://wa.me/" + FitoCore.getWhatsAppPhone() + "?text=" + encodeURIComponent("Hola, quiero información de Variedades y Apartado FitoCuotas."); }
+      FitoCore.renderVideoBox("videoContainerCatalogos", cfg.videoCatalogos || cfg.videoFitoCuotas, "Video Informativo • Catálogos y FitoCuotas");
+
+      const ytBtn = document.getElementById("ytMultiChannelBtn");
+      if (ytBtn && cfg.socialLinks && cfg.socialLinks.youtube) ytBtn.href = cfg.socialLinks.youtube;
+
+      const advBox = document.getElementById("advisorBannerBox");
+      const advSpan = document.getElementById("advisorNameSpan");
+      if (advBox && advSpan) {
+        if (advisor && advisor.name) {
+          advSpan.textContent = advisor.name;
+          advBox.classList.remove("hidden");
+        } else {
+          advBox.classList.add("hidden");
+        }
+      }
+
+      const allPlans = (state.fitocuotasPlans || []).filter(p => p.available !== false);
+      const rubros = ["ALL", ...Array.from(new Set(allPlans.map(p => (p.rubro || "General").trim()).filter(Boolean)))];
+      const bar = document.getElementById("fcRubroFilterBar");
+      if (bar) {
+        bar.innerHTML = rubros.map(r => {
+          const active = currentFcRubro === r;
+          const safeR = r.replace(/'/g, "\\'");
+          return `<button type="button" onclick="setFcRubro('${safeR}')" class="${active ? "bg-[#d4af37] text-black" : "bg-white/10 text-gray-200 hover:bg-white/20"} font-bold px-3 py-1 rounded-xl">${r === "ALL" ? "Todos" : r}</button>`;
+        }).join("");
+      }
+
+      const filteredPlans = currentFcRubro === "ALL"
+        ? allPlans
+        : allPlans.filter(p => (p.rubro || "General").trim() === currentFcRubro);
+
+      const fcGrid = document.getElementById("fcPlansGrid");
+      if (fcGrid) {
+        fcGrid.innerHTML = filteredPlans.length
+          ? filteredPlans.map(p => {
+              const count = Math.max(1, parseInt(p.installments || p.count || 4, 10));
+              const totalUsd = Number(p.totalUsd || p.priceUsd || 0);
+              const perUsd = Number((totalUsd / count).toFixed(2));
+              const perBs = perUsd * bcv;
+              const deliv = p.deliveryInstallment || Math.ceil(count / 2);
+              const safeName = String(p.name || "Plan").replace(/'/g, "\\'");
+              return `
+                <article class="multi-card rounded-2xl p-4 flex flex-col justify-between">
+                  <div>
+                    ${p.img ? `<img src="${p.img}" alt="${p.name}" class="w-full h-40 object-contain bg-black/70 rounded-xl mb-3 border border-white/10" loading="lazy" />` : ""}
+                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#d4af37]/20 text-[#d4af37]">${p.rubro || "FitoCuotas"}</span>
+                    <h4 class="font-extrabold text-white text-base mt-1">${p.name}</h4>
+                    <p class="text-xs text-gray-300 mt-1">Plan: <b>${count} cuotas (${p.frequency || "Semanal"})</b> de <b class="text-[#d4af37]">$${perUsd.toFixed(2)}</b> (Bs. ${FitoCore.formatBs(perBs)})</p>
+                    <p class="text-xs text-emerald-400 font-semibold mt-1"><i class="fa-solid fa-box-open mr-1"></i> Entrega en la <b>${deliv}ª cuota</b></p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10">
+                    <div class="flex justify-between items-baseline mb-2 text-xs">
+                      <span class="text-gray-400">Total Plan:</span>
+                      <span class="font-extrabold text-[#d4af37] text-base">$${totalUsd.toFixed(2)}</span>
+                    </div>
+                    <button type="button" onclick="requestFitoCuotasWA('${safeName}', ${count}, '${p.frequency || "Semanal"}', ${perUsd}, ${deliv}, ${totalUsd})" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-2 rounded-xl text-xs">
+                      <i class="fa-brands fa-whatsapp mr-1"></i> Apartar en Cuotas
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("")
+          : `<p class="col-span-full text-xs text-gray-400 bg-black/40 p-6 rounded-2xl text-center">No hay planes activos en FitoCuotas para este rubro.</p>`;
+      }
+
+      const propios = (state.multirrubro || []).filter(m => {
+        const d = String(m.dept || m.category || "").toLowerCase();
+        return d !== "alimentos" && !d.includes("fitocosm");
+      });
+      const externos = (state.supplierStock || []).filter(s => {
+        const d = String(s.dept || s.category || s.rubro || "").toLowerCase();
+        return !d.includes("alimento") && !d.includes("fitocosm");
+      });
+      const items = [...propios, ...externos].filter(i => (Number(i.stock) || 0) > 0);
+
+      const mGrid = document.getElementById("multiCatalogGrid");
+      if (mGrid) {
+        mGrid.innerHTML = items.length
+          ? items.map(item => {
+              const dept = item.dept || item.category || "Variedades";
+              const price = FitoCore.calcDepartmentPrice(item.costUsdt || item.cost || 0, dept, multiWholesale, item);
+              const minQty = multiWholesale ? Math.max(1, parseInt(item.wholesaleMin || 3, 10)) : 1;
+              const safeName = String(item.name || "Producto").replace(/'/g, "\\'");
+              const safeDept = String(dept).replace(/'/g, "\\'");
+              return `
+                <article class="multi-card rounded-2xl p-4 flex flex-col justify-between">
+                  <div>
+                    ${item.img ? `<img src="${item.img}" alt="${item.name}" class="w-full h-44 object-contain bg-black/70 rounded-xl mb-3 border border-white/10" loading="lazy" />` : ""}
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-white/10 text-gray-200">${dept}</span>
+                      <span class="text-[11px] text-gray-400">Disp: <b>${item.stock}</b> und</span>
+                    </div>
+                    <h4 class="font-extrabold text-white text-base">${item.name}</h4>
+                    <p class="text-xs text-gray-300 mt-1 line-clamp-2">${item.desc || (item.supplier ? `Proveedor Aliado: ${item.supplier}` : "Disponible en tienda.")}</p>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-white/10 space-y-2.5">
+                    <div class="flex items-baseline justify-between">
+                      <span class="text-[11px] text-gray-400">${multiWholesale ? `Mayor (Mín. ${minQty}):` : "Precio Detal:"}</span>
+                      <div class="text-right">
+                        <span class="text-lg font-extrabold text-[#d4af37]">$${price.usd.toFixed(2)}</span>
+                        <span class="block text-[11px] text-emerald-400 font-bold">Bs. ${FitoCore.formatBs(price.bs)}</span>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <input type="number" id="qty_multi_${item.id}" value="${minQty}" min="${minQty}" max="${item.stock}" class="w-16 bg-black border border-white/20 rounded-xl px-2 py-2 text-center text-xs font-bold text-white" />
+                      <button type="button" onclick="addMultiItemToCart('${item.id}', '${safeName}', '${safeDept}', ${price.usd}, ${minQty})" class="flex-grow bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold py-2 px-3 rounded-xl text-xs shadow">
+                        <i class="fa-solid fa-plus mr-1"></i> Agregar al Pedido
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")
+          : `<p class="col-span-full text-xs text-gray-400 bg-black/40 p-6 rounded-2xl text-center">No hay artículos publicados en Variedades en este momento.</p>`;
+      }
+
+      const badge = document.getElementById("multiCartBadge");
+      if (badge) badge.textContent = cart.reduce((s, x) => s + (Number(x.qtyUnits) || 1), 0);
+
+      const listEl = document.getElementById("multiCartItemsList");
+      if (listEl) {
+        listEl.innerHTML = cart.length
+          ? cart.map((c, idx) => `
+              <div class="bg-black/60 border border-white/10 rounded-xl p-2.5 flex justify-between items-center gap-2">
+                <div>
+                  <span class="text-[10px] font-bold text-[#d4af37] uppercase">[${c.dept}]</span>
+                  <p class="font-bold text-white">${c.name}</p>
+                  <span class="text-[11px] text-gray-400">${c.detail} • $${Number(c.usd).toFixed(2)}</span>
+                </div>
+                <button type="button" onclick="FitoCore.removeFromCart(${idx})" class="bg-red-900/70 hover:bg-red-800 text-white px-2.5 py-1.5 rounded-lg text-[11px]">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            `).join("")
+          : `<p class="text-gray-500 text-center py-8">Tu carrito está vacío.</p>`;
+      }
+
+      const totUsd = cart.reduce((s, x) => s + (Number(x.usd) || 0), 0);
+      const totBs = cart.reduce((s, x) => s + (Number(x.bs) || 0), 0);
+      document.getElementById("multiCartTotalUsd").textContent = `$${totUsd.toFixed(2)}`;
+      document.getElementById("multiCartTotalBs").textContent = `Bs. ${FitoCore.formatBs(totBs)}`;
+    }
+
+    function bootMultirrubro() {
+      if (window.FitoCore) {
+        FitoCore.onStateReady(renderMultirrubroView);
+      } else {
+        setTimeout(bootMultirrubro, 100);
+      }
+    }
+    window.addEventListener("load", bootMultirrubro);
+  </script>
+
+<div id="catalogImageLightbox" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-4">
+  <div class="max-w-3xl w-full bg-[#0d1712] border border-[#d4af37]/50 rounded-2xl p-4 space-y-3">
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <span id="catLightboxTitle" class="font-extrabold text-[#d4af37] truncate">Vista Ampliada</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="catZoomStep(-0.4)" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">-</button>
+        <span id="catZoomPct" class="text-emerald-300 font-bold px-1">100%</span>
+        <button type="button" onclick="catZoomStep(0.4)" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">+</button>
+        <button type="button" onclick="catZoomReset()" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">1x</button>
+        <button type="button" onclick="closeCatLightbox()" class="bg-red-800 hover:bg-red-700 text-white px-3 py-1 rounded-lg font-bold">Cerrar</button>
+      </div>
+    </div>
+    <div class="w-full max-h-[72vh] overflow-auto bg-black rounded-xl border border-white/10 flex items-center justify-center p-2">
+      <img id="catLightboxImg" src="" alt="Ampliación" ondblclick="catZoomStep(catScale > 1.2 ? (1 - catScale) : 1)" class="max-h-[66vh] object-contain transition-transform duration-150 select-none" style="transform: scale(1);" />
+    </div>
+  </div>
+</div>
+<script>
+  let catScale = 1;
+  function openCatLightbox(src, title) {
+    if (!src) return;
+    catScale = 1;
+    const img = document.getElementById("catLightboxImg");
+    const t = document.getElementById("catLightboxTitle");
+    const p = document.getElementById("catZoomPct");
+    if (img) { img.src = src; img.style.transform = "scale(1)"; }
+    if (t) t.textContent = title || "Vista Ampliada";
+    if (p) p.textContent = "100%";
+    document.getElementById("catalogImageLightbox")?.classList.remove("hidden");
+  }
+  function catZoomStep(d) {
+    catScale = Math.min(4, Math.max(0.75, Number((catScale + d).toFixed(2))));
+    const img = document.getElementById("catLightboxImg");
+    const p = document.getElementById("catZoomPct");
+    if (img) img.style.transform = `scale(${catScale})`;
+    if (p) p.textContent = `${Math.round(catScale * 100)}%`;
+  }
+  function catZoomReset() {
+    catScale = 1;
+    const img = document.getElementById("catLightboxImg");
+    const p = document.getElementById("catZoomPct");
+    if (img) img.style.transform = "scale(1)";
+    if (p) p.textContent = "100%";
+  }
+  function closeCatLightbox() {
+    document.getElementById("catalogImageLightbox")?.classList.add("hidden");
+  }
+  document.addEventListener("click", (ev) => {
+    const img = ev.target && ev.target.closest ? ev.target.closest("img") : null;
+    if (!img) return;
+    if (img.id === "catLightboxImg" || img.id === "fitoZoomImg" || img.id === "brandLogoHeader") return;
+    if (img.src && !img.src.startsWith("data:image/svg+xml")) {
+      openCatLightbox(img.src, img.alt || "Imagen de Catálogo");
+    }
+  });
+</script>
+</body>
+</html>
