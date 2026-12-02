@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitocosmética, Aceites Esenciales y Cuidado Personal | Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <meta name="description" content="Línea natural de Fitocosmética: aceites esenciales puros, extractos botánicos HG, cremas bio-regeneradoras y cuidado facial y capilar." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #113022 0%, #0b1913 52%, #060d0a 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .fito-card {
+      background: linear-gradient(165deg, rgba(14, 34, 24, 0.94) 0%, rgba(9, 20, 15, 0.97) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .fito-card:hover {
+      transform: translateY(-2px);
+      border-color: #34d399;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- CINTILLO PRELANZAMIENTO -->
+  <div id="fitoPrelaunchBanner" class="bg-[#082315] text-[#d4af37] text-center py-2 px-3 text-xs font-bold border-b border-[#d4af37]/30 sticky top-0 z-50">
+    Sitio en etapa de prelanzamiento / Catálogo informativo — Próximamente apertura oficial
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header class="bg-[#0d1712]/95 backdrop-blur border-b border-[#d4af37]/40 sticky top-[33px] z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-emerald-950/90 border border-emerald-400/50 flex items-center justify-center text-emerald-300 hover:bg-emerald-900 transition" title="Volver al Portal Matriz">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-400 block">División Botánica & Cosmética Natural</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Fitocosmética y Aceites Esenciales</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="bg-black/60 border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-right">
+          <span class="text-[10px] text-gray-400 block">Tasa Oficial BCV</span>
+          <span id="headerBcvDisplay" class="text-xs font-extrabold text-emerald-400">Bs. 1.000,00 / $</span>
+        </div>
+
+        <button type="button" onclick="toggleCartDrawer(true)" class="relative bg-[#0f6b43] hover:bg-emerald-700 text-white font-bold px-3.5 py-2.5 rounded-xl border border-[#d4af37]/50 text-xs flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-cart-shopping text-[#d4af37]"></i>
+          <span class="hidden sm:inline">Carrito</span>
+          <span id="fitoCartBadge" class="bg-[#d4af37] text-black font-extrabold px-2 py-0.5 rounded-full text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-black/50 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold"><i class="fa-solid fa-house mr-1 text-[#d4af37]"></i>Inicio</a>
+        <a href="perfumeria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">✨ Perfumería al 100%</a>
+        <span class="px-3 py-1 rounded-lg bg-emerald-700 text-white font-extrabold border border-emerald-300/50 shadow">🌿 Fitocosmética</span>
+        <a href="alimentos.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🍰 Alimentos y Postres</a>
+        <a href="multirrubro-fitocuotas.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🛍️ Variedades y Cuotas</a>
+        <a href="construccion-inmobiliaria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🏗️ Bienes Raíces y Obras (C.A.)</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+
+    <!-- HERO Y VIDEO INFORMATIVO -->
+    <section class="rounded-2xl bg-gradient-to-br from-[#0f3322] via-[#0d1d16] to-[#08100c] border border-emerald-500/40 p-5 sm:p-7 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
+            <i class="fa-solid fa-seedling"></i> Extractos Botánicos HG & Aceites Puros
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Cosmética Natural, Extractos Hidroglicólicos y Aceites Esenciales
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Fórmulas enriquecidas con activos vegetales puros: rosa mosqueta, caléndula, árnica, centella asiática, árbol de té, proteína de seda y cremas base bio-regeneradoras para el cuidado integral de la piel y el cabello.
+          </p>
+          <div id="advisorBannerBox" class="hidden bg-emerald-950/80 border border-emerald-400/40 rounded-xl px-3.5 py-2 text-xs text-emerald-200">
+            <i class="fa-solid fa-user-check mr-1 text-emerald-400"></i> Asesor Asignado: <b id="advisorNameSpan"></b>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-black/70 border border-[#d4af37]/40 rounded-2xl p-2.5 shadow-lg">
+            <div class="flex items-center justify-between px-1 pb-2 text-[11px]">
+              <span class="font-bold text-emerald-300"><i class="fa-solid fa-circle-play mr-1"></i> Video Informativo • Fitocosmética</span>
+              <a id="ytFitoChannelBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:underline font-bold">
+                <i class="fa-brands fa-youtube mr-1"></i>YouTube
+              </a>
+            </div>
+            <div id="videoContainerFitocosmetica" class="w-full aspect-video bg-black rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
+              <p class="text-xs text-gray-500 p-4 text-center">Cargando video de Fitocosmética...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE MODO DE COMPRA -->
+    <section class="bg-[#0d1712]/90 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs text-gray-300">
+        <i class="fa-solid fa-leaf text-emerald-400 mr-1.5"></i> Selecciona modalidad de compra (Detal o Mayorista para formuladores y tiendas):
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button type="button" id="btnFitoRetail" onclick="setFitoWholesale(false)" class="bg-emerald-600 text-white font-bold px-3.5 py-1.5 rounded-xl">Al Detal</button>
+        <button type="button" id="btnFitoWholesale" onclick="setFitoWholesale(true)" class="bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3.5 py-1.5 rounded-xl">Al Mayor</button>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS FITOCOSMÉTICOS -->
+    <section>
+      <div id="fitoCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="col-span-full text-center py-10 text-xs text-gray-400">Sincronizando catálogo de Fitocosmética...</div>
+      </div>
+    </section>
+
+    <!-- ACTIVOS E INSUMOS DE LABORATORIO FITOCOSMÉTICO -->
+    <section class="space-y-3">
+      <h3 class="text-base font-extrabold text-emerald-300"><i class="fa-solid fa-flask-vial mr-2"></i>Activos Botánicos y Materias Primas Cosméticas</h3>
+      <div id="fitoRawGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+  </main>
+
+  <!-- DRAWER CARRITO -->
+  <div id="fitoCartModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex justify-end">
+    <div class="bg-[#0d1712] border-l border-[#d4af37]/40 w-full max-w-md h-full flex flex-col p-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/15">
+        <h3 class="font-extrabold text-white text-base"><i class="fa-solid fa-basket-shopping text-[#d4af37] mr-2"></i>Tu Pedido Global</h3>
+        <button type="button" onclick="toggleCartDrawer(false)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-lg text-xs font-bold">Cerrar</button>
+      </div>
+      <div id="fitoCartItemsList" class="flex-grow overflow-y-auto py-3 space-y-2 text-xs"></div>
+      <div class="pt-3 border-t border-white/15 space-y-3">
+        <div class="flex justify-between items-baseline text-xs">
+          <span class="text-gray-400">Total Referencial:</span>
+          <div class="text-right">
+            <span id="fitoCartTotalUsd" class="text-lg font-extrabold text-[#d4af37]">$0.00</span>
+            <span id="fitoCartTotalBs" class="block text-xs text-emerald-400 font-bold">Bs. 0,00</span>
+          </div>
+        </div>
+        <button type="button" onclick="FitoCore.checkoutCartWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-3 rounded-xl text-xs shadow-lg">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Enviar Pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE FISCAL BLINDADO -->
+  <footer id="fitoFiscalFooter" class="bg-[#070d0a] border-t border-[#d4af37]/30 py-4 px-4 text-center text-xs text-gray-400 mt-8">
+    © Fitocosmética, Perfumes, Productos y Servicios al 100% — Ocumare del Tuy, Edo. Miranda, Venezuela.
+  </footer>
+
+  <script>
+    let fitoWholesale = false;
+
+    function toggleCartDrawer(open) {
+      const m = document.getElementById("fitoCartModal");
+      if (m) m.classList.toggle("hidden", !open);
+    }
+
+    function setFitoWholesale(flag) {
+      fitoWholesale = Boolean(flag);
+      document.getElementById("btnFitoRetail").className = !fitoWholesale
+        ? "bg-emerald-600 text-white font-bold px-3.5 py-1.5 rounded-xl"
+        : "bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3.5 py-1.5 rounded-xl";
+      document.getElementById("btnFitoWholesale").className = fitoWholesale
+        ? "bg-amber-600 text-white font-bold px-3.5 py-1.5 rounded-xl"
+        : "bg-white/10 text-gray-300 hover:bg-white/20 font-bold px-3.5 py-1.5 rounded-xl";
+      if (window.FitoCore) renderFitocosmeticaView(FitoCore.getState(), FitoCore.getCart(), FitoCore.getAdvisor());
+    }
+
+    function addFitoProduct(id, name, unitUsd, minQty) {
+      if (!window.FitoCore) return;
+      const inp = document.getElementById("qty_fito_" + id);
+      const qty = Math.max(minQty || 1, parseInt(inp ? inp.value : 1, 10) || 1);
+      FitoCore.addToCart({
+        kind: fitoWholesale ? "FitocosmeticaMayor" : "FitocosmeticaDetal",
+        refId: id,
+        name,
+        dept: "Fitocosmética",
+        detail: `${qty} und (${fitoWholesale ? "Mayor" : "Detal"})`,
+        qtyUnits: qty,
+        unitUsd
+      });
+      toggleCartDrawer(true);
+    }
+
+    function renderFitocosmeticaView(state, cart, advisor) {
+      const cfg = state.config || {};
+      FitoCore.renderVideoBox("videoContainerFitocosmetica", cfg.videoFitocosmetica, "Video Explicativo • Fitocosmética y Aceites Esenciales");
+
+      const ytBtn = document.getElementById("ytFitoChannelBtn");
+      if (ytBtn && cfg.socialLinks && cfg.socialLinks.youtube) ytBtn.href = cfg.socialLinks.youtube;
+
+      const advBox = document.getElementById("advisorBannerBox");
+      const advSpan = document.getElementById("advisorNameSpan");
+      if (advBox && advSpan) {
+        if (advisor && advisor.name) {
+          advSpan.textContent = advisor.name;
+          advBox.classList.remove("hidden");
+        } else {
+          advBox.classList.add("hidden");
+        }
+      }
+
+      const propios = (state.multirrubro || []).filter(m => String(m.dept || m.category || "").toLowerCase().includes("fitocosm"));
+      const externos = (state.supplierStock || []).filter(s => String(s.dept || s.category || s.rubro || "").toLowerCase().includes("fitocosm"));
+      const productos = [...propios, ...externos].filter(i => (Number(i.stock) || 0) > 0);
+
+      const grid = document.getElementById("fitoCatalogGrid");
+      if (!productos.length) {
+        grid.innerHTML = `<div class="col-span-full bg-black/50 border border-emerald-500/25 rounded-2xl p-8 text-center text-xs text-gray-400">Catálogo de Fitocosmética en actualización. Consulta disponibilidad de extractos y cremas por WhatsApp.</div>`;
+      } else {
+        grid.innerHTML = productos.map(item => {
+          const price = FitoCore.calcDepartmentPrice(item.costUsdt || item.cost || 0, "Fitocosmética", fitoWholesale, item);
+          const minQty = fitoWholesale ? Math.max(1, parseInt(item.wholesaleMin || 6, 10)) : 1;
+          const safeName = String(item.name || "Producto").replace(/'/g, "\\'");
+          const imgHtml = item.img
+            ? `<img src="${item.img}" alt="${item.name}" class="w-full h-44 object-contain bg-black/70 rounded-xl mb-3 border border-white/10" loading="lazy" />`
+            : `<div class="w-full h-36 bg-black/50 rounded-xl mb-3 flex items-center justify-center border border-white/10 text-emerald-300/70 text-xs"><i class="fa-solid fa-leaf text-2xl mr-2"></i> Línea Botánica</div>`;
+          return `
+            <article class="fito-card rounded-2xl p-4 flex flex-col justify-between">
+              <div>
+                ${imgHtml}
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Fitocosmética</span>
+                  <span class="text-[11px] text-gray-400">Disp: <b>${item.stock}</b> und</span>
+                </div>
+                <h3 class="font-extrabold text-white text-base">${item.name}</h3>
+                <p class="text-xs text-gray-300 mt-1 line-clamp-2">${item.desc || "Producto natural formulado con activos botánicos."}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/10 space-y-2.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-[11px] text-gray-400">${fitoWholesale ? `Mayor (Mín. ${minQty}):` : "Precio Detal:"}</span>
+                  <div class="text-right">
+                    <span class="text-lg font-extrabold text-[#d4af37]">$${price.usd.toFixed(2)}</span>
+                    <span class="block text-[11px] text-emerald-400 font-bold">Bs. ${FitoCore.formatBs(price.bs)}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input type="number" id="qty_fito_${item.id}" value="${minQty}" min="${minQty}" max="${item.stock}" class="w-16 bg-black border border-white/20 rounded-xl px-2 py-2 text-center text-xs font-bold text-white" />
+                  <button type="button" onclick="addFitoProduct('${item.id}', '${safeName}', ${price.usd}, ${minQty})" class="flex-grow bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold py-2 px-3 rounded-xl text-xs shadow">
+                    <i class="fa-solid fa-plus mr-1"></i> Agregar al Pedido
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      const activos = (state.rawMaterials || []).filter(r => String(r.rubro || "").toLowerCase().includes("fitocosm"));
+      const rawGrid = document.getElementById("fitoRawGrid");
+      if (rawGrid) {
+        rawGrid.innerHTML = activos.length
+          ? activos.map(r => {
+              const p = FitoCore.calcDepartmentPrice(r.lotCost || r.cost || 0, "Fitocosmética", false, r);
+              return `
+                <div class="bg-black/60 border border-white/10 rounded-xl p-3 text-xs space-y-1">
+                  <p class="font-bold text-white">${r.name}</p>
+                  <p class="text-[11px] text-gray-400">Disponibilidad: <b>${r.qty ?? r.stock ?? 0} ${r.unit || "und"}</b></p>
+                  <p class="text-emerald-400 font-bold">Ref: $${p.usd.toFixed(2)} (Bs. ${FitoCore.formatBs(p.bs)})</p>
+                </div>
+              `;
+            }).join("")
+          : `<p class="col-span-full text-xs text-gray-500">Consulta nuestros extractos botánicos y aceites puros disponibles bajo pedido.</p>`;
+      }
+
+      const badge = document.getElementById("fitoCartBadge");
+      if (badge) badge.textContent = cart.reduce((s, x) => s + (Number(x.qtyUnits) || 1), 0);
+
+      const listEl = document.getElementById("fitoCartItemsList");
+      if (listEl) {
+        listEl.innerHTML = cart.length
+          ? cart.map((c, idx) => `
+              <div class="bg-black/60 border border-white/10 rounded-xl p-2.5 flex justify-between items-center gap-2">
+                <div>
+                  <span class="text-[10px] font-bold text-emerald-300 uppercase">[${c.dept}]</span>
+                  <p class="font-bold text-white">${c.name}</p>
+                  <span class="text-[11px] text-gray-400">${c.detail} • $${Number(c.usd).toFixed(2)}</span>
+                </div>
+                <button type="button" onclick="FitoCore.removeFromCart(${idx})" class="bg-red-900/70 hover:bg-red-800 text-white px-2.5 py-1.5 rounded-lg text-[11px]">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            `).join("")
+          : `<p class="text-gray-500 text-center py-8">Tu carrito está vacío.</p>`;
+      }
+
+      const totUsd = cart.reduce((s, x) => s + (Number(x.usd) || 0), 0);
+      const totBs = cart.reduce((s, x) => s + (Number(x.bs) || 0), 0);
+      document.getElementById("fitoCartTotalUsd").textContent = `$${totUsd.toFixed(2)}`;
+      document.getElementById("fitoCartTotalBs").textContent = `Bs. ${FitoCore.formatBs(totBs)}`;
+    }
+
+    function bootFitocosmetica() {
+      if (window.FitoCore) {
+        FitoCore.onStateReady(renderFitocosmeticaView);
+      } else {
+        setTimeout(bootFitocosmetica, 100);
+      }
+    }
+    window.addEventListener("load", bootFitocosmetica);
+  </script>
+
+<div id="catalogImageLightbox" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-4">
+  <div class="max-w-3xl w-full bg-[#0d1712] border border-[#d4af37]/50 rounded-2xl p-4 space-y-3">
+    <div class="flex items-center justify-between gap-2 text-xs">
+      <span id="catLightboxTitle" class="font-extrabold text-[#d4af37] truncate">Vista Ampliada</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="catZoomStep(-0.4)" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">-</button>
+        <span id="catZoomPct" class="text-emerald-300 font-bold px-1">100%</span>
+        <button type="button" onclick="catZoomStep(0.4)" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">+</button>
+        <button type="button" onclick="catZoomReset()" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">1x</button>
+        <button type="button" onclick="closeCatLightbox()" class="bg-red-800 hover:bg-red-700 text-white px-3 py-1 rounded-lg font-bold">Cerrar</button>
+      </div>
+    </div>
+    <div class="w-full max-h-[72vh] overflow-auto bg-black rounded-xl border border-white/10 flex items-center justify-center p-2">
+      <img id="catLightboxImg" src="" alt="Ampliación" ondblclick="catZoomStep(catScale > 1.2 ? (1 - catScale) : 1)" class="max-h-[66vh] object-contain transition-transform duration-150 select-none" style="transform: scale(1);" />
+    </div>
+  </div>
+</div>
+<script>
+  let catScale = 1;
+  function openCatLightbox(src, title) {
+    if (!src) return;
+    catScale = 1;
+    const img = document.getElementById("catLightboxImg");
+    const t = document.getElementById("catLightboxTitle");
+    const p = document.getElementById("catZoomPct");
+    if (img) { img.src = src; img.style.transform = "scale(1)"; }
+    if (t) t.textContent = title || "Vista Ampliada";
+    if (p) p.textContent = "100%";
+    document.getElementById("catalogImageLightbox")?.classList.remove("hidden");
+  }
+  function catZoomStep(d) {
+    catScale = Math.min(4, Math.max(0.75, Number((catScale + d).toFixed(2))));
+    const img = document.getElementById("catLightboxImg");
+    const p = document.getElementById("catZoomPct");
+    if (img) img.style.transform = `scale(${catScale})`;
+    if (p) p.textContent = `${Math.round(catScale * 100)}%`;
+  }
+  function catZoomReset() {
+    catScale = 1;
+    const img = document.getElementById("catLightboxImg");
+    const p = document.getElementById("catZoomPct");
+    if (img) img.style.transform = "scale(1)";
+    if (p) p.textContent = "100%";
+  }
+  function closeCatLightbox() {
+    document.getElementById("catalogImageLightbox")?.classList.add("hidden");
+  }
+  document.addEventListener("click", (ev) => {
+    const img = ev.target && ev.target.closest ? ev.target.closest("img") : null;
+    if (!img) return;
+    if (img.id === "catLightboxImg" || img.id === "fitoZoomImg" || img.id === "brandLogoHeader") return;
+    if (img.src && !img.src.startsWith("data:image/svg+xml")) {
+      openCatLightbox(img.src, img.alt || "Imagen de Catálogo");
+    }
+  });
+</script>
+</body>
+</html>
