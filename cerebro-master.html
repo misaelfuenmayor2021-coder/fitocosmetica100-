@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Consola Gerencial Privada | Fitocosmética, Perfumes, Productos y Servicios al 100%</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='js/core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body { background: #070d0a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- PANTALLA DE BLOQUEO -->
+  <div id="masterAuthGate" class="fixed inset-0 bg-[#050a08] z-50 flex items-center justify-center p-4">
+    <div class="bg-[#0d1712] border-2 border-[#d4af37]/60 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="text-center space-y-1">
+        <span class="inline-block bg-[#d4af37]/20 text-[#d4af37] text-[10px] font-extrabold px-3 py-1 rounded-full uppercase">Seguridad Cero Exposición</span>
+        <h1 class="text-xl font-extrabold text-white">Consola Gerencial Privada</h1>
+        <p class="text-xs text-gray-400">Validación criptográfica SHA-256 contra Firebase.</p>
+      </div>
+
+      <div id="firstTimeSetupBox" class="hidden bg-amber-950/70 border border-amber-400/50 rounded-xl p-3 text-xs text-amber-200">
+        <i class="fa-solid fa-key mr-1"></i> <b>Primera Configuración Detectada:</b> Escribe tu nueva clave maestra abajo para registrarla encriptada en Firebase.
+      </div>
+
+      <form onsubmit="verifyMasterGate(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-gray-300 mb-1">Clave Maestra Gerencial:</label>
+          <input type="password" id="masterPassInput" required autocomplete="current-password" placeholder="••••••••" class="w-full bg-black border border-white/25 rounded-xl px-3.5 py-3 text-white text-center text-base tracking-widest" />
+        </div>
+        <button type="submit" id="btnUnlockMaster" class="w-full bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold py-3 rounded-xl border border-[#d4af37]/50">
+          <i class="fa-solid fa-lock-open mr-1.5"></i> Desbloquear Sistema Central
+        </button>
+      </form>
+      <div class="text-center">
+        <a href="index.html" class="text-[11px] text-gray-400 hover:text-white underline">← Volver a la tienda pública</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL PRINCIPAL DESBLOQUEADO -->
+  <div id="masterWorkspace" class="hidden flex-col min-h-screen">
+    <header class="bg-[#0d1712] border-b border-[#d4af37]/40 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-40">
+      <div>
+        <span class="text-[10px] font-extrabold uppercase text-[#d4af37]">Control Maestro Operacional</span>
+        <h2 class="text-base font-extrabold text-white">Fitocosmética, Perfumes, Productos y Servicios al 100%</h2>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button type="button" onclick="showBrainTab('laboratorio')" class="bg-purple-800 hover:bg-purple-700 text-white px-3 py-1.5 rounded-lg font-extrabold"><i class="fa-solid fa-flask mr-1"></i>Laboratorio y Fórmulas</button>
+        <button type="button" onclick="showBrainTab('llaves'); document.getElementById('btab-llaves')?.scrollIntoView({behavior:'smooth'})" class="bg-[#25D366] text-black px-3 py-1.5 rounded-lg font-extrabold"><i class="fa-brands fa-whatsapp mr-1"></i>Delegar / Llaves</button>
+        <a href="operaciones.html" target="_blank" class="bg-emerald-800 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg font-bold">Oficina Aliados</a>
+        <a href="index.html" target="_blank" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg font-bold">Ver Portal</a>
+        <button type="button" onclick="logoutMaster()" class="bg-red-900/80 hover:bg-red-800 text-white px-3 py-1.5 rounded-lg font-bold">Bloquear</button>
+      </div>
+    </header>
+
+    <!-- PESTAÑAS DEL CEREBRO CENTRAL -->
+    <nav class="bg-black/70 border-b border-white/10 px-4 py-2 flex gap-2 overflow-x-auto text-xs whitespace-nowrap">
+      <button type="button" onclick="showBrainTab('config')" data-btab="config" class="btab-btn bg-[#d4af37] text-black font-extrabold px-3 py-1.5 rounded-lg">1. Tasas, Fiscal y Videos</button>
+      <button type="button" onclick="showBrainTab('calle')" data-btab="calle" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">2. Control de Calle, Cobradores y FitoCuotas</button>
+      <button type="button" onclick="showBrainTab('inventario')" data-btab="inventario" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">3. Almacenes, Catálogos y Precios</button>
+      <button type="button" onclick="showBrainTab('laboratorio')" data-btab="laboratorio" class="btab-btn bg-white/10 text-purple-200 font-bold px-3 py-1.5 rounded-lg">4. Laboratorio, Fórmulas y Pedidos</button>
+      <button type="button" onclick="showBrainTab('proveedores')" data-btab="proveedores" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">5. Buzón Proveedores y Aliados</button>
+      <button type="button" onclick="showBrainTab('construccion')" data-btab="construccion" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">6. Bienes Raíces y Obras (C.A.)</button>
+      <button type="button" onclick="showBrainTab('llaves')" data-btab="llaves" class="btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg">7. Llaves Operativas (7 Áreas)</button>
+    </nav>
+
+    <main class="max-w-6xl mx-auto w-full p-4 flex-grow space-y-6 text-xs">
+
+      <!-- TABLERO FINANCIERO GERENCIAL EN TIEMPO REAL -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-[#0d1712] border border-sky-500/40 rounded-2xl p-4 space-y-1">
+          <span class="text-[10px] font-extrabold uppercase text-sky-300 block">Capital de Proveedores (No Gravable)</span>
+          <strong id="mKpiCapitalProv" class="text-xl font-extrabold text-white">$0.00</strong>
+          <span class="text-[10px] text-gray-400 block">Dinero de terceros / separado</span>
+        </div>
+        <div class="bg-[#0d1712] border border-amber-500/40 rounded-2xl p-4 space-y-1">
+          <span class="text-[10px] font-extrabold uppercase text-amber-300 block">Fondo Reserva SENIAT (16.5%)</span>
+          <strong id="mKpiReservaSeniat" class="text-xl font-extrabold text-amber-300">$0.00</strong>
+          <span class="text-[10px] text-gray-400 block">Apartado fiscal sobre márgenes</span>
+        </div>
+        <div class="bg-[#0d1712] border border-purple-500/40 rounded-2xl p-4 space-y-1">
+          <span class="text-[10px] font-extrabold uppercase text-purple-300 block">Comisiones Aliados / Vendedores</span>
+          <strong id="mKpiComisionesAliados" class="text-xl font-extrabold text-purple-200">$0.00</strong>
+          <span class="text-[10px] text-gray-400 block">Bonos generados por cierres</span>
+        </div>
+        <div class="bg-gradient-to-br from-[#0f3a24] to-[#081b12] border-2 border-[#d4af37] rounded-2xl p-4 space-y-1 shadow-lg">
+          <span class="text-[10px] font-extrabold uppercase text-[#d4af37] block">Tu Ganancia Neta Libre (100% Tuya)</span>
+          <strong id="mKpiGananciaNeta" class="text-2xl font-extrabold text-emerald-400">$0.00</strong>
+          <span class="text-[10px] text-emerald-200 block">Utilidad limpia tras SENIAT y bonos</span>
+        </div>
+      </section>
+
+      <!-- TAB 1: CONFIGURACIÓN BCV, BLINDAJE FISCAL Y VIDEOS -->
+      <section id="btab-config" class="btab-panel space-y-5">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-[#d4af37]">💱 Tasas Cambiarias y Blindaje Fiscal (SENIAT)</h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://www.bcv.org.ve/" target="_blank" rel="noopener noreferrer" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                <i class="fa-solid fa-building-columns"></i> Consultar Portal Oficial BCV ↗
+              </a>
+              <button type="button" id="btnSyncBcvAuto" onclick="triggerAutoBcvFetch()" class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg border border-emerald-400/40 flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate"></i> Sincronizar Tasa BCV Automática
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-gray-300 font-bold">Tasa Oficial BCV (Bs/$):</label>
+                <span id="bcvLastSyncBadge" class="text-[10px] text-emerald-400 font-semibold">Manual / En línea</span>
+              </div>
+              <input type="number" step="0.01" id="mBcvRate" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+              <label class="flex items-center gap-1.5 mt-1.5 cursor-pointer text-[11px] text-gray-300">
+                <input type="checkbox" id="mAutoBcvEnabled" class="accent-emerald-500" checked /> Actualizar tasa BCV automáticamente al abrir el sistema
+              </label>
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Tasa Reposición USDT (Bs/$):</label>
+              <input type="number" step="0.01" id="mUsdtRate" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-amber-300 font-bold mb-1">Reserva Fiscal SENIAT (%):</label>
+              <input type="number" step="0.1" id="mSeniatTaxPct" value="16.5" class="w-full bg-black border border-amber-500/40 rounded-xl px-3 py-2 text-white font-bold" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">WhatsApp Central de Ventas:</label>
+              <input type="text" id="mSalesWa" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold" />
+            </div>
+          </div>
+
+          <div class="bg-black/50 border border-amber-500/30 rounded-xl p-4 space-y-3">
+            <h4 class="font-bold text-amber-300"><i class="fa-solid fa-shield-halved mr-1"></i> Control de Exposición de RIF y Prelanzamiento</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-gray-300 font-bold mb-1">Razón Social Comercial:</label>
+                <input type="text" id="mRazonSocial" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              </div>
+              <div>
+                <label class="block text-gray-300 font-bold mb-1">RIF Comercial (Oculto mientras no actives el check):</label>
+                <input type="text" id="mRifComercial" placeholder="Dejar vacío o en reserva hasta declarar" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer text-white font-bold">
+                <input type="checkbox" id="mModoPrelanzamiento" class="accent-[#d4af37]" /> Mostrar cintillo de Prelanzamiento en todas las páginas
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-amber-300 font-bold">
+                <input type="checkbox" id="mMostrarRifPublico" class="accent-amber-500" /> Hacer visible el RIF en pies de página públicos
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-black/60 border border-emerald-500/30 rounded-xl p-4 space-y-3">
+            <h4 class="font-bold text-emerald-300">⚖️ Calculadora de Separación Contable (Capital Terceros vs Utilidad Gravable SENIAT)</h4>
+            <p class="text-gray-400">Calcula cuánto corresponde al proveedor dueño del bien (no gravable para ti) y cuál es tu utilidad neta real tras descontar la comisión del aliado.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <input type="number" step="0.01" id="simVentaUsd" placeholder="Precio Venta Cliente ($)" oninput="calcSeniatPreview()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <input type="number" step="0.01" id="simProvUsd" placeholder="Capital Proveedor ($)" oninput="calcSeniatPreview()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <input type="number" step="1" id="simComPct" value="20" placeholder="% Comisión Aliado" oninput="calcSeniatPreview()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <div id="simSeniatResult" class="bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-2 text-[11px] text-emerald-200 flex items-center">
+                Ingresa montos para ver desglose...
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-[#d4af37]">🎬 Videos Informativos Editables por Módulo</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Principal / Perfumería (`videoHome`):</label>
+              <input type="url" id="mVidHome" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-[#d4af37] font-bold mb-1">✨ Video Arte del Layering (`videoLayering`):</label>
+              <input type="url" id="mVidLayering" placeholder="URL Video Oficial Layering (YouTube / Shorts / MP4)" class="w-full bg-black border border-[#d4af37]/50 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Fitocosmética (`videoFitocosmetica`):</label>
+              <input type="url" id="mVidFito" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Alimentos y Postres (`videoAlimentos`):</label>
+              <input type="url" id="mVidAlimentos" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Variedades y FitoCuotas (`videoCatalogos`):</label>
+              <input type="url" id="mVidCatalogos" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Video Bienes Raíces y Obras C.A. (`videoConstruccionInmob`):</label>
+              <input type="url" id="mVidConstruccion" placeholder="URL YouTube / Shorts / TikTok / MP4" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-purple-300 font-bold mb-1">🚀 Video Agencia Digital & Impulso IA (`videoAgencia` — TikTok / YouTube / MP4):</label>
+              <input type="url" id="mVidAgencia" placeholder="URL Video Muestra Agencia Digital (TikTok / YouTube / Shorts / MP4)" class="w-full bg-black border border-purple-500/40 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-emerald-300 font-bold mb-1">🤝 Video Inducción Aliados Independientes por Comisiones (`videoSales`):</label>
+              <input type="url" id="mVidSales" placeholder="URL Video Capacitación y Comisiones 20% (Aparece en Aliados y Oficina Digital)" class="w-full bg-black border border-emerald-500/40 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <button type="button" onclick="saveMasterConfig()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl border border-[#d4af37]/50">
+            💾 Guardar y Sincronizar en Todo el Ecosistema
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 2: CONTROL DE CALLE, TRABAJADORES INDEPENDIENTES MULTI-ROL Y FITOCUOTAS -->
+      <section id="btab-calle" class="btab-panel hidden space-y-5">
+        <div class="bg-[#0d1712] border border-[#d4af37]/40 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-[#d4af37]">🤝 Crear Trabajador Independiente por Comisiones (Multi-Rol)</h3>
+              <p class="text-gray-400">Genera su código personal y enlace de sesión aislada. Puedes activar 1 o los 4 roles para la misma persona.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Nombre Completo *</label>
+              <input type="text" id="newIndNombre" placeholder="Ej. Luis Ramírez" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">WhatsApp (58...) *</label>
+              <input type="tel" id="newIndWa" placeholder="Ej. 584121234567" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Zona / Ruta *</label>
+              <input type="text" id="newIndZona" placeholder="Ej. Ocumare / Ciudad Bolívar" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">% Comisión</label>
+              <input type="number" id="newIndComPct" value="20" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4 bg-black/50 p-3 rounded-xl border border-white/10">
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-white">
+              <input type="checkbox" id="roleVentas" checked class="accent-[#d4af37]" /> 💻 Ventas Web y Catálogos
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-emerald-300">
+              <input type="checkbox" id="roleCobranzas" checked class="accent-emerald-500" /> 💵 Cobranzas en Calle
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-amber-300">
+              <input type="checkbox" id="roleFitocuotas" checked class="accent-amber-500" /> 💳 Ejecutivo FitoCuotas
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-sky-300">
+              <input type="checkbox" id="roleInmob" class="accent-sky-500" /> 🏗️ Agente Inmobiliario (C.A.)
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer font-bold text-purple-300">
+              <input type="checkbox" id="roleAgenciaIA" class="accent-purple-500" /> 🚀 Especialista Agencia IA / Web
+            </label>
+          </div>
+
+          <button type="button" onclick="createDirectIndependentAlly()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl border border-[#d4af37]/50">
+            🚀 Generar Código y Ventana Aislada de Aliado
+          </button>
+
+          <div id="activeAlliesList" class="space-y-2 pt-2"></div>
+        </div>
+
+        <!-- TOMA DE RUTA COMPLETA EN CAMPO Y PAUSA DE COMISIÓN DE COBRADOR -->
+        <div class="bg-[#0d1712] border border-amber-500/40 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-amber-300">🗺️ Enganchar / Tomar Ruta Completa en Campo (Pausa Comisión de Cobrador)</h3>
+          <p class="text-gray-400">Cuando viajes a una zona (como Bolívar o Cúa) o inspecciones una ruta, engancha la zona completa para que las comisiones del cobrador asignado queden pausadas durante tu gestión directa sin reasignar cliente por cliente.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" id="takeoverZoneInput" placeholder="Zona o Ruta (Ej. Bolívar / Cúa)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="takeoverAgentCodeInput" placeholder="Código Cobrador a Pausar (Ej. FITO-1234)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white uppercase" />
+            <div class="flex gap-1.5">
+              <button type="button" onclick="activateRouteTakeoverMaster()" class="flex-1 bg-amber-500 hover:bg-amber-400 text-black font-extrabold px-3 py-2 rounded-xl">Enganchar Ruta</button>
+              <button type="button" onclick="releaseRouteTakeoverMaster()" class="bg-white/10 hover:bg-white/20 text-white font-bold px-3 py-2 rounded-xl">Liberar</button>
+            </div>
+          </div>
+          <div id="routeTakeoverStatusBox" class="text-[11px] text-emerald-300 font-bold"></div>
+        </div>
+
+        <!-- ASIGNACIÓN DE MERCANCÍA FÍSICA A RUTA / CAMPO -->
+        <div class="bg-[#0d1712] border border-emerald-500/40 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-emerald-300">📦 Asignación de Mercancía Física a Ruta o Gestión en Campo</h3>
+          <p class="text-gray-400">Registra qué mercancía física sale a una zona o viaje (por ejemplo a Bolívar) y a qué ruta o gestión queda vinculada.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <input type="text" id="physItemNameInput" placeholder="Producto / Fragancia / Stock" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="number" step="0.01" id="physQtyInput" placeholder="Cantidad (und / ml)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="physTargetInput" placeholder="Ruta o Responsable (Ej. Ruta Bolívar)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <button type="button" onclick="savePhysicalStockAssignment()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-2 rounded-xl">Asignar Mercancía</button>
+          </div>
+          <div id="physicalStockLogBox" class="space-y-1.5 pt-1"></div>
+        </div>
+
+        <!-- BASE DE DATOS MAESTRA DE CLIENTES EN CALLE Y REASIGNACIÓN -->
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-emerald-300">📋 Base de Datos Maestra de Clientes en Calle & FitoCuotas</h3>
+              <p class="text-gray-400">Supervisa todos los clientes registrados por tus cobradores, cobra directo por WhatsApp o reasigna cualquier cliente a otro cobrador con un clic.</p>
+            </div>
+          </div>
+          <div id="masterClientsStreetList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ALMACENES INTERNOS, CREACIÓN DE CATÁLOGOS, EDICIÓN (LÁPIZ) Y BORRADO -->
+      <section id="btab-inventario" class="btab-panel hidden space-y-5">
+
+        <!-- RESUMEN VISUAL DE LOS 4 ALMACENES INTERNOS -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <button type="button" onclick="selectWarehouseTab('rawMaterials')" id="whCard_rawMaterials" class="text-left bg-[#0d1712] border-2 border-[#d4af37] rounded-2xl p-3.5 space-y-1 transition">
+            <span class="text-[10px] font-extrabold uppercase text-amber-300 block">1. Almacén Materia Prima</span>
+            <strong id="kpiWhRaw" class="text-lg font-extrabold text-white">0 ítems</strong>
+            <span class="text-[10px] text-gray-400 block">Extractos, alcohol, insumos</span>
+          </button>
+          <button type="button" onclick="selectWarehouseTab('labEssences')" id="whCard_labEssences" class="text-left bg-[#0d1712] border border-white/15 rounded-2xl p-3.5 space-y-1 transition">
+            <span class="text-[10px] font-extrabold uppercase text-purple-300 block">2. Laboratorio Esencias/Frascos</span>
+            <strong id="kpiWhLab" class="text-lg font-extrabold text-white">0 ítems</strong>
+            <span class="text-[10px] text-gray-400 block">Esencias puras (ml) y envases</span>
+          </button>
+          <button type="button" onclick="selectWarehouseTab('multirrubro')" id="whCard_multirrubro" class="text-left bg-[#0d1712] border border-white/15 rounded-2xl p-3.5 space-y-1 transition">
+            <span class="text-[10px] font-extrabold uppercase text-emerald-300 block">3. Almacén Multirrubro</span>
+            <strong id="kpiWhMulti" class="text-lg font-extrabold text-white">0 ítems</strong>
+            <span class="text-[10px] text-gray-400 block">Productos listos por catálogo</span>
+          </button>
+          <button type="button" onclick="selectWarehouseTab('supplierStock')" id="whCard_supplierStock" class="text-left bg-[#0d1712] border border-white/15 rounded-2xl p-3.5 space-y-1 transition">
+            <span class="text-[10px] font-extrabold uppercase text-sky-300 block">4. Stock con Proveedores</span>
+            <strong id="kpiWhSup" class="text-lg font-extrabold text-white">0 ítems</strong>
+            <span class="text-[10px] text-gray-400 block">Mercancía de terceros</span>
+          </button>
+        </div>
+
+        <!-- CREADOR DE NUEVOS CATÁLOGOS / RUBROS DINÁMICOS -->
+        <div class="bg-[#0d1712] border border-[#d4af37]/40 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#d4af37]">🗂️ Creación de Catálogos y Rubros desde Almacén</h3>
+              <p class="text-[11px] text-gray-400">Cuando entre un nuevo rubro o línea de mercancía, crea aquí su catálogo para clasificar el stock y publicarlo.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="newCatalogNameInput" placeholder="Nombre del nuevo catálogo/rubro (Ej. Repuestos, Calzado, Limpieza)" class="flex-grow bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="number" id="newCatalogRetailPct" value="80" placeholder="% Detal" class="w-24 bg-black border border-white/20 rounded-xl px-2.5 py-2 text-white text-center" title="Margen Detal %" />
+            <input type="number" id="newCatalogWholesalePct" value="40" placeholder="% Mayor" class="w-24 bg-black border border-white/20 rounded-xl px-2.5 py-2 text-white text-center" title="Margen Mayor %" />
+            <button type="button" onclick="createNewCatalogFromMaster()" class="bg-[#d4af37] hover:bg-amber-400 text-black font-extrabold px-4 py-2 rounded-xl">+ Crear Catálogo</button>
+          </div>
+          <div id="activeCatalogsPills" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <!-- FORMULARIO DE INGRESO / EDICIÓN CON LÁPIZ EN ALMACÉN -->
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="whFormTitle" class="text-base font-extrabold text-emerald-300">📦 Asentar Mercancía en Almacén</h3>
+            <select id="whTargetSelector" onchange="selectWarehouseTab(this.value)" class="bg-black border border-[#d4af37]/50 rounded-xl px-3 py-1.5 text-white font-bold">
+              <option value="rawMaterials">1. Almacén de Materia Prima</option>
+              <option value="labEssences">2. Laboratorio (Esencias y Frascos)</option>
+              <option value="multirrubro">3. Almacén Multirrubro (Catálogos)</option>
+              <option value="supplierStock">4. Almacén Stock con Proveedores</option>
+            </select>
+          </div>
+
+          <input type="hidden" id="whEditItemId" value="" />
+          <input type="hidden" id="whEditSourceKey" value="" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+            <input type="text" id="whItemName" placeholder="Nombre del producto / materia prima" class="sm:col-span-2 bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <select id="whItemCatalog" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white"></select>
+            <input type="number" step="0.01" id="whItemCost" placeholder="Costo Lote/Und ($)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="number" step="0.01" id="whItemStock" placeholder="Cantidad / Stock" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="whItemUnitOrSupplier" placeholder="Unidad (ml/kg/und) o Proveedor" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input type="url" id="whItemImgUrl" placeholder="🔗 Enlace URL de Foto del Producto (Google Drive / Web / IA — Cero archivos pesados)" class="bg-black border border-sky-500/40 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="whItemDesc" placeholder="Descripción breve o notas del producto (opcional)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+
+          <div id="whExtraLabFields" class="hidden grid-cols-1 sm:grid-cols-3 gap-2">
+            <select id="whLabSubType" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white">
+              <option value="perfumes">✨ Esencia Pura de Perfume (ml)</option>
+              <option value="bottles">🧴 Frasco / Envase (und)</option>
+            </select>
+            <input type="text" id="whLabNotesOrMl" placeholder="Notas olfativas o Capacidad ml (Ej. 30)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <select id="whLabGender" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white">
+              <option value="Unisex">Unisex</option>
+              <option value="Dama">Dama</option>
+              <option value="Caballero">Caballero</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="btnSaveWhItem" onclick="saveItemToSelectedWarehouse()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl border border-[#d4af37]/40">+ Guardar en Almacén Seleccionado</button>
+            <button type="button" id="btnCancelWhEdit" onclick="cancelWarehouseEdit()" class="hidden bg-white/10 hover:bg-white/20 text-gray-200 font-bold px-4 py-2.5 rounded-xl">Cancelar Edición</button>
+          </div>
+        </div>
+
+        <!-- DISTRIBUCIÓN DE MERCANCÍA DESDE ALMACÉN A RESPONSABLES / ALIADOS -->
+        <div class="bg-[#0d1712] border border-sky-500/40 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-sky-300">🚚 Distribuir / Asignar Mercancía desde Almacén a Responsable</h3>
+          <p class="text-gray-400">Selecciona un artículo disponible en cualquiera de los almacenes, descuenta la cantidad despachada y asígnala a un aliado, cobrador o ruta.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="distWarehouseSelect" onchange="populateDistributionItems()" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white">
+              <option value="multirrubro">Almacén Multirrubro</option>
+              <option value="rawMaterials">Almacén Materia Prima</option>
+              <option value="perfumes">Laboratorio Esencias</option>
+              <option value="bottles">Laboratorio Frascos</option>
+              <option value="supplierStock">Stock Proveedores</option>
+            </select>
+            <select id="distItemSelect" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white"></select>
+            <input type="number" step="0.01" id="distQtyInput" placeholder="Cantidad a entregar" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="distAssigneeInput" placeholder="Nombre o Código Aliado / Ruta" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <button type="button" onclick="executeWarehouseDistribution()" class="bg-sky-700 hover:bg-sky-600 text-white font-extrabold px-4 py-2 rounded-xl">✅ Descontar de Almacén y Asignar Entrega</button>
+        </div>
+
+        <!-- LISTADO DETALLADO DEL ALMACÉN ACTIVO CON LÁPIZ (EDITAR) Y BASURITA (ELIMINAR) -->
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 id="whListHeading" class="font-extrabold text-white text-sm">Existencias en Almacén</h4>
+            <input type="text" id="whSearchFilter" oninput="renderWarehouseListOnly()" placeholder="Filtrar por nombre o catálogo..." class="bg-black border border-white/20 rounded-xl px-3 py-1.5 text-white text-xs" />
+          </div>
+          <div id="masterInventoryList" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LABORATORIO, FÓRMULAS PREDETERMINADAS, SEMÁFORO DE FALTANTES Y COLA DE PERFUMERÍA -->
+      <section id="btab-laboratorio" class="btab-panel hidden space-y-5">
+
+        <!-- COLA DE PEDIDOS DE PERFUMERÍA / LAYERING ENVIADOS DESDE LA WEB -->
+        <div class="bg-[#0d1712] border-2 border-[#d4af37]/50 rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-[#d4af37]">Conexión Directa Tienda → Laboratorio</span>
+              <h3 class="text-base font-extrabold text-white">🧪 Órdenes de Perfumería y Layering Solicitadas por Clientes</h3>
+              <p class="text-gray-400">Cada perfume o fusión Layering pedido desde la barra interactiva llega aquí con su fórmula exacta. Al marcar <b>Elaborar y Descontar</b>, se descuentan los ml de esencia, frasco y Perfumol del almacén.</p>
+            </div>
+          </div>
+          <div id="labPerfumeQueueList" class="space-y-2"></div>
+        </div>
+
+        <!-- CREADOR DE FÓRMULAS PREDETERMINADAS MULTI-INGREDIENTE -->
+        <div class="bg-[#0d1712] border border-purple-500/40 rounded-2xl p-5 space-y-4">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-purple-300">Recetario Maestro del Laboratorio</span>
+            <h3 class="text-base font-extrabold text-white">🧬 Crear / Guardar Fórmula Predeterminada (Multi-Ingrediente)</h3>
+            <p class="text-gray-400">Arma la receta exacta de cualquier producto (ej. Mentol, Crema Bio-Regeneradora, Shampoo) seleccionando los ingredientes del almacén de materia prima y guárdala para usarla cuando quieras.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <input type="text" id="forNewName" placeholder="Nombre del Producto / Fórmula (Ej. Mentol Artesanal 30g)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <select id="forNewDept" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white"></select>
+            <input type="url" id="forNewImg" placeholder="URL de Foto del Producto (opcional)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+
+          <!-- Constructor de ingredientes de la fórmula -->
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3.5 space-y-2.5">
+            <label class="font-bold text-purple-300 block">Agregar Ingredientes desde Almacén de Materia Prima / Laboratorio:</label>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+              <select id="forIngMaterialSel" class="sm:col-span-2 bg-black border border-white/20 rounded-xl px-3 py-2 text-white"></select>
+              <input type="number" step="0.001" id="forIngQtyInput" placeholder="Cant. por 1 unidad (Ej. 15)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+              <button type="button" onclick="addIngredientToDraftFormula()" class="bg-purple-700 hover:bg-purple-600 text-white font-bold px-3 py-2 rounded-xl">+ Añadir Ingrediente</button>
+            </div>
+            <div id="draftFormulaIngredientsBox" class="space-y-1.5 pt-1 text-xs"></div>
+          </div>
+
+          <input type="text" id="forNewNotes" placeholder="Instrucciones de preparación / maceración / observaciones" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          <button type="button" onclick="saveMasterPredeterminedFormula()" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-5 py-2.5 rounded-xl border border-[#d4af37]/50">
+            💾 Guardar Fórmula Predeterminada en el Sistema
+          </button>
+        </div>
+
+        <!-- VERIFICADOR DE FALTANTES EN ALMACÉN Y PRODUCCIÓN DE LOTE -->
+        <div class="bg-[#0d1712] border border-emerald-500/40 rounded-2xl p-5 space-y-4">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase text-emerald-300">Control Inteligente de Materia Prima</span>
+            <h3 class="text-base font-extrabold text-white">🔍 Verificar Faltantes y Elaborar Lote desde Fórmula Predeterminada</h3>
+            <p class="text-gray-400">Selecciona una fórmula guardada e indica cuántas unidades vas a elaborar. El sistema revisará tu almacén y te dirá exactamente qué tienes disponible y qué ingrediente te falta comprar.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="calcFormulaSelect" onchange="runFormulaStockCheck()" class="sm:col-span-2 bg-black border border-white/20 rounded-xl px-3 py-2 text-white"></select>
+            <input type="number" id="calcBatchUnitsInput" value="10" min="1" oninput="runFormulaStockCheck()" placeholder="Unidades a fabricar" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white font-bold text-center" />
+            <button type="button" onclick="runFormulaStockCheck()" class="bg-sky-700 hover:bg-sky-600 text-white font-bold px-3 py-2 rounded-xl">🔍 Verificar Insumos</button>
+          </div>
+
+          <div id="formulaStockCheckResult" class="space-y-2"></div>
+
+          <!-- Lista de Fórmulas Predeterminadas Guardadas -->
+          <div class="pt-3 border-t border-white/10 space-y-2">
+            <h4 class="font-bold text-[#d4af37]">📚 Fórmulas Predeterminadas Guardadas</h4>
+            <div id="savedFormulasList" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: BUZÓN PROVEEDORES Y ALIADOS -->
+      <section id="btab-proveedores" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#d4af37]">🏭 Solicitudes de Proveedores Externos</h3>
+          <div id="inboxProveedoresList" class="space-y-2">Cargando...</div>
+        </div>
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-sky-300">🤝 Solicitudes de Aliados Comerciales</h3>
+          <div id="inboxAliadosList" class="space-y-2">Cargando...</div>
+        </div>
+      </section>
+
+      <!-- TAB 6: MÓDULO C.A. BIENES RAÍCES Y CONSTRUCCIÓN -->
+      <section id="btab-construccion" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1b31] border border-sky-500/40 rounded-2xl p-5 space-y-4">
+          <h3 class="text-base font-extrabold text-sky-300">🏗️ Configuración Compañía Anónima Aliada (Bienes Raíces y Obras)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">Razón Social de la C.A.:</label>
+              <input type="text" id="caRazSocInput" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="block text-gray-300 font-bold mb-1">RIF / Estatus Legal C.A.:</label>
+              <input type="text" id="caRifInput" class="w-full bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <button type="button" onclick="saveCaEntityConfig()" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2 rounded-xl">Guardar Datos Entidad C.A.</button>
+        </div>
+
+        <div class="bg-[#0d1b31] border border-[#d4af37]/40 rounded-2xl p-5 space-y-3">
+          <h4 class="font-bold text-[#d4af37]">+ Publicar Inmueble, Terreno, Vehículo o Maquinaria</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <select id="newAssetTipo" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white">
+              <option value="Inmueble">Casa / Terreno</option>
+              <option value="Vehiculo">Vehículo</option>
+              <option value="Maquinaria">Maquinaria</option>
+            </select>
+            <input type="text" id="newAssetTitulo" placeholder="Título (Ej. Casa 3H Ocumare)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="text" id="newAssetUbic" placeholder="Ubicación" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+            <input type="number" id="newAssetUsd" placeholder="Precio USD ($)" class="bg-black border border-white/20 rounded-xl px-3 py-2 text-white" />
+          </div>
+          <input type="url" id="newAssetImgUrl" placeholder="🔗 Enlace URL de Foto del Inmueble / Vehículo (Google Drive / Web)" class="w-full bg-black border border-sky-500/40 rounded-xl px-3 py-2 text-white" />
+          <button type="button" onclick="addCaAsset()" class="bg-[#d4af37] text-black font-extrabold px-4 py-2 rounded-xl">Publicar Activo en Vitrina C.A.</button>
+          <div id="caPresupuestosInbox" class="pt-3 space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: LLAVES OPERATIVAS DELEGADAS (7 ÁREAS CON ACCESOS ENCAPSULADOS Y WHATSAPP) -->
+      <section id="btab-llaves" class="btab-panel hidden space-y-4">
+        <div class="bg-[#0d1712] border border-white/15 rounded-2xl p-5 space-y-3">
+          <h3 class="text-base font-extrabold text-[#d4af37]">🔑 Delegación de Tareas Administrativas a Agentes Externos (`operaciones.html`)</h3>
+          <p class="text-gray-400">Cada llave abre una ventana encapsulada exclusiva para esa tarea (Almacén, Contador SENIAT, Especialista IA/Fotos, Despachos, Laboratorio, Territorio o Bienes Raíces). Toca <b class="text-[#25D366]">Generar Link y Enviar WhatsApp</b> para activar y enviar el enlace temporal, y <b class="text-red-400">Revocar y Rotar</b> al terminar.</p>
+          <div id="keysGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const MASTER_SESSION_KEY = "fito_master_unlocked_v20";
+    const MODULOS_7 = [
+      { id: "almacen", nombre: "1. Almacén e Inventario (Lápiz y Basura)", prefijo: "ALM" },
+      { id: "contabilidad", nombre: "2. Contabilidad y SENIAT (Auditoría Fiscal)", prefijo: "CON" },
+      { id: "redes", nombre: "3. Agencia IA, Fotos y Catálogo", prefijo: "RED" },
+      { id: "soporte", nombre: "4. Atención y Despachos", prefijo: "SOP" },
+      { id: "laboratorio", nombre: "5. Laboratorio, Fórmulas y Calidad", prefijo: "LAB" },
+      { id: "territorio", nombre: "6. Territorio y Cobranza", prefijo: "TER" },
+      { id: "inmobiliaria", nombre: "7. Bienes Raíces y Obras (C.A.)", prefijo: "OBR" }
+    ];
+
+    let activeAlliesCache = [];
+    let currentWarehouseTab = "rawMaterials";
+    let draftFormulaIngredients = [];
+
+    function selectWarehouseTab(tabKey) {
+      currentWarehouseTab = tabKey || "rawMaterials";
+      const sel = document.getElementById("whTargetSelector");
+      if (sel && sel.value !== currentWarehouseTab) sel.value = currentWarehouseTab;
+
+      ["rawMaterials", "labEssences", "multirrubro", "supplierStock"].forEach(k => {
+        const card = document.getElementById("whCard_" + k);
+        if (card) {
+          card.className = (k === currentWarehouseTab)
+            ? "text-left bg-[#0d1712] border-2 border-[#d4af37] rounded-2xl p-3.5 space-y-1 transition shadow-lg"
+            : "text-left bg-[#0d1712] border border-white/15 rounded-2xl p-3.5 space-y-1 transition hover:border-white/30";
+        }
+      });
+
+      const extraLab = document.getElementById("whExtraLabFields");
+      if (extraLab) {
+        if (currentWarehouseTab === "labEssences") {
+          extraLab.classList.remove("hidden");
+          extraLab.classList.add("grid");
+        } else {
+          extraLab.classList.add("hidden");
+          extraLab.classList.remove("grid");
+        }
+      }
+
+      const titles = {
+        rawMaterials: "1. Almacén de Materia Prima e Insumos",
+        labEssences: "2. Laboratorio: Esencias Puras (ml) y Frascos",
+        multirrubro: "3. Almacén Multirrubro (Productos Listos por Catálogo)",
+        supplierStock: "4. Almacén de Stock con Proveedores Terceros"
+      };
+      const hTitle = document.getElementById("whFormTitle");
+      if (hTitle) hTitle.textContent = "📦 Asentar / Editar en: " + (titles[currentWarehouseTab] || "Almacén");
+      const hList = document.getElementById("whListHeading");
+      if (hList) hList.textContent = "Existencias en " + (titles[currentWarehouseTab] || "Almacén");
+
+      renderWarehouseListOnly();
+    }
+
+    function createNewCatalogFromMaster() {
+      if (!window.FitoCore || typeof FitoCore.addCustomRubro !== "function") return;
+      const name = document.getElementById("newCatalogNameInput").value.trim();
+      const retailPct = parseFloat(document.getElementById("newCatalogRetailPct").value) || 80;
+      const wholesalePct = parseFloat(document.getElementById("newCatalogWholesalePct").value) || 40;
+      if (!name) return alert("Escribe el nombre del nuevo catálogo o rubro.");
+
+      FitoCore.addCustomRubro(name);
+      const st = FitoCore.getState();
+      if (!st.config.margins) st.config.margins = {};
+      st.config.margins[name] = { retail: retailPct, wholesale: wholesalePct };
+      FitoCore.persistState();
+
+      document.getElementById("newCatalogNameInput").value = "";
+      refreshCatalogSelectorsAndPills(st);
+      alert(`✅ Catálogo "${name}" creado (Detal: +${retailPct}% / Mayor: +${wholesalePct}%). Ya puedes asignar productos desde el almacén.`);
+    }
+
+    function refreshCatalogSelectorsAndPills(state) {
+      const rubros = (window.FitoCore && typeof FitoCore.ensureEcosystemNodes === "function")
+        ? FitoCore.ensureEcosystemNodes()
+        : ((state.config && state.config.customRubros) || ["Perfumería", "Fitocosmética", "Alimentos", "Variedades"]);
+
+      ["whItemCatalog", "forNewDept"].forEach(selId => {
+        const catSel = document.getElementById(selId);
+        if (catSel) {
+          const prev = catSel.value;
+          catSel.innerHTML = rubros.map(r => `<option value="${r}">${r}</option>`).join("");
+          if (prev && rubros.includes(prev)) catSel.value = prev;
+        }
+      });
+
+      const pillsBox = document.getElementById("activeCatalogsPills");
+      if (pillsBox) {
+        pillsBox.innerHTML = rubros.map(r => {
+          const m = (state.config && state.config.margins && state.config.margins[r]) || { retail: 80, wholesale: 40 };
+          return `<span class="bg-black/70 border border-[#d4af37]/35 text-gray-200 px-2.5 py-1 rounded-full text-[11px]">📁 <b class="text-white">${r}</b> <span class="text-emerald-400">(+${m.retail}% / +${m.wholesale}%)</span></span>`;
+        }).join("");
+      }
+    }
+
+    function editWarehouseItemMaster(sourceKey, id) {
+      if (!window.FitoCore) return;
+      const st = FitoCore.getState();
+      const list = Array.isArray(st[sourceKey]) ? st[sourceKey] : [];
+      const item = list.find(x => x && String(x.id) === String(id));
+      if (!item) return;
+
+      if (sourceKey === "perfumes" || sourceKey === "bottles") {
+        selectWarehouseTab("labEssences");
+        document.getElementById("whLabSubType").value = sourceKey;
+        document.getElementById("whLabNotesOrMl").value = sourceKey === "perfumes" ? (item.notes || "") : (item.ml || 30);
+        if (sourceKey === "perfumes") document.getElementById("whLabGender").value = item.gender || "Unisex";
+      } else {
+        selectWarehouseTab(sourceKey);
+      }
+
+      document.getElementById("whEditItemId").value = item.id;
+      document.getElementById("whEditSourceKey").value = sourceKey;
+      document.getElementById("whItemName").value = item.name || "";
+      document.getElementById("whItemCatalog").value = item.dept || item.rubro || item.category || "Variedades";
+      document.getElementById("whItemCost").value = item.costLot ?? item.lotCost ?? item.costUsdt ?? item.cost ?? 0;
+      document.getElementById("whItemStock").value = item.stockMl ?? item.qty ?? item.stock ?? 0;
+      document.getElementById("whItemUnitOrSupplier").value = item.supplier || item.unit || "";
+      document.getElementById("whItemImgUrl").value = item.img || "";
+      document.getElementById("whItemDesc").value = item.desc || item.notes || "";
+
+      const btnSave = document.getElementById("btnSaveWhItem");
+      if (btnSave) btnSave.textContent = "✏️ Guardar Cambios Editados";
+      document.getElementById("btnCancelWhEdit")?.classList.remove("hidden");
+      document.getElementById("whFormTitle")?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function cancelWarehouseEdit() {
+      document.getElementById("whEditItemId").value = "";
+      document.getElementById("whEditSourceKey").value = "";
+      document.getElementById("whItemName").value = "";
+      document.getElementById("whItemCost").value = "";
+      document.getElementById("whItemStock").value = "";
+      document.getElementById("whItemUnitOrSupplier").value = "";
+      document.getElementById("whItemImgUrl").value = "";
+      document.getElementById("whItemDesc").value = "";
+      const btnSave = document.getElementById("btnSaveWhItem");
+      if (btnSave) btnSave.textContent = "+ Guardar en Almacén Seleccionado";
+      document.getElementById("btnCancelWhEdit")?.classList.add("hidden");
+    }
+
+    function saveItemToSelectedWarehouse() {
+      if (!window.FitoCore || typeof FitoCore.upsertWarehouseRecord !== "function") return;
+      const editId = document.getElementById("whEditItemId").value.trim();
+      const editSource = document.getElementById("whEditSourceKey").value.trim();
+      const name = document.getElementById("whItemName").value.trim();
+      const dept = document.getElementById("whItemCatalog").value || "Variedades";
+      const cost = parseFloat(document.getElementById("whItemCost").value) || 0;
+      const stock = parseFloat(document.getElementById("whItemStock").value) || 0;
+      const extraText = document.getElementById("whItemUnitOrSupplier").value.trim();
+      const imgUrl = document.getElementById("whItemImgUrl").value.trim();
+      const descText = document.getElementById("whItemDesc").value.trim();
+
+      if (!name || cost <= 0 || stock < 0) {
+        return alert("⚠️ Completa nombre, costo mayor a $0 y cantidad válida.");
+      }
+
+      if (imgUrl.startsWith("data:image/")) {
+        return alert("⚠️ Por seguridad de espacio en Firebase, usa únicamente enlaces URL (Google Drive, Web o IA), no archivos pesados.");
+      }
+
+      if (currentWarehouseTab === "labEssences") {
+        const subType = editSource || document.getElementById("whLabSubType").value;
+        const notesOrMl = document.getElementById("whLabNotesOrMl").value.trim();
+        const gender = document.getElementById("whLabGender").value;
+        if (subType === "perfumes") {
+          FitoCore.upsertWarehouseRecord("perfumes", {
+            id: editId || undefined,
+            name,
+            dept: "Perfumería",
+            gender,
+            notes: notesOrMl || descText || "Esencia concentrada",
+            stockMl: stock,
+            stock: stock,
+            costLot: cost,
+            costUsdt: cost,
+            img: imgUrl
+          });
+        } else {
+          FitoCore.upsertWarehouseRecord("bottles", {
+            id: editId || undefined,
+            name,
+            dept: "Perfumería",
+            ml: parseFloat(notesOrMl) || 30,
+            stock: stock,
+            cost: cost,
+            costUsdt: cost,
+            img: imgUrl
+          });
+        }
+      } else if (currentWarehouseTab === "rawMaterials") {
+        FitoCore.upsertWarehouseRecord("rawMaterials", {
+          id: editId || undefined,
+          name,
+          dept,
+          rubro: dept,
+          unit: extraText || "ml",
+          qty: stock,
+          stock: stock,
+          lotCost: cost,
+          costUsdt: cost,
+          img: imgUrl,
+          desc: descText
+        });
+      } else if (currentWarehouseTab === "supplierStock") {
+        FitoCore.upsertWarehouseRecord("supplierStock", {
+          id: editId || undefined,
+          name,
+          dept,
+          category: dept,
+          supplier: extraText || "Proveedor Aliado",
+          stock: stock,
+          costUsdt: cost,
+          img: imgUrl,
+          desc: descText
+        });
+      } else {
+        FitoCore.upsertWarehouseRecord("multirrubro", {
+          id: editId || undefined,
+          name,
+          dept,
+          category: dept,
+          unit: extraText || "und",
+          stock: stock,
+          costUsdt: cost,
+          img: imgUrl,
+          desc: descText || `Disponible en catálogo ${dept}`
+        });
+      }
+
+      cancelWarehouseEdit();
+      alert(editId ? "✏️ Registro actualizado correctamente en el almacén." : "✅ Mercancía asentada en el almacén correctamente.");
+    }
+
+    function populateDistributionItems() {
+      if (!window.FitoCore) return;
+      const st = FitoCore.getState();
+      const wh = document.getElementById("distWarehouseSelect").value;
+      const sel = document.getElementById("distItemSelect");
+      if (!sel) return;
+      const list = Array.isArray(st[wh]) ? st[wh] : [];
+      sel.innerHTML = list.length
+        ? list.map(it => {
+            const disp = it.stockMl ?? it.qty ?? it.stock ?? 0;
+            return `<option value="${it.id}">${it.name} (Disp: ${disp})</option>`;
+          }).join("")
+        : `<option value="">-- Sin existencias en este almacén --</option>`;
+    }
+
+    function executeWarehouseDistribution() {
+      if (!window.FitoCore) return;
+      const st = FitoCore.getState();
+      const wh = document.getElementById("distWarehouseSelect").value;
+      const itemId = document.getElementById("distItemSelect").value;
+      const qty = parseFloat(document.getElementById("distQtyInput").value) || 0;
+      const target = document.getElementById("distAssigneeInput").value.trim();
+
+      if (!itemId || qty <= 0 || !target) {
+        return alert("⚠️ Selecciona un artículo, cantidad mayor a 0 y el aliado o ruta de destino.");
+      }
+
+      const list = Array.isArray(st[wh]) ? st[wh] : [];
+      const item = list.find(x => x && String(x.id) === String(itemId));
+      if (!item) return alert("Artículo no encontrado.");
+
+      const currentStock = Number(item.stockMl ?? item.qty ?? item.stock ?? 0);
+      if (qty > currentStock) {
+        return alert(`⚠️ Stock insuficiente. Disponible actual: ${currentStock}`);
+      }
+
+      const nextStock = Number((currentStock - qty).toFixed(2));
+      item.stock = nextStock;
+      if (item.stockMl !== undefined) item.stockMl = nextStock;
+      if (item.qty !== undefined) item.qty = nextStock;
+
+      FitoCore.assignPhysicalStock(`${item.name} [${wh}]`, qty, target, "Despacho desde almacén");
+      document.getElementById("distQtyInput").value = "";
+      document.getElementById("distAssigneeInput").value = "";
+      populateDistributionItems();
+      alert(`✅ Despachado: ${qty} de "${item.name}" asignado a ${target}. Stock restante en almacén: ${nextStock}.`);
+    }
+
+    function renderWarehouseListOnly() {
+      if (!window.FitoCore) return;
+      const state = FitoCore.getState();
+      const invEl = document.getElementById("masterInventoryList");
+      if (!invEl) return;
+
+      const filterTxt = (document.getElementById("whSearchFilter")?.value || "").trim().toLowerCase();
+      let items = [];
+      if (currentWarehouseTab === "labEssences") {
+        const pList = (state.perfumes || []).map(p => ({ ...p, _sourceKey: "perfumes", _badge: "ESENCIA (ml)" }));
+        const bList = (state.bottles || []).map(b => ({ ...b, _sourceKey: "bottles", _badge: `FRASCO ${b.ml || ""}ml` }));
+        items = [...pList, ...bList];
+      } else {
+        items = (state[currentWarehouseTab] || []).map(x => ({ ...x, _sourceKey: currentWarehouseTab, _badge: x.dept || x.rubro || currentWarehouseTab }));
+      }
+
+      if (filterTxt) {
+        items = items.filter(it =>
+          String(it.name || "").toLowerCase().includes(filterTxt) ||
+          String(it._badge || "").toLowerCase().includes(filterTxt) ||
+          String(it.supplier || "").toLowerCase().includes(filterTxt)
+        );
+      }
+
+      invEl.innerHTML = items.length
+        ? items.map(m => {
+            const disp = m.stockMl ?? m.qty ?? m.stock ?? 0;
+            const costo = m.costLot ?? m.lotCost ?? m.costUsdt ?? m.cost ?? 0;
+            const extra = m.supplier ? ` • Prov: <span class="text-sky-300">${m.supplier}</span>` : (m.unit ? ` ${m.unit}` : "");
+            const thumb = m.img ? `<img src="${m.img}" alt="Foto" onclick="openPhotoZoom('${m.img}', '${String(m.name || "").replace(/'/g, "")}')" class="w-10 h-10 object-cover rounded-lg border border-white/20 bg-black shrink-0 cursor-zoom-in" />` : "";
+            return `
+              <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+                <div class="flex items-center gap-2.5">
+                  ${thumb}
+                  <div>
+                    <span class="text-[10px] text-emerald-400 font-bold uppercase">[${m._badge}]</span>
+                    <b class="text-white ml-1">${m.name}</b> • Costo: $${Number(costo).toFixed(2)} • Stock: <b class="text-[#d4af37]">${disp}</b>${extra}
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="editWarehouseItemMaster('${m._sourceKey}', '${m.id}')" title="Editar con Lápiz" class="bg-amber-600 hover:bg-amber-500 text-black font-bold px-2.5 py-1 rounded flex items-center gap-1">
+                    <i class="fa-solid fa-pen"></i> Editar
+                  </button>
+                  <button type="button" onclick="deleteWarehouseItemMaster('${m._sourceKey}', '${m.id}')" title="Borrar del Almacén" class="bg-red-900/80 hover:bg-red-800 text-white px-2.5 py-1 rounded flex items-center gap-1">
+                    <i class="fa-solid fa-trash"></i> Borrar
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p class="text-gray-500">Sin registros en este almacén con el filtro actual.</p>`;
+    }
+
+    function deleteWarehouseItemMaster(sourceKey, id) {
+      if (!confirm("¿Seguro que deseas borrar este artículo del almacén?")) return;
+      if (window.FitoCore && typeof FitoCore.deleteWarehouseRecord === "function") {
+        FitoCore.deleteWarehouseRecord(sourceKey, id);
+      }
+    }
+
+    // =========================================================================
+    // LABORATORIO: FÓRMULAS PREDETERMINADAS, SEMÁFORO DE FALTANTES Y COLA PERFUMES
+    // =========================================================================
+    function refreshLaboratoryUI(state) {
+      // 1. Cola de órdenes de perfumería / layering desde la web
+      const queueBox = document.getElementById("labPerfumeQueueList");
+      if (queueBox) {
+        const batches = state.pendingPerfumeBatches || [];
+        queueBox.innerHTML = batches.length
+          ? batches.map(b => {
+              const done = b.status === "elaborado";
+              const ess2Txt = b.perfume2Name ? ` + <b>${b.perfume2Name}</b> (${b.essence2MlPerUnit} ml/und)` : "";
+              return `
+                <div class="bg-black/65 border ${done ? 'border-emerald-500/40' : 'border-[#d4af37]/50'} rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+                  <div class="space-y-0.5">
+                    <div class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold ${done ? 'bg-emerald-700 text-white' : 'bg-amber-500 text-black'}">${done ? 'ELABORADO' : 'PENDIENTE LAB'}</span>
+                      <b class="text-white">${b.productName}</b> • Cant: <b class="text-[#d4af37]">${b.qtyUnits} und</b> (${b.bottleName})
+                    </div>
+                    <p class="text-[11px] text-gray-300">Receta por unidad: <b>${b.perfume1Name}</b> (${b.essence1MlPerUnit} ml/und)${ess2Txt} + Vehículo (${b.vehicleMlPerUnit} ml/und)</p>
+                    <span class="text-[10px] text-gray-400">Orden: ${b.orderId || b.id} • Solicitante: ${b.clientOrAdvisor} • ${b.date}</span>
+                  </div>
+                  <div>
+                    ${done
+                      ? `<span class="text-emerald-400 font-bold text-[11px]">✅ Descontado de almacén</span>`
+                      : `<button type="button" onclick="fulfillLabBatchMaster('${b.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-3 py-1.5 rounded-lg">🧪 Elaborar y Descontar Stock</button>`
+                    }
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<p class="text-gray-500">No hay solicitudes pendientes de perfumería desde la web.</p>`;
+      }
+
+      // 2. Selector de materia prima para armar fórmulas predeterminadas
+      const ingSel = document.getElementById("forIngMaterialSel");
+      if (ingSel) {
+        const rawOpts = (state.rawMaterials || []).map(r => `<option value="rawMaterials|${r.id}|${r.name}|${r.unit || 'gr'}">[Materia Prima] ${r.name} (Disp: ${r.qty ?? r.stock ?? 0} ${r.unit || 'gr'})</option>`);
+        const perfOpts = (state.perfumes || []).map(p => `<option value="perfumes|${p.id}|${p.name}|ml">[Esencia] ${p.name} (Disp: ${p.stockMl ?? p.stock ?? 0} ml)</option>`);
+        const botOpts = (state.bottles || []).map(b => `<option value="bottles|${b.id}|${b.name}|und">[Envase] ${b.name} (Disp: ${b.stock ?? 0} und)</option>`);
+        ingSel.innerHTML = [...rawOpts, ...perfOpts, ...botOpts].join("") || `<option value="">-- Asienta primero insumos en el Almacén --</option>`;
+      }
+
+      // 3. Selector de fórmulas predeterminadas para verificación de lote
+      const calcSel = document.getElementById("calcFormulaSelect");
+      const savedList = document.getElementById("savedFormulasList");
+      const formulas = state.formulas || [];
+      if (calcSel) {
+        const prev = calcSel.value;
+        calcSel.innerHTML = formulas.length
+          ? formulas.map(f => `<option value="${f.id}">${f.name} [${f.dept || 'Fitocosmética'}]</option>`).join("")
+          : `<option value="">-- Crea una fórmula predeterminada arriba --</option>`;
+        if (prev && formulas.some(f => String(f.id) === prev)) calcSel.value = prev;
+      }
+
+      if (savedList) {
+        savedList.innerHTML = formulas.length
+          ? formulas.map(f => {
+              const ingSummary = (f.ingredients || []).map(i => typeof i === "string" ? i : `${i.name} (${i.qtyPerUnit} ${i.unit}/und)`).join(" • ");
+              return `
+                <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+                  <div>
+                    <span class="text-[10px] text-purple-300 font-bold uppercase">[${f.dept || 'Fórmula'}]</span>
+                    <b class="text-white ml-1">${f.name}</b>
+                    <p class="text-[11px] text-gray-300 mt-0.5">${ingSummary || "Sin ingredientes detallados"}</p>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="document.getElementById('calcFormulaSelect').value='${f.id}'; runFormulaStockCheck();" class="bg-sky-700 hover:bg-sky-600 text-white px-2.5 py-1 rounded font-bold">Verificar Lote</button>
+                    <button type="button" onclick="deleteWarehouseItemMaster('formulas', '${f.id}')" class="bg-red-900/80 text-white px-2.5 py-1 rounded"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<p class="text-gray-500">Aún no has guardado fórmulas predeterminadas.</p>`;
+      }
+
+      runFormulaStockCheck();
+    }
+
+    function fulfillLabBatchMaster(batchId) {
+      if (!window.FitoCore || typeof FitoCore.fulfillPerfumeLabBatch !== "function") return;
+      const res = FitoCore.fulfillPerfumeLabBatch(batchId);
+      alert(res.msg);
+    }
+
+    function addIngredientToDraftFormula() {
+      const val = document.getElementById("forIngMaterialSel")?.value || "";
+      const qty = parseFloat(document.getElementById("forIngQtyInput")?.value) || 0;
+      if (!val || qty <= 0) return alert("Selecciona un insumo del almacén e indica la cantidad por unidad (> 0).");
+
+      const [warehouseKey, materialId, name, unit] = val.split("|");
+      const existing = draftFormulaIngredients.find(x => x.materialId === materialId && x.warehouseKey === warehouseKey);
+      if (existing) {
+        existing.qtyPerUnit = Number((existing.qtyPerUnit + qty).toFixed(3));
+      } else {
+        draftFormulaIngredients.push({ warehouseKey, materialId, name, qtyPerUnit: qty, unit: unit || "gr" });
+      }
+      document.getElementById("forIngQtyInput").value = "";
+      renderDraftFormulaIngredients();
+    }
+
+    function removeDraftIngredient(idx) {
+      draftFormulaIngredients.splice(idx, 1);
+      renderDraftFormulaIngredients();
+    }
+
+    function renderDraftFormulaIngredients() {
+      const box = document.getElementById("draftFormulaIngredientsBox");
+      if (!box) return;
+      box.innerHTML = draftFormulaIngredients.length
+        ? draftFormulaIngredients.map((ing, idx) => `
+            <div class="bg-purple-950/40 border border-purple-400/30 rounded-lg px-3 py-1.5 flex justify-between items-center">
+              <span>🧪 <b class="text-white">${ing.name}</b> — <b class="text-[#d4af37]">${ing.qtyPerUnit} ${ing.unit}</b> por unidad</span>
+              <button type="button" onclick="removeDraftIngredient(${idx})" class="text-red-400 hover:text-red-300 font-bold">Quitar</button>
+            </div>
+          `).join("")
+        : `<p class="text-gray-500">Aún no has añadido ingredientes a esta fórmula.</p>`;
+    }
+
+    function saveMasterPredeterminedFormula() {
+      if (!window.FitoCore || typeof FitoCore.saveLabFormula !== "function") return;
+      const name = document.getElementById("forNewName").value.trim();
+      const dept = document.getElementById("forNewDept").value || "Fitocosmética";
+      const img = document.getElementById("forNewImg").value.trim();
+      const notes = document.getElementById("forNewNotes").value.trim();
+
+      if (!name || !draftFormulaIngredients.length) {
+        return alert("⚠️ Indica el nombre de la fórmula y añade al menos un ingrediente del almacén.");
+      }
+
+      FitoCore.saveLabFormula({
+        name,
+        dept,
+        img,
+        notes,
+        ingredients: JSON.parse(JSON.stringify(draftFormulaIngredients))
+      });
+
+      draftFormulaIngredients = [];
+      renderDraftFormulaIngredients();
+      document.getElementById("forNewName").value = "";
+      document.getElementById("forNewImg").value = "";
+      document.getElementById("forNewNotes").value = "";
+      alert(`✅ Fórmula predeterminada "${name}" guardada en el sistema.`);
+    }
+
+    function runFormulaStockCheck() {
+      const box = document.getElementById("formulaStockCheckResult");
+      if (!box || !window.FitoCore || typeof FitoCore.checkFormulaStockAvailability !== "function") return;
+      const formulaId = document.getElementById("calcFormulaSelect")?.value;
+      const units = Math.max(1, parseInt(document.getElementById("calcBatchUnitsInput")?.value || 1, 10));
+      if (!formulaId) {
+        box.innerHTML = "";
+        return;
+      }
+
+      const check = FitoCore.checkFormulaStockAvailability(formulaId, units);
+      if (!check.ok || !check.formula) {
+        box.innerHTML = "";
+        return;
+      }
+
+      const linesHtml = check.lines.map(l => `
+        <div class="flex flex-wrap justify-between items-center gap-2 bg-black/70 border ${l.ok ? 'border-emerald-500/30' : 'border-red-500/60'} rounded-lg px-3 py-2">
+          <div>
+            <span class="${l.ok ? 'text-emerald-400' : 'text-red-400'} font-extrabold mr-1.5">${l.ok ? '🟢 DISPONIBLE' : '🔴 FALTA EN ALMACÉN'}</span>
+            <b class="text-white">${l.name}</b>
+          </div>
+          <div class="text-right">
+            <span>Necesario: <b>${l.totalRequired} ${l.unit}</b> | En Almacén: <b>${l.available} ${l.unit}</b></span>
+            ${!l.ok ? `<span class="block text-red-300 font-extrabold">⚠️ Te falta comprar: ${l.deficit} ${l.unit}</span>` : ""}
+          </div>
+        </div>
+      `).join("");
+
+      const actionHtml = check.canProduce
+        ? `<div class="bg-emerald-950/70 border border-emerald-400/50 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2 mt-2">
+             <span class="text-emerald-200 font-bold">✅ Todos los ingredientes están disponibles. Costo estimado del lote: <b>$${check.estimatedBatchCostUsd.toFixed(2)}</b> ($${check.estimatedUnitCostUsd.toFixed(2)} / und).</span>
+             <button type="button" onclick="executePredeterminedBatchMaster('${check.formula.id}', ${units})" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2 rounded-xl">🏭 Elaborar Lote y Enviar a Catálogo</button>
+           </div>`
+        : `<div class="bg-red-950/70 border border-red-500/50 rounded-xl p-3 text-red-200 font-bold mt-2">
+             🚫 No se puede elaborar el lote completo todavía porque faltan ${check.missing.length} ingrediente(s) en el Almacén de Materia Prima. Asienta la compra en Almacén para habilitar la producción.
+           </div>`;
+
+      box.innerHTML = linesHtml + actionHtml;
+    }
+
+    function executePredeterminedBatchMaster(formulaId, units) {
+      if (!window.FitoCore || typeof FitoCore.executeFormulaBatchProduction !== "function") return;
+      const res = FitoCore.executeFormulaBatchProduction(formulaId, units);
+      alert(res.msg);
+      runFormulaStockCheck();
+    }
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function checkFirstTimeSetup() {
+      if (window.FitoCore && typeof FitoCore.init === "function") {
+        FitoCore.init();
+      }
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) return;
+      try {
+        const snap = await firebase.database().ref("sistema_seguridad/master_pin_hash").once("value");
+        if (!snap.exists()) {
+          document.getElementById("firstTimeSetupBox").classList.remove("hidden");
+        }
+      } catch (err) {}
+    }
+
+    async function verifyMasterGate(ev) {
+      ev.preventDefault();
+      const btn = document.getElementById("btnUnlockMaster");
+      const rawPass = document.getElementById("masterPassInput").value.trim();
+      if (!rawPass) return;
+
+      if (window.FitoCore && typeof FitoCore.init === "function") {
+        FitoCore.init();
+      }
+
+      if (!window.firebase || !firebase.apps || !firebase.apps.length) {
+        alert("⚠️ Error de conexión con Firebase.");
+        return;
+      }
+
+      const originalText = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Verificando...';
+
+      try {
+        const hash = await sha256Hex(rawPass);
+        const refHash = firebase.database().ref("sistema_seguridad/master_pin_hash");
+        const snap = await refHash.once("value");
+
+        if (!snap.exists()) {
+          await refHash.set(hash);
+          unlockMasterSession();
+          alert("✅ Clave maestra encriptada registrada en Firebase.");
+        } else if (snap.val() === hash) {
+          unlockMasterSession();
+        } else {
+          alert("❌ Clave maestra incorrecta.");
+        }
+      } catch (err) {
+        alert("❌ Error: " + (err.message || "Revisa permisos de Firebase."));
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    function unlockMasterSession() {
+      sessionStorage.setItem(MASTER_SESSION_KEY, "1");
+      document.getElementById("masterAuthGate").classList.add("hidden");
+      document.getElementById("masterWorkspace").classList.remove("hidden");
+      document.getElementById("masterWorkspace").classList.add("flex");
+      initMasterListeners();
+    }
+
+    function logoutMaster() {
+      sessionStorage.removeItem(MASTER_SESSION_KEY);
+      location.reload();
+    }
+
+    function showBrainTab(tabId) {
+      document.querySelectorAll(".btab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("btab-" + tabId)?.classList.remove("hidden");
+      document.querySelectorAll(".btab-btn").forEach(b => {
+        const active = b.getAttribute("data-btab") === tabId;
+        b.className = active
+          ? "btab-btn bg-[#d4af37] text-black font-extrabold px-3 py-1.5 rounded-lg"
+          : "btab-btn bg-white/10 text-gray-200 font-bold px-3 py-1.5 rounded-lg";
+      });
+    }
+
+    function calcSeniatPreview() {
+      const venta = parseFloat(document.getElementById("simVentaUsd").value) || 0;
+      const prov = parseFloat(document.getElementById("simProvUsd").value) || 0;
+      const pct = parseFloat(document.getElementById("simComPct").value) || 0;
+      if (!window.FitoCore || venta <= 0) return;
+      const res = FitoCore.calcSeniatSplit(venta, prov, pct);
+      const warn = !res.aptoParaComisionistas ? ` <span class="text-amber-300 font-bold">(⚠️ Margen bajo: 0% comisión aliado)</span>` : "";
+      document.getElementById("simSeniatResult").innerHTML =
+        `Prov: <b>$${res.capitalTerceroProveedorUsd}</b> | Margen: <b>$${res.margenIntermediacionGravableUsd}</b> | SENIAT (${res.seniatTaxPct}%): <b>-$${res.reservaSeniatUsd}</b> | Aliado: <b>$${res.comisionAliadoUsd}</b> | Neto: <b class="text-emerald-400">$${res.utilidadNetaEmpresaUsd}</b>${warn}`;
+    }
+
+    async function triggerAutoBcvFetch() {
+      const btn = document.getElementById("btnSyncBcvAuto");
+      const badge = document.getElementById("bcvLastSyncBadge");
+      if (!window.FitoCore || typeof FitoCore.fetchOfficialBcvRate !== "function") {
+        alert("⚠️ Actualiza también el archivo js_core-fito.js para habilitar la consulta automática.");
+        return;
+      }
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Consultando BCV...';
+      try {
+        const result = await FitoCore.fetchOfficialBcvRate(true);
+        if (result && result.ok) {
+          document.getElementById("mBcvRate").value = result.rate;
+          if (badge) badge.textContent = `Sincronizado (${result.source})`;
+          alert(`✅ Tasa BCV actualizada automáticamente: Bs. ${result.rate} / $ (Fuente: ${result.source})`);
+        } else {
+          if (badge) badge.textContent = "Sin respuesta en línea (Usa ingreso manual)";
+          alert("⚠️ No se pudo leer la tasa automática en este instante (posible bloqueo de red del servidor BCV). Usa el botón 'Consultar Portal Oficial BCV ↗' e ingrésala manualmente.");
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+      }
+    }
+
+    function initMasterListeners() {
+      if (window.FitoCore) {
+        FitoCore.onStateReady(renderMasterState);
+      }
+      loadInboxesAndKeys();
+    }
+
+    function renderMasterState(state) {
+      const cfg = state.config || {};
+      const fiscal = cfg.fiscal || {};
+      document.getElementById("mBcvRate").value = cfg.bcvRate || 1000;
+      document.getElementById("mUsdtRate").value = cfg.usdtRate || 1200;
+      document.getElementById("mSeniatTaxPct").value = cfg.seniatTaxPct !== undefined ? cfg.seniatTaxPct : 16.5;
+      document.getElementById("mSalesWa").value = cfg.salesWa || "584164030696";
+      document.getElementById("mAutoBcvEnabled").checked = cfg.autoBcvSync !== false;
+
+      const badge = document.getElementById("bcvLastSyncBadge");
+      if (badge && cfg.bcvLastUpdated) {
+        badge.textContent = `Última sync: ${cfg.bcvLastUpdated}`;
+      }
+
+      document.getElementById("mRazonSocial").value = fiscal.razonSocialComercial || "";
+      document.getElementById("mRifComercial").value = fiscal.rifComercial || "";
+      document.getElementById("mModoPrelanzamiento").checked = fiscal.modoPrelanzamiento !== false;
+      document.getElementById("mMostrarRifPublico").checked = Boolean(fiscal.mostrarRifPublico);
+
+      document.getElementById("mVidHome").value = cfg.videoHome || "";
+      document.getElementById("mVidLayering").value = cfg.videoLayering || "";
+      document.getElementById("mVidFito").value = cfg.videoFitocosmetica || "";
+      document.getElementById("mVidAlimentos").value = cfg.videoAlimentos || "";
+      document.getElementById("mVidCatalogos").value = cfg.videoCatalogos || "";
+      document.getElementById("mVidConstruccion").value = cfg.videoConstruccionInmob || "";
+      document.getElementById("mVidAgencia").value = cfg.videoAgencia || "";
+      document.getElementById("mVidSales").value = cfg.videoSales || "";
+
+      renderRouteTakeoverBanner();
+      renderPhysicalStockLog();
+      const modCA = state.construccion_inmobiliaria || {};
+      const entCA = modCA.entidadOperadora || {};
+      document.getElementById("caRazSocInput").value = entCA.razonSocial || "";
+      document.getElementById("caRifInput").value = entCA.rif || "";
+
+      // Actualizar KPIs de Almacenes, Catálogos, Laboratorio y Distribución
+      const elRaw = document.getElementById("kpiWhRaw");
+      const elLab = document.getElementById("kpiWhLab");
+      const elMul = document.getElementById("kpiWhMulti");
+      const elSup = document.getElementById("kpiWhSup");
+      if (elRaw) elRaw.textContent = `${(state.rawMaterials || []).length} ítems`;
+      if (elLab) elLab.textContent = `${(state.perfumes || []).length + (state.bottles || []).length} ítems`;
+      if (elMul) elMul.textContent = `${(state.multirrubro || []).length} ítems`;
+      if (elSup) elSup.textContent = `${(state.supplierStock || []).length} ítems`;
+
+      refreshCatalogSelectorsAndPills(state);
+      populateDistributionItems();
+      selectWarehouseTab(currentWarehouseTab);
+      refreshLaboratoryUI(state);
+
+      // Calcular tablero financiero en tiempo real
+      let sumCapitalProv = 0;
+      let sumReservaSeniat = 0;
+      let sumComisiones = 0;
+      let sumGananciaNeta = 0;
+
+      const cobrosArr = Array.isArray(state.collections) ? state.collections : Object.values(state.collections || {});
+      cobrosArr.forEach(col => {
+        if (!col) return;
+        const monto = Number(col.amountUsd || 0);
+        const com = Number(col.commissionUsd || 0);
+        const taxPct = Number((cfg.seniatTaxPct !== undefined ? cfg.seniatTaxPct : 16.5));
+        const reserva = Number((monto * (taxPct / 100)).toFixed(2));
+        const neto = Math.max(0, Number((monto - reserva - com).toFixed(2)));
+        sumReservaSeniat += reserva;
+        sumComisiones += com;
+        sumGananciaNeta += neto;
+      });
+
+      const ordenesArr = Array.isArray(state.pendingOrders) ? state.pendingOrders : Object.values(state.pendingOrders || {});
+      ordenesArr.forEach(ord => {
+        if (!ord || !Array.isArray(ord.items)) return;
+        ord.items.forEach(it => {
+          const venta = Number(it.usd || 0);
+          const matchSup = (state.supplierStock || []).find(s => String(s.name || "").toLowerCase() === String(it.name || "").toLowerCase());
+          if (matchSup) {
+            const capProv = Number(matchSup.costUsdt || 0) * Number(it.qtyUnits || 1);
+            const split = window.FitoCore ? FitoCore.calcSeniatSplit(venta, capProv, 20) : null;
+            if (split) {
+              sumCapitalProv += split.capitalTerceroProveedorUsd;
+              sumReservaSeniat += split.reservaSeniatUsd;
+              sumComisiones += split.comisionAliadoUsd;
+              sumGananciaNeta += split.utilidadNetaEmpresaUsd;
+            }
+          } else {
+            const splitPropio = window.FitoCore ? FitoCore.calcSeniatSplit(venta, venta * 0.35, 20) : null;
+            if (splitPropio) {
+              sumReservaSeniat += splitPropio.reservaSeniatUsd;
+              sumComisiones += splitPropio.comisionAliadoUsd;
+              sumGananciaNeta += splitPropio.utilidadNetaEmpresaUsd;
+            }
+          }
+        });
+      });
+
+      const elCap = document.getElementById("mKpiCapitalProv");
+      const elSen = document.getElementById("mKpiReservaSeniat");
+      const elCom = document.getElementById("mKpiComisionesAliados");
+      const elNet = document.getElementById("mKpiGananciaNeta");
+      if (elCap) elCap.textContent = "$" + sumCapitalProv.toFixed(2);
+      if (elSen) elSen.textContent = "$" + sumReservaSeniat.toFixed(2);
+      if (elCom) elCom.textContent = "$" + sumComisiones.toFixed(2);
+      if (elNet) elNet.textContent = "$" + sumGananciaNeta.toFixed(2);
+
+      // Renderizar Base de Datos Maestra de Clientes en Calle
+      const streetEl = document.getElementById("masterClientsStreetList");
+      if (streetEl) {
+        const clientes = state.fitocuotasClients || [];
+        streetEl.innerHTML = clientes.map((c, idx) => {
+          const saldo = Math.max(0, Number((Number(c.totalUsd || 0) - Number(c.paidUsd || 0)).toFixed(2)));
+          const tel = String(c.phone || "").replace(/\D/g, "");
+          const msgDir = `Hola *${c.name}*, te contactamos desde la administración de *Fitocosmética, Perfumes, Productos y Servicios al 100%* respecto a tu cuenta (${c.planName}). Saldo pendiente: $${saldo.toFixed(2)}.`;
+          return `
+            <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <b class="text-white">${c.name}</b> (${c.cedula || "S/C"}) • Zona: <span class="text-amber-300">${c.zone || "General"}</span><br>
+                <span class="text-gray-300">Plan: ${c.planName} | Total: $${Number(c.totalUsd || 0).toFixed(2)} | Pagado: <b class="text-emerald-400">$${Number(c.paidUsd || 0).toFixed(2)}</b> | Saldo: <b class="text-red-400">$${saldo.toFixed(2)}</b></span><br>
+                <span class="text-[11px] text-sky-300">Cobrador Asignado: <b>${c.agentName || "Sin asignar"} (${c.agentCode || "N/A"})</b></span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="reassignStreetClient(${idx})" class="bg-sky-700 hover:bg-sky-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Reasignar Cobrador</button>
+                ${tel ? `<a href="https://wa.me/${tel}?text=${encodeURIComponent(msgDir)}" target="_blank" class="bg-[#25D366] text-black px-2.5 py-1.5 rounded-lg font-extrabold">WhatsApp Directo</a>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("") || `<p class="text-gray-500">Aún no hay clientes registrados en calle.</p>`;
+      }
+
+      // Presupuestos C.A.
+      const presEl = document.getElementById("caPresupuestosInbox");
+      if (presEl) {
+        const list = modCA.presupuestosCotizaciones || [];
+        presEl.innerHTML = list.length
+          ? `<h5 class="font-bold text-sky-300">Solicitudes de Presupuesto de Obra Recibidas:</h5>` + list.map(p => `
+              <div class="bg-black/60 border border-white/10 rounded-xl p-3">
+                <b>${p.id}</b> — ${p.cliente} (${p.telefono}) • <span class="text-sky-300">${p.tipoObra}</span>
+                <p class="text-gray-400 mt-1">${p.ubicacionArea || ""} | ${p.detalle || ""}</p>
+              </div>
+            `).join("")
+          : "";
+      }
+    }
+
+    function createDirectIndependentAlly() {
+      const nombre = document.getElementById("newIndNombre").value.trim();
+      const whatsapp = document.getElementById("newIndWa").value.replace(/\D/g, "");
+      const zona = document.getElementById("newIndZona").value.trim() || "General";
+      const comisionPct = parseFloat(document.getElementById("newIndComPct").value) || 20;
+
+      if (!nombre || !whatsapp) return alert("Indica nombre y WhatsApp del aliado.");
+
+      const roles = [];
+      if (document.getElementById("roleVentas").checked) roles.push("ventas_web");
+      if (document.getElementById("roleCobranzas").checked) roles.push("cobranzas");
+      if (document.getElementById("roleFitocuotas").checked) roles.push("fitocuotas");
+      if (document.getElementById("roleInmob").checked) roles.push("bienes_raices");
+      if (document.getElementById("roleAgenciaIA").checked) roles.push("especialista_ia");
+
+      const code = "FITO-" + Math.floor(1000 + Math.random() * 9000);
+      const newRef = firebase.database().ref("equipo_comercial_activo").push();
+      newRef.set({
+        id: newRef.key,
+        nombre,
+        whatsapp,
+        zona,
+        comisionPct,
+        roles,
+        cargo: roles[0] || "ventas_web",
+        codigo: code,
+        estado: "ACTIVO",
+        aprobadoEn: Date.now()
+      }).then(() => {
+        document.getElementById("newIndNombre").value = "";
+        document.getElementById("newIndWa").value = "";
+        alert(`✅ Aliado independiente creado con código ${code}. Usa el botón verde de WhatsApp en su tarjeta para enviarle su enlace de acceso.`);
+      });
+    }
+
+    function activateRouteTakeoverMaster() {
+      const zone = document.getElementById("takeoverZoneInput").value.trim();
+      const agentCode = document.getElementById("takeoverAgentCodeInput").value.trim().toUpperCase();
+      if (!zone) return alert("Indica la zona o ruta que vas a enganchar.");
+      if (window.FitoCore && typeof FitoCore.setRouteTakeover === "function") {
+        FitoCore.setRouteTakeover(zone, agentCode, true);
+        renderRouteTakeoverBanner();
+        renderPhysicalStockLog();
+        alert(`✅ Ruta "${zone}" enganchada bajo tu gestión directa. Comisiones del cobrador ${agentCode || "asignado"} pausadas en este tramo.`);
+      }
+    }
+
+    function releaseRouteTakeoverMaster() {
+      if (window.FitoCore && typeof FitoCore.setRouteTakeover === "function") {
+        FitoCore.setRouteTakeover("", "", false);
+        renderRouteTakeoverBanner();
+        renderPhysicalStockLog();
+        alert("✅ Ruta liberada. Las comisiones de los cobradores vuelven a su curso normal.");
+      }
+    }
+
+    function renderRouteTakeoverBanner() {
+      const box = document.getElementById("routeTakeoverStatusBox");
+      if (!box || !window.FitoCore || typeof FitoCore.getRouteTakeover !== "function") return;
+      const t = FitoCore.getRouteTakeover();
+      if (t.active) {
+        box.textContent = `🔒 RUTA ENGANCHADA ACTIVA: Zona "${t.zone}" • Cobrador pausado: ${t.pausedAgentCode || "Todos en zona"} • Operando: ${t.takenBy || "Misael Fuenmayor"}`;
+      } else {
+        box.textContent = "🟢 Sin toma de ruta activa. Todas las rutas operan con sus cobradores asignados.";
+      }
+    }
+
+    function savePhysicalStockAssignment() {
+      const itemName = document.getElementById("physItemNameInput").value.trim();
+      const qtyUnits = parseFloat(document.getElementById("physQtyInput").value) || 0;
+      const target = document.getElementById("physTargetInput").value.trim();
+      if (!itemName || qtyUnits <= 0 || !target) {
+        return alert("Completa producto, cantidad mayor a 0 y ruta o destino.");
+      }
+      if (window.FitoCore && typeof FitoCore.assignPhysicalStock === "function") {
+        FitoCore.assignPhysicalStock(itemName, qtyUnits, target, "");
+        document.getElementById("physItemNameInput").value = "";
+        document.getElementById("physQtyInput").value = "";
+        document.getElementById("physTargetInput").value = "";
+        renderPhysicalStockLog();
+        alert("✅ Asignación de mercancía física registrada.");
+      }
+    }
+
+    function renderPhysicalStockLog() {
+      const box = document.getElementById("physicalStockLogBox");
+      if (!box || !window.FitoCore) return;
+      const logs = (FitoCore.getState().movementLog || []).filter(m => m && m.type === "asignacion_mercancia_fisica");
+      box.innerHTML = logs.slice(0, 8).map(l => `
+        <div class="bg-black/60 border border-white/10 rounded-xl px-3 py-2 flex flex-wrap justify-between items-center gap-2 text-[11px]">
+          <span><b class="text-white">${l.itemName}</b> • Cant: <b class="text-emerald-300">${l.qtyUnits}</b> • Destino: <span class="text-amber-300">${l.target}</span></span>
+          <span class="text-gray-400">${l.date}</span>
+        </div>
+      `).join("") || `<p class="text-gray-500 text-[11px]">Sin asignaciones físicas recientes.</p>`;
+    }
+
+    function reassignStreetClient(idx) {
+      const state = FitoCore.getState();
+      const cli = state.fitocuotasClients[idx];
+      if (!cli) return;
+      const nuevoCodigo = prompt(`Reasignar a "${cli.name}" (Cobrador actual: ${cli.agentCode}).\n\nEscribe el CÓDIGO del nuevo cobrador (Ej. FITO-4821):`);
+      if (!nuevoCodigo) return;
+      const codeClean = nuevoCodigo.trim().toUpperCase();
+      const aliado = activeAlliesCache.find(a => String(a.codigo || "").toUpperCase() === codeClean);
+      cli.agentCode = codeClean;
+      cli.agentName = aliado ? aliado.nombre : "Aliado " + codeClean;
+      FitoCore.persistState();
+      alert(`✅ Cliente reasignado correctamente a ${cli.agentName} (${codeClean}).`);
+    }
+
+    function saveMasterConfig() {
+      const state = FitoCore.getState();
+      state.config.bcvRate = parseFloat(document.getElementById("mBcvRate").value) || 1000;
+      state.config.usdtRate = parseFloat(document.getElementById("mUsdtRate").value) || 1200;
+      state.config.seniatTaxPct = parseFloat(document.getElementById("mSeniatTaxPct").value) || 16.5;
+      state.config.salesWa = document.getElementById("mSalesWa").value.replace(/\D/g, "");
+      state.config.autoBcvSync = document.getElementById("mAutoBcvEnabled").checked;
+      state.config.bcvLastUpdated = new Date().toLocaleString("es-VE") + " (Manual)";
+
+      if (!state.config.fiscal) state.config.fiscal = {};
+      state.config.fiscal.razonSocialComercial = document.getElementById("mRazonSocial").value.trim();
+      state.config.fiscal.rifComercial = document.getElementById("mRifComercial").value.trim();
+      state.config.fiscal.modoPrelanzamiento = document.getElementById("mModoPrelanzamiento").checked;
+      state.config.fiscal.mostrarRifPublico = document.getElementById("mMostrarRifPublico").checked;
+
+      state.config.videoHome = document.getElementById("mVidHome").value.trim();
+      state.config.videoLayering = document.getElementById("mVidLayering").value.trim();
+      state.config.videoFitocosmetica = document.getElementById("mVidFito").value.trim();
+      state.config.videoAlimentos = document.getElementById("mVidAlimentos").value.trim();
+      state.config.videoCatalogos = document.getElementById("mVidCatalogos").value.trim();
+      state.config.videoConstruccionInmob = document.getElementById("mVidConstruccion").value.trim();
+      state.config.videoAgencia = document.getElementById("mVidAgencia").value.trim();
+      state.config.videoSales = document.getElementById("mVidSales").value.trim();
+
+      FitoCore.persistState();
+      alert("✅ Configuración, Tasa BCV y videos sincronizados en todo el ecosistema.");
+    }
+
+    function saveCaEntityConfig() {
+      const state = FitoCore.getState();
+      if (!state.construccion_inmobiliaria) state.construccion_inmobiliaria = { entidadOperadora: {} };
+      state.construccion_inmobiliaria.entidadOperadora.razonSocial = document.getElementById("caRazSocInput").value.trim();
+      state.construccion_inmobiliaria.entidadOperadora.rif = document.getElementById("caRifInput").value.trim();
+      FitoCore.persistState();
+      alert("✅ Datos de la Compañía Anónima actualizados.");
+    }
+
+    function addCaAsset() {
+      const tipo = document.getElementById("newAssetTipo").value;
+      const titulo = document.getElementById("newAssetTitulo").value.trim();
+      const ubicacion = document.getElementById("newAssetUbic").value.trim();
+      const precioUsd = parseFloat(document.getElementById("newAssetUsd").value) || 0;
+      const imgUrl = document.getElementById("newAssetImgUrl").value.trim();
+      if (!titulo || precioUsd <= 0) return alert("Completa título y precio referencial.");
+      if (imgUrl.startsWith("data:image/")) return alert("⚠️ Usa enlaces URL para las fotos, no archivos pesados.");
+      const state = FitoCore.getState();
+      if (!state.construccion_inmobiliaria.inmueblesVehiculos) state.construccion_inmobiliaria.inmueblesVehiculos = [];
+      state.construccion_inmobiliaria.inmueblesVehiculos.unshift({
+        id: "act_" + Date.now(),
+        tipo,
+        titulo,
+        ubicacion,
+        precioUsd,
+        img: window.FitoCore ? FitoCore.normalizeImageUrl(imgUrl) : imgUrl,
+        disponible: true
+      });
+      FitoCore.persistState();
+      document.getElementById("newAssetTitulo").value = "";
+      document.getElementById("newAssetUbic").value = "";
+      document.getElementById("newAssetUsd").value = "";
+      document.getElementById("newAssetImgUrl").value = "";
+      alert("✅ Activo publicado en construccion-inmobiliaria.html");
+    }
+
+    function loadInboxesAndKeys() {
+      const db = firebase.database();
+      const baseOrigin = window.location.origin + window.location.pathname.replace("cerebro-master.html", "");
+
+      db.ref("equipo_comercial_activo").on("value", snap => {
+        const el = document.getElementById("activeAlliesList");
+        const val = snap.val();
+        if (!val) {
+          activeAlliesCache = [];
+          el.innerHTML = `<p class="text-gray-500">Aún no hay aliados independientes registrados.</p>`;
+          return;
+        }
+        activeAlliesCache = Object.entries(val).map(([k, v]) => ({ firebaseKey: k, ...v }));
+        el.innerHTML = activeAlliesCache.map(a => {
+          const linkOficina = `${baseOrigin}operaciones.html?aliado=${encodeURIComponent(a.codigo)}`;
+          const linkTienda = `${baseOrigin}index.html?ruta=${encodeURIComponent(a.codigo)}`;
+          const rolesTxt = Array.isArray(a.roles) ? a.roles.join(", ") : (a.cargo || "ventas_web");
+          const msgAccess = `🌿 *ACCESO ACTIVADO — FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%*\nHola *${a.nombre}*, tu código de aliado independiente es: *${a.codigo}* (Comisión: ${a.comisionPct || 20}%).\n\n1️⃣ *Tu Oficina Digital (Cobranzas, Clientes y Comisiones):*\n${linkOficina}\n\n2️⃣ *Tu Enlace Personal de Ventas (Directo a tu WhatsApp):*\n${linkTienda}`;
+          const waPhone = String(a.whatsapp || "").replace(/\D/g, "");
+
+          return `
+            <div class="bg-black/60 border border-white/15 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <b class="text-white">${a.nombre}</b> • Código: <code class="text-[#d4af37] font-bold">${a.codigo}</code> • Zona: <span class="text-emerald-300">${a.zona || "General"}</span><br>
+                <span class="text-[11px] text-gray-400">Roles: ${rolesTxt} | Banco: ${a.banco ? (a.banco.nombre + " " + a.banco.pagoMovil) : "En reserva"}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${waPhone ? `<a href="https://wa.me/${waPhone}?text=${encodeURIComponent(msgAccess)}" target="_blank" class="bg-[#25D366] text-black px-3 py-1.5 rounded-lg font-extrabold">📲 Enviar Acceso WhatsApp</a>` : ""}
+                <button type="button" onclick="db.ref('equipo_comercial_activo/${a.firebaseKey}').remove()" class="bg-red-900/80 text-white px-2.5 py-1.5 rounded-lg">Revocar</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      db.ref("buzon_proveedores_pendientes").on("value", snap => {
+        const el = document.getElementById("inboxProveedoresList");
+        const val = snap.val();
+        if (!val) { el.innerHTML = `<p class="text-gray-500">Sin solicitudes pendientes de revisión.</p>`; return; }
+        el.innerHTML = Object.values(val).map(p => {
+          const precio = Number(p.precio || 0);
+          const pct = Number(p.comisionPct || 0);
+          const costoProv = Number((precio * (1 - pct / 100)).toFixed(2));
+          const split = window.FitoCore ? FitoCore.calcSeniatSplit(precio, costoProv, 20) : { aptoParaComisionistas: true, margenIntermediacionGravableUsd: 0, reservaSeniatUsd: 0, remanenteNetoRepartibleUsd: 0 };
+          const esPlanPago = Number(p.planCostoUsd || 0) > 0;
+          const planLabel = esPlanPago ? `💳 PLAN PAGO: $${Number(p.planCostoUsd).toFixed(2)} (${p.modalidad})` : `📋 Modalidad: ${p.modalidad || "Alianza %"}`;
+          const semaforoHtml = esPlanPago
+            ? `<span class="text-emerald-300 font-bold">✅ Ingreso directo por Plan de Publicidad ($${Number(p.planCostoUsd).toFixed(2)}) — Venta directa al WhatsApp del anunciante.</span>`
+            : (split.aptoParaComisionistas
+                ? `<span class="text-emerald-300 font-bold">🟢 APTO PARA COMISIONISTAS: Margen $${split.margenIntermediacionGravableUsd.toFixed(2)} | SENIAT (16.5%): -$${split.reservaSeniatUsd.toFixed(2)} | Remanente Repartible: $${split.remanenteNetoRepartibleUsd.toFixed(2)}</span>`
+                : `<span class="text-amber-300 font-bold">⚠️ ALERTA MARGEN BAJO ($${split.margenIntermediacionGravableUsd.toFixed(2)}): Tras SENIAT (16.5%), NO soporta comisión de vendedores (se publicará con 0% comisión aliado).</span>`);
+          const refHtml = p.referidoPorCodigo ? `<br><span class="text-sky-300 font-bold">🤝 Vendido/Referido por Aliado: ${p.referidoPorNombre} (${p.referidoPorCodigo})</span>` : "";
+          const fcBadge = p.aptoFitocuotas ? ` • <span class="text-sky-300 font-bold">💳 Solicita FitoCuotas</span>` : "";
+          const imgHtml = p.img ? `<img src="${p.img}" alt="Foto" onclick="openPhotoZoom('${p.img}', '${String(p.nombreProd || "").replace(/'/g, "")}')" title="Toca para ampliar" class="w-20 h-20 object-cover rounded-lg border border-white/20 bg-black shrink-0 cursor-zoom-in" />` : `<div class="w-20 h-20 rounded-lg bg-black/80 border border-white/10 flex items-center justify-center text-[10px] text-gray-500 shrink-0">Sin foto</div>`;
+
+          return `
+            <div class="bg-black/65 border border-white/15 rounded-xl p-3.5 flex flex-wrap justify-between items-start gap-3">
+              <div class="flex gap-3 items-start flex-grow">
+                ${imgHtml}
+                <div class="space-y-1">
+                  <div>
+                    <b class="text-white text-sm">${p.nombreProd}</b> (${p.negocio}) • Rubro: <span class="text-amber-300 font-bold">${p.categoria}</span> • Público: <b>$${precio.toFixed(2)}</b>
+                  </div>
+                  <div class="text-[11px] text-gray-300">${planLabel}${fcBadge} • WA: ${p.whatsapp} • ${p.ubicacion || ""}</div>
+                  <div class="text-[11px]">${semaforoHtml}${refHtml}</div>
+                  <p class="text-[11px] text-gray-400">${p.descripcion || ""}</p>
+                </div>
+              </div>
+              <div class="flex flex-col gap-1.5 shrink-0">
+                <button type="button" onclick="approveProvider('${p.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg font-bold">✅ Aprobar y Publicar</button>
+                <button type="button" onclick="db.ref('buzon_proveedores_pendientes/${p.id}').remove()" class="bg-red-900/80 hover:bg-red-800 text-white px-3 py-1.5 rounded-lg">🗑️ Rechazar / Borrar</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      db.ref("buzon_aspirantes_trabajo").on("value", snap => {
+        const el = document.getElementById("inboxAliadosList");
+        const val = snap.val();
+        if (!val) { el.innerHTML = `<p class="text-gray-500">Sin solicitudes pendientes de aliados.</p>`; return; }
+        el.innerHTML = Object.values(val).map(a => `
+          <div class="bg-black/60 border border-white/10 rounded-xl p-3 flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <b class="text-white">${a.nombre}</b> (${a.cedula}) • <span class="text-sky-300">${a.cargo}</span> • WA: ${a.whatsapp}
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="approveAlly('${a.id}')" class="bg-emerald-600 text-white px-2.5 py-1 rounded font-bold">Aprobar Multi-Rol</button>
+              <button type="button" onclick="db.ref('buzon_aspirantes_trabajo/${a.id}').remove()" class="bg-red-800 text-white px-2.5 py-1 rounded">Borrar</button>
+            </div>
+          </div>
+        `).join("");
+      });
+
+      // Llaves Operativas (7 Áreas con Generación Dinámica de Enlace WhatsApp y Control Temporal)
+      const refLlaves = db.ref("sistema_operaciones/llaves");
+      refLlaves.on("value", snap => {
+        const data = snap.val() || {};
+        const grid = document.getElementById("keysGridContainer");
+        grid.innerHTML = MODULOS_7.map(m => {
+          const info = data[m.id] || { estado: "BLOQUEADO", clave: m.prefijo + "-" + Math.floor(1000 + Math.random() * 9000), asignado: "", whatsapp: "", nota_tarea: "" };
+          if (!data[m.id]) refLlaves.child(m.id).set(info);
+          const activo = info.estado === "ACTIVO";
+          return `
+            <div class="bg-black/65 border ${activo ? 'border-emerald-500 shadow-lg shadow-emerald-950/30' : 'border-white/15'} rounded-xl p-3.5 space-y-2">
+              <div class="flex justify-between items-center">
+                <b class="text-white">${m.nombre}</b>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${activo ? 'bg-emerald-600 text-white' : 'bg-red-900 text-red-200'}">${info.estado}</span>
+              </div>
+              <p class="text-gray-300">Llave Temporal: <code class="text-[#d4af37] font-bold">${info.clave}</code></p>
+              <input type="text" id="kAsig_${m.id}" value="${info.asignado || ''}" placeholder="Agente / Contador / Freelancer" class="w-full bg-black border border-white/20 rounded px-2.5 py-1.5 text-white" />
+              <input type="tel" id="kWa_${m.id}" value="${info.whatsapp || ''}" placeholder="WhatsApp agente (Ej. 58412... opcional)" class="w-full bg-black border border-white/20 rounded px-2.5 py-1.5 text-white" />
+              <input type="text" id="kNota_${m.id}" value="${info.nota_tarea || ''}" placeholder="Tarea administrativa puntual a realizar" class="w-full bg-black border border-white/20 rounded px-2.5 py-1.5 text-white" />
+              <div class="flex flex-col gap-1.5 pt-1">
+                <button type="button" onclick="toggleKeyState('${m.id}', '${m.prefijo}', '${info.clave}', ${activo})" class="w-full ${activo ? 'bg-red-700 hover:bg-red-600' : 'bg-emerald-600 hover:bg-emerald-500'} text-white font-bold py-1.5 rounded-lg">
+                  ${activo ? '🔒 Revocar y Rotar Llave' : '🔓 Liberar Módulo Temporal'}
+                </button>
+                <button type="button" onclick="sendTaskKeyWhatsApp('${m.id}', '${m.nombre.replace(/'/g, "")}', '${info.clave}', ${activo})" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-1.5 rounded-lg flex items-center justify-center gap-1.5">
+                  <i class="fa-brands fa-whatsapp text-sm"></i> Generar Link y Enviar WhatsApp
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    function sendTaskKeyWhatsApp(modId, modNombre, claveActual, estabaActivo) {
+      const asignado = (document.getElementById("kAsig_" + modId)?.value || "").trim() || "Agente Externo";
+      const waRaw = (document.getElementById("kWa_" + modId)?.value || "").replace(/\D/g, "");
+      const nota = (document.getElementById("kNota_" + modId)?.value || "").trim() || "Ejecutar los registros y tareas asignadas en el módulo.";
+
+      firebase.database().ref("sistema_operaciones/llaves/" + modId).update({
+        estado: "ACTIVO",
+        clave: claveActual,
+        asignado,
+        whatsapp: waRaw,
+        nota_tarea: nota,
+        liberadoEn: Date.now()
+      });
+
+      const baseOrigin = window.location.origin + window.location.pathname.replace("cerebro-master.html", "");
+      const taskLink = `${baseOrigin}operaciones.html?token=${encodeURIComponent(claveActual)}&modulo=${encodeURIComponent(modId)}`;
+
+      const msg = [
+        `🔑 *ACCESO OPERATIVO TEMPORAL — FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%*`,
+        `👤 *Asignado a:* ${asignado}`,
+        `📂 *Área Encapsulada:* ${modNombre}`,
+        `🔐 *Llave de Acceso:* *${claveActual}*`,
+        `📋 *Tarea Puntual:* ${nota}`,
+        ``,
+        `🔗 *Enlace Directo a tu Área de Trabajo:*`,
+        `${taskLink}`,
+        ``,
+        `⚠️ *Nota:* Este enlace es temporal y exclusivo para esta tarea. Al finalizar, el acceso será revocado.`
+      ].join("\n");
+
+      const waUrl = waRaw
+        ? `https://wa.me/${waRaw}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    async function approveProvider(id) {
+      const snap = await firebase.database().ref(`buzon_proveedores_pendientes/${id}`).once("value");
+      const p = snap.val();
+      if (!p) return;
+      const state = FitoCore.getState();
+      const pct = Number(p.comisionPct || 0);
+      const netCost = Number((p.precio * (1 - (pct / 100))).toFixed(2));
+      const split = FitoCore.calcSeniatSplit(p.precio, netCost, 20);
+
+      if (String(p.categoria || "").includes("Bienes Raíces") || p.modalidad === "corretaje_alto_valor") {
+        if (!state.construccion_inmobiliaria) state.construccion_inmobiliaria = { inmueblesVehiculos: [] };
+        if (!Array.isArray(state.construccion_inmobiliaria.inmueblesVehiculos)) state.construccion_inmobiliaria.inmueblesVehiculos = [];
+        state.construccion_inmobiliaria.inmueblesVehiculos.unshift({
+          id: "act_" + Date.now(),
+          tipo: "Inmueble",
+          titulo: p.nombreProd,
+          ubicacion: p.ubicacion || "Venezuela",
+          precioUsd: Number(p.precio) || 0,
+          descripcion: p.descripcion || "",
+          img: FitoCore.normalizeImageUrl(p.img || ""),
+          disponible: true
+        });
+      } else {
+        state.supplierStock.unshift({
+          id: "sup_" + Date.now(),
+          name: `${p.nombreProd} (${p.negocio})`,
+          dept: p.categoria,
+          costUsdt: netCost,
+          stock: 20,
+          supplier: p.negocio,
+          supplierWa: p.whatsapp || "",
+          planType: p.modalidad || "proveedor_confiable",
+          aptoFitocuotas: Boolean(p.aptoFitocuotas && split.aptoParaComisionistas),
+          aptoParaComisionistas: split.aptoParaComisionistas,
+          img: FitoCore.normalizeImageUrl(p.img || ""),
+          desc: p.descripcion
+        });
+      }
+
+      const planUsd = Number(p.planCostoUsd || 0);
+      if (planUsd > 0 && p.referidoPorCodigo) {
+        const planSplit = FitoCore.calcSeniatSplit(planUsd, 0, 20);
+        if (!Array.isArray(state.collections)) state.collections = [];
+        state.collections.unshift({
+          id: "PLAN-" + Date.now().toString().slice(-6),
+          date: new Date().toLocaleString("es-VE"),
+          timestamp: Date.now(),
+          clientId: p.id,
+          clientName: `Plan Publicidad (${p.negocio})`,
+          clientPhone: p.whatsapp || "",
+          zone: "Publicidad Web",
+          amountUsd: planUsd,
+          commissionUsd: planSplit.comisionAliadoUsd,
+          balanceAfterUsd: 0,
+          agentCode: p.referidoPorCodigo,
+          agentName: p.referidoPorNombre || p.referidoPorCodigo
+        });
+      }
+
+      FitoCore.persistState();
+      await firebase.database().ref(`buzon_proveedores_pendientes/${id}`).remove();
+      alert("✅ Publicación aprobada e integrada al catálogo" + (planUsd > 0 && p.referidoPorCodigo ? ` (Comisión por venta de plan acreditada a ${p.referidoPorCodigo}).` : "."));
+    }
+
+    async function approveAlly(id) {
+      const snap = await firebase.database().ref(`buzon_aspirantes_trabajo/${id}`).once("value");
+      const a = snap.val();
+      if (!a) return;
+      const code = "FITO-" + Math.floor(1000 + Math.random() * 9000);
+      await firebase.database().ref(`equipo_comercial_activo/${id}`).set({
+        ...a,
+        codigo: code,
+        roles: ["ventas_web", "cobranzas", "fitocuotas", "bienes_raices"],
+        comisionPct: 20,
+        estado: "ACTIVO",
+        aprobadoEn: Date.now()
+      });
+      await firebase.database().ref(`buzon_aspirantes_trabajo/${id}`).remove();
+      alert(`✅ Aliado aprobado con código multi-rol: ${code}`);
+    }
+
+    function toggleKeyState(id, prefijo, claveActual, estabaActivo) {
+      const asignado = document.getElementById("kAsig_" + id).value.trim();
+      const whatsapp = (document.getElementById("kWa_" + id)?.value || "").replace(/\D/g, "");
+      const nota = document.getElementById("kNota_" + id).value.trim();
+      const nuevaClave = estabaActivo ? `${prefijo}-${Math.floor(1000 + Math.random() * 9000)}` : claveActual;
+      firebase.database().ref("sistema_operaciones/llaves/" + id).update({
+        estado: estabaActivo ? "BLOQUEADO" : "ACTIVO",
+        clave: nuevaClave,
+        asignado,
+        whatsapp,
+        nota_tarea: nota
+      });
+    }
+
+    let currentPhotoScale = 1;
+    function openPhotoZoom(src, titleText) {
+      if (!src) return;
+      currentPhotoScale = 1;
+      const img = document.getElementById("fitoZoomImg");
+      const title = document.getElementById("fitoZoomTitle");
+      const pct = document.getElementById("fitoZoomPct");
+      if (img) { img.src = src; img.style.transform = "scale(1)"; }
+      if (title) title.textContent = titleText || "Inspección de Imagen";
+      if (pct) pct.textContent = "100%";
+      document.getElementById("fitoPhotoZoomModal")?.classList.remove("hidden");
+    }
+    function adjustPhotoZoom(delta) {
+      currentPhotoScale = Math.min(4, Math.max(0.75, Number((currentPhotoScale + delta).toFixed(2))));
+      const img = document.getElementById("fitoZoomImg");
+      const pct = document.getElementById("fitoZoomPct");
+      if (img) img.style.transform = `scale(${currentPhotoScale})`;
+      if (pct) pct.textContent = `${Math.round(currentPhotoScale * 100)}%`;
+    }
+    function togglePhotoZoomDouble() {
+      adjustPhotoZoom(currentPhotoScale > 1.2 ? (1 - currentPhotoScale) : 1);
+    }
+    function resetPhotoZoom() {
+      currentPhotoScale = 1;
+      const img = document.getElementById("fitoZoomImg");
+      const pct = document.getElementById("fitoZoomPct");
+      if (img) img.style.transform = "scale(1)";
+      if (pct) pct.textContent = "100%";
+    }
+    function closePhotoZoom() {
+      document.getElementById("fitoPhotoZoomModal")?.classList.add("hidden");
+    }
+
+    window.addEventListener("load", () => {
+      checkFirstTimeSetup();
+      if (sessionStorage.getItem(MASTER_SESSION_KEY) === "1") {
+        unlockMasterSession();
+      }
+    });
+  </script>
+  <!-- VISOR DE FOTO AMPLIABLE (ZOOM / INSPECCIÓN DE DETALLE) -->
+  <div id="fitoPhotoZoomModal" class="hidden fixed inset-0 bg-black/90 backdrop-blur-sm z-50 flex flex-col items-center justify-center p-4">
+    <div class="max-w-3xl w-full bg-[#0d1712] border border-[#d4af37]/50 rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2 text-xs">
+        <span id="fitoZoomTitle" class="font-extrabold text-[#d4af37] truncate">Inspección de Imagen</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" onclick="adjustPhotoZoom(-0.35)" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">-</button>
+          <span id="fitoZoomPct" class="text-emerald-300 font-bold px-1">100%</span>
+          <button type="button" onclick="adjustPhotoZoom(0.35)" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">+</button>
+          <button type="button" onclick="resetPhotoZoom()" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold">1x</button>
+          <button type="button" onclick="closePhotoZoom()" class="bg-red-800 hover:bg-red-700 text-white px-3 py-1 rounded-lg font-bold">Cerrar</button>
+        </div>
+      </div>
+      <div class="w-full max-h-[70vh] overflow-auto bg-black rounded-xl border border-white/10 flex items-center justify-center p-2">
+        <img id="fitoZoomImg" src="" alt="Zoom" ondblclick="togglePhotoZoomDouble()" class="max-h-[65vh] object-contain transition-transform duration-150 select-none" style="transform: scale(1);" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>
