@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bienes Raíces, Arquitectura, Ingeniería y Obras | Alianza Compañía Anónima</title>
+  <meta name="description" content="División de Bienes Raíces, Arquitectura, Ingeniería, Remodelaciones SPC y Corretaje de Activos Mayores. Operado bajo Alianza con Compañía Anónima independiente." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <!-- Motor Central Compartido -->
+  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='core-fito.js';document.head.appendChild(s);"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0c1e35 0%, #091322 50%, #050a12 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .asset-card {
+      background: linear-gradient(165deg, rgba(15, 29, 52, 0.94) 0%, rgba(9, 19, 34, 0.97) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .asset-card:hover {
+      transform: translateY(-2px);
+      border-color: #d4af37;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col blueprint-grid">
+
+  <!-- CINTILLO PRELANZAMIENTO -->
+  <div id="fitoPrelaunchBanner" class="bg-[#04101e] text-[#d4af37] text-center py-2 px-3 text-xs font-bold border-b border-[#d4af37]/30 sticky top-0 z-50">
+    Sitio en etapa de prelanzamiento / Catálogo informativo — Próximamente apertura oficial
+  </div>
+
+  <!-- ENCABEZADO DE NAVEGACIÓN -->
+  <header class="bg-[#091322]/95 backdrop-blur border-b border-[#d4af37]/40 sticky top-[33px] z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="w-10 h-10 rounded-full bg-sky-950/90 border border-sky-400/50 flex items-center justify-center text-sky-300 hover:bg-sky-900 transition" title="Volver al Portal Matriz">
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-extrabold text-sky-400 block">Alianza Estratégica • Compañía Anónima (En Desarrollo)</span>
+          <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">Bienes Raíces, Arquitectura e Ingeniería</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="bg-black/60 border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-right">
+          <span class="text-[10px] text-gray-400 block">Tasa Oficial BCV</span>
+          <span id="headerBcvDisplay" class="text-xs font-extrabold text-emerald-400">Bs. 1.000,00 / $</span>
+        </div>
+
+        <a href="#solicitud-presupuesto-obra" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-3.5 py-2.5 rounded-xl border border-sky-300/40 text-xs flex items-center gap-2 shadow-lg">
+          <i class="fa-solid fa-compass-drafting text-[#d4af37]"></i>
+          <span class="hidden sm:inline">Cotizar Obra / Proyecto</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- BARRA DE NAVEGACIÓN ENTRE DEPARTAMENTOS -->
+    <nav class="bg-black/50 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
+        <a href="index.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold"><i class="fa-solid fa-house mr-1 text-[#d4af37]"></i>Inicio</a>
+        <a href="perfumeria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">✨ Perfumería al 100%</a>
+        <a href="fitocosmetica.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🌿 Fitocosmética</a>
+        <a href="alimentos.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🍰 Alimentos y Postres</a>
+        <a href="multirrubro-fitocuotas.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🛍️ Variedades y Cuotas</a>
+        <span class="px-3 py-1 rounded-lg bg-sky-700 text-white font-extrabold shadow">🏗️ Bienes Raíces y Obras (C.A.)</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow space-y-6">
+
+    <!-- AVISO LEGAL DE SEPARACIÓN PATRIMONIAL (COMPAÑÍA ANÓNIMA VS FIRMA PERSONAL) -->
+    <section class="rounded-2xl bg-gradient-to-r from-[#0f2342] via-[#132a4a] to-[#0a192f] border-2 border-[#d4af37]/60 p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="bg-[#d4af37] text-black text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Separación Jurídica y Contable</span>
+            <span id="caStatusPill" class="bg-sky-900/90 text-sky-200 border border-sky-400/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Módulo en Desarrollo • Compañía Anónima Aliada</span>
+          </div>
+          <h2 id="caEntityTitle" class="text-sm sm:text-base font-extrabold text-white">
+            Operaciones respaldadas exclusivamente por Compañía Anónima (C.A.) independiente
+          </h2>
+          <p id="caLegalNoticeText" class="text-xs text-slate-300 leading-relaxed">
+            Esta división de <strong>Bienes Raíces, Arquitectura, Ingeniería, Remodelaciones y Corretaje</strong> no opera bajo la Firma Personal comercial. Todas las contrataciones de obra, planos, presupuestos, nómina técnica y liquidaciones inmobiliarias se gestionan bajo una <strong>Compañía Anónima aliada en fase de activación</strong>, con su propio RIF jurídico, contabilidad y cuentas bancarias independientes.
+          </p>
+        </div>
+        <div class="bg-black/50 border border-white/15 rounded-xl p-3 text-[11px] shrink-0 w-full sm:w-auto">
+          <span class="text-gray-400 block">Estado de Cuenta / RIF C.A.:</span>
+          <strong id="caRifStatusDisplay" class="text-amber-300 block mt-0.5">En trámite / Activación próxima</strong>
+          <span class="text-[10px] text-sky-300 block mt-1"><i class="fa-solid fa-shield-halved mr-1"></i>Patrimonio y facturación separados</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HERO Y VIDEO INFORMATIVO DE CONSTRUCCIÓN E INMOBILIARIA -->
+    <section class="rounded-2xl bg-[#0d1b31]/90 border border-sky-500/30 p-5 sm:p-7 shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-3">
+          <span class="inline-flex items-center gap-1.5 bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
+            <i class="fa-solid fa-building-columns"></i> Proyectos Civiles, Acabados y Activos Mayores
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            Arquitectura, Ingeniería, Remodelaciones y Corretaje Inmobiliario
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Desarrollamos soluciones integrales desde el diseño de planos y cómputos métricos hasta la ejecución de acabados interiores (pisos vinílicos SPC, revestimientos, paneles decorativos, tabiquería) y comercialización de propiedades, terrenos, vehículos y maquinaria.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs">
+            <div class="bg-black/45 border border-sky-500/25 rounded-xl p-3">
+              <strong class="text-sky-300 block mb-0.5"><i class="fa-solid fa-layer-group mr-1"></i> Arquitectura y Planos</strong>
+              <span class="text-slate-300 text-[11px]">Levantamiento técnico, diseño 2D/3D y cómputos métricos detallados.</span>
+            </div>
+            <div class="bg-black/45 border border-[#d4af37]/30 rounded-xl p-3">
+              <strong class="text-[#d4af37] block mb-0.5"><i class="fa-solid fa-trowel-bricks mr-1"></i> Obras y Remodelación</strong>
+              <span class="text-slate-300 text-[11px]">Instalación de pisos SPC, revestimientos, pintura e interiores modernos.</span>
+            </div>
+            <div class="bg-black/45 border border-emerald-500/25 rounded-xl p-3">
+              <strong class="text-emerald-300 block mb-0.5"><i class="fa-solid fa-house-chimney-crack mr-1"></i> Bienes Raíces y Autos</strong>
+              <span class="text-slate-300 text-[11px]">Corretaje transparente de casas, parcelas, vehículos y maquinaria.</span>
+            </div>
+          </div>
+
+          <div id="advisorBannerBox" class="hidden bg-emerald-950/80 border border-emerald-400/40 rounded-xl px-3.5 py-2 text-xs text-emerald-200">
+            <i class="fa-solid fa-user-check mr-1 text-emerald-400"></i> Corredor / Aliado Comercial Asignado: <b id="advisorNameSpan"></b>
+          </div>
+        </div>
+
+        <!-- REPRODUCTOR DE VIDEO EDITABLE (videoConstruccionInmob) -->
+        <div class="lg:col-span-5">
+          <div class="bg-black/75 border border-[#d4af37]/40 rounded-2xl p-2.5 shadow-lg">
+            <div class="flex items-center justify-between px-1 pb-2 text-[11px]">
+              <span class="font-bold text-sky-300"><i class="fa-solid fa-circle-play mr-1"></i> Video Informativo • Obras y Propiedades</span>
+              <a id="ytConstruccionChannelBtn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:underline font-bold">
+                <i class="fa-brands fa-youtube mr-1"></i>Canal C.A.
+              </a>
+            </div>
+            <div id="videoContainerConstruccionInmob" class="w-full aspect-video bg-black rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
+              <p class="text-xs text-gray-500 p-4 text-center">Cargando video de Ingeniería y Bienes Raíces...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VITRINA DE BIENES RAÍCES, TERRENOS, VEHÍCULOS Y MAQUINARIA -->
+    <section class="space-y-4">
+      <div class="bg-[#0d1b31]/90 border border-white/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-extrabold text-white"><i class="fa-solid fa-key text-[#d4af37] mr-2"></i>Vitrina de Activos Mayores (Corretaje C.A.)</h3>
+          <p class="text-xs text-slate-400">Inmuebles, terrenos, vehículos y maquinaria verificados bajo intermediación mercantil.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs" id="assetFilterButtons">
+          <button type="button" onclick="setAssetFilter('ALL')" data-filter="ALL" class="asset-filter-btn bg-sky-600 text-white font-bold px-3 py-1.5 rounded-xl">Todos</button>
+          <button type="button" onclick="setAssetFilter('Inmueble')" data-filter="Inmueble" class="asset-filter-btn bg-white/10 text-slate-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">🏠 Casas y Terrenos</button>
+          <button type="button" onclick="setAssetFilter('Vehiculo')" data-filter="Vehiculo" class="asset-filter-btn bg-white/10 text-slate-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">🚗 Vehículos</button>
+          <button type="button" onclick="setAssetFilter('Maquinaria')" data-filter="Maquinaria" class="asset-filter-btn bg-white/10 text-slate-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl">🚜 Maquinaria</button>
+        </div>
+      </div>
+
+      <div id="assetsCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="col-span-full text-center py-8 text-xs text-slate-400">
+          Sincronizando cartera inmobiliaria y activos mayores...
+        </div>
+      </div>
+    </section>
+
+    <!-- ARQUITECTURA DE NODOS PREPARADOS PARA FUTURAS SUBCARPETAS TÉCNICAS -->
+    <section class="bg-[#091322]/90 border border-sky-500/30 rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">Infraestructura Técnica Escalable (C.A.)</span>
+          <h3 class="text-base font-extrabold text-white">Módulos Especializados Conectados al Nodo Central</h3>
+        </div>
+        <span class="text-[11px] bg-amber-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full font-bold">
+          <i class="fa-solid fa-database mr-1"></i>Nodos Firebase Preparados
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="bg-black/45 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sky-300"><i class="fa-solid fa-drafting-compass mr-1"></i> Planos & AutoCAD</span>
+            <span id="countPlanosBadge" class="text-[10px] bg-white/10 px-2 py-0.5 rounded font-bold">0 reg.</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Nodo <code class="text-sky-200">planosDocumentos</code> listo para gestión de planos arquitectónicos, estructurales y versiones.</p>
+        </div>
+
+        <div class="bg-black/45 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#d4af37]"><i class="fa-solid fa-calculator mr-1"></i> Presupuestos & Cómputos</span>
+            <span id="countPresupuestosBadge" class="text-[10px] bg-white/10 px-2 py-0.5 rounded font-bold">0 reg.</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Nodo <code class="text-amber-200">presupuestosCotizaciones</code> listo para partidas, m², materiales y mano de obra.</p>
+        </div>
+
+        <div class="bg-black/45 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-300"><i class="fa-solid fa-file-signature mr-1"></i> Contratos de Obra</span>
+            <span id="countContratosBadge" class="text-[10px] bg-white/10 px-2 py-0.5 rounded font-bold">0 reg.</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Nodo <code class="text-emerald-200">contratosObra</code> preparado para alcance, anticipos, valuaciones y actas de entrega.</p>
+        </div>
+
+        <div class="bg-black/45 border border-white/10 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-purple-300"><i class="fa-solid fa-helmet-safety mr-1"></i> Personal Técnico C.A.</span>
+            <span id="countPersonalObraBadge" class="text-[10px] bg-white/10 px-2 py-0.5 rounded font-bold">0 reg.</span>
+          </div>
+          <p class="text-[11px] text-slate-400">Nodo <code class="text-purple-200">personalObra</code> exclusivo para ingenieros, arquitectos y maestros de obra contratados por la C.A.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO DE SOLICITUD DE PRESUPUESTO DE OBRA / REMODELACIÓN / INSPECCIÓN -->
+    <section id="solicitud-presupuesto-obra" class="rounded-2xl bg-[#0d1b31]/95 border border-[#d4af37]/50 p-5 sm:p-7 shadow-xl">
+      <div class="max-w-3xl">
+        <span class="text-[10px] font-extrabold uppercase text-[#d4af37] tracking-wider">Atención Técnica de Proyectos</span>
+        <h3 class="text-xl font-extrabold text-white mt-1">Solicitar Inspección, Plano o Presupuesto de Obra</h3>
+        <p class="text-xs text-slate-300 mt-1">
+          Completa los datos preliminares de tu proyecto (remodelación interior, pisos SPC, revestimientos, construcción civil o diseño arquitectónico). Tu solicitud quedará asentada en el nodo de presupuestos de la Compañía Anónima.
+        </p>
+      </div>
+
+      <form id="formPresupuestoObra" onsubmit="enviarSolicitudPresupuestoObra(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5 text-xs">
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">Nombre del Cliente o Empresa *</label>
+          <input type="text" id="obraCliente" required placeholder="Ej. Inversiones Santa Rosa / Juan Pérez" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">Teléfono / WhatsApp de Contacto *</label>
+          <input type="tel" id="obraTelefono" required placeholder="Ej. 0412-0000000" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">Especialidad Requerida *</label>
+          <select id="obraTipo" required class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white">
+            <option value="Remodelación Interior y Pisos SPC">🏠 Remodelación Interior, Pisos Vinílicos SPC y Acabados</option>
+            <option value="Diseño Arquitectónico y Planos">📐 Diseño Arquitectónico, Levantamiento y Planos</option>
+            <option value="Construcción Civil y Estructuras">🏗️ Construcción Civil, Ampliación o Estructuras</option>
+            <option value="Cómputos Métricos e Ingeniería">📊 Cómputos Métricos, Inspección y Presupuesto</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-200 mb-1">Ubicación y Área Estimada (m²)</label>
+          <input type="text" id="obraUbicacionArea" placeholder="Ej. Ocumare del Tuy — aprox. 85 m²" class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-200 mb-1">Descripción de los Trabajos a Ejecutar *</label>
+          <textarea id="obraDetalle" rows="3" required placeholder="Detalla qué deseas construir, remodelar o proyectar..." class="w-full bg-black/70 border border-white/20 rounded-xl px-3 py-2.5 text-white"></textarea>
+        </div>
+
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p class="text-[11px] text-amber-200/90">
+            <i class="fa-solid fa-circle-info mr-1"></i> Gestión formal sujeta a evaluación técnica y contratación directa con la Compañía Anónima aliada.
+          </p>
+          <button type="submit" class="bg-[#d4af37] hover:bg-amber-400 text-black font-extrabold px-5 py-3 rounded-xl text-xs shadow-lg">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i> Registrar Solicitud y Enviar por WhatsApp
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ENLACE A CAPTACIÓN DE PROPIETARIOS Y CORREDORES (ENLACES CORREGIDOS SIN 404) -->
+    <section class="bg-gradient-to-r from-[#0f2342] to-[#064e3b] border border-[#d4af37]/40 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h3 class="text-base font-extrabold text-[#d4af37]">🏛️ ¿Deseas consignar una propiedad para venta o unirte como corredor aliado?</h3>
+        <p class="text-xs text-slate-200 mt-1">Publica tu casa, terreno, vehículo o maquinaria bajo acuerdo de corretaje, o postúlate en nuestra red de aliados comerciales.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="proveedores.html?modo=corretaje#corretaje-alto-valor" class="bg-[#d4af37] hover:bg-amber-400 text-black font-extrabold px-4 py-2.5 rounded-xl text-xs">
+          Consignar Propiedad / Vehículo
+        </a>
+        <a href="aliados-clientes.html?rol=bienes_raices" class="bg-white/10 hover:bg-white/20 text-white border border-white/25 font-bold px-4 py-2.5 rounded-xl text-xs">
+          Ser Corredor Aliado
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE FISCAL BLINDADO -->
+  <footer id="fitoFiscalFooter" class="bg-[#050a12] border-t border-[#d4af37]/30 py-4 px-4 text-center text-xs text-gray-400 mt-8">
+    © Fitocosmética, Perfumes, Productos y Servicios al 100% — Ocumare del Tuy, Edo. Miranda, Venezuela.
+  </footer>
+
+  <script>
+    let currentAssetFilter = "ALL";
+
+    function setAssetFilter(filter) {
+      currentAssetFilter = filter;
+      document.querySelectorAll(".asset-filter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-filter") === filter;
+        btn.className = active
+          ? "asset-filter-btn bg-sky-600 text-white font-bold px-3 py-1.5 rounded-xl"
+          : "asset-filter-btn bg-white/10 text-slate-200 hover:bg-white/20 font-bold px-3 py-1.5 rounded-xl";
+      });
+      if (window.FitoCore) renderConstruccionView(FitoCore.getState(), FitoCore.getCart(), FitoCore.getAdvisor());
+    }
+
+    function consultarActivoWhatsApp(titulo, tipo, precioUsd, ubicacion) {
+      const phone = window.FitoCore ? FitoCore.getWhatsAppPhone() : "584164030696";
+      const advisor = window.FitoCore ? FitoCore.getAdvisor() : null;
+      const msg = [
+        `🏛️ *CONSULTA DE ACTIVO MAYOR — DIVISIÓN INMOBILIARIA Y CONSTRUCCIÓN (C.A.)*`,
+        `📌 *Activo:* ${titulo} (${tipo})`,
+        `📍 *Ubicación:* ${ubicacion || "Consultar"}`,
+        `💵 *Valor Referencial:* $${Number(precioUsd || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}`,
+        advisor ? `👤 *Corredor Aliado:* ${advisor.name}` : "",
+        `Solicito ficha técnica, condiciones de negociación y cita para inspección.`
+      ].filter(Boolean).join("\n");
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function enviarSolicitudPresupuestoObra(ev) {
+      ev.preventDefault();
+      if (!window.FitoCore) return;
+      const state = FitoCore.getState();
+      if (!state.construccion_inmobiliaria) state.construccion_inmobiliaria = {};
+      if (!Array.isArray(state.construccion_inmobiliaria.presupuestosCotizaciones)) {
+        state.construccion_inmobiliaria.presupuestosCotizaciones = [];
+      }
+
+      const cliente = document.getElementById("obraCliente").value.trim();
+      const telefono = document.getElementById("obraTelefono").value.trim();
+      const tipoObra = document.getElementById("obraTipo").value;
+      const ubicacionArea = document.getElementById("obraUbicacionArea").value.trim();
+      const detalle = document.getElementById("obraDetalle").value.trim();
+      const advisor = FitoCore.getAdvisor();
+
+      const presId = "PRES-" + Date.now().toString().slice(-6);
+      state.construccion_inmobiliaria.presupuestosCotizaciones.unshift({
+        id: presId,
+        cliente,
+        telefono,
+        tipoObra,
+        ubicacionArea,
+        detalle,
+        metrosCuadrados: 0,
+        materialesUsd: 0,
+        manoObraUsd: 0,
+        totalUsd: 0,
+        totalBs: 0,
+        asesorId: advisor ? advisor.id : "",
+        asesorNombre: advisor ? advisor.name : "Directo Web",
+        estado: "pendiente_inspeccion",
+        fecha: new Date().toLocaleString("es-VE")
+      });
+
+      FitoCore.persistState();
+      document.getElementById("formPresupuestoObra").reset();
+
+      const phone = FitoCore.getWhatsAppPhone();
+      const msg = [
+        `📐 *SOLICITUD DE PRESUPUESTO / OBRA — DIVISIÓN ARQUITECTURA E INGENIERÍA (C.A.)*`,
+        `🆔 *Código:* ${presId}`,
+        `👤 *Cliente:* ${cliente} (${telefono})`,
+        `🏗️ *Especialidad:* ${tipoObra}`,
+        ubicacionArea ? `📍 *Ubicación / Área:* ${ubicacionArea}` : "",
+        `📝 *Detalle:* ${detalle}`,
+        advisor ? `🤝 *Aliado Referidor:* ${advisor.name}` : ""
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function renderConstruccionView(state, cart, advisor) {
+      const cfg = state.config || {};
+      const modCA = state.construccion_inmobiliaria || {};
+      const entidad = modCA.entidadOperadora || {};
+
+      FitoCore.renderVideoBox("videoContainerConstruccionInmob", cfg.videoConstruccionInmob, "Video Informativo • Arquitectura, Obras y Bienes Raíces");
+
+      const ytBtn = document.getElementById("ytConstruccionChannelBtn");
+      if (ytBtn && cfg.socialLinks) {
+        const url = cfg.socialLinks.youtubeConstruccion || cfg.socialLinks.youtube;
+        if (url) ytBtn.href = url;
+      }
+
+      if (entidad.razonSocial) {
+        const titleEl = document.getElementById("caEntityTitle");
+        if (titleEl) titleEl.textContent = entidad.razonSocial;
+      }
+      if (entidad.avisoLegal) {
+        const noticeEl = document.getElementById("caLegalNoticeText");
+        if (noticeEl) noticeEl.textContent = entidad.avisoLegal;
+      }
+      if (entidad.rif) {
+        const rifEl = document.getElementById("caRifStatusDisplay");
+        if (rifEl) rifEl.textContent = entidad.rif;
+      }
+
+      document.getElementById("countPlanosBadge").textContent = `${(modCA.planosDocumentos || []).length} reg.`;
+      document.getElementById("countPresupuestosBadge").textContent = `${(modCA.presupuestosCotizaciones || []).length} reg.`;
+      document.getElementById("countContratosBadge").textContent = `${(modCA.contratosObra || []).length} reg.`;
+      document.getElementById("countPersonalObraBadge").textContent = `${(modCA.personalObra || []).length} reg.`;
+
+      const advBox = document.getElementById("advisorBannerBox");
+      const advSpan = document.getElementById("advisorNameSpan");
+      if (advBox && advSpan) {
+        if (advisor && advisor.name) {
+          advSpan.textContent = advisor.name;
+          advBox.classList.remove("hidden");
+        } else {
+          advBox.classList.add("hidden");
+        }
+      }
+
+      const activos = (modCA.inmueblesVehiculos || []).filter(a => a.disponible !== false);
+      const filtrados = activos.filter(a => {
+        if (currentAssetFilter === "ALL") return true;
+        return String(a.tipo || "").toLowerCase().includes(currentAssetFilter.toLowerCase());
+      });
+
+      const grid = document.getElementById("assetsCatalogGrid");
+      if (!filtrados.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-black/50 border border-sky-500/25 rounded-2xl p-8 text-center space-y-2">
+            <i class="fa-solid fa-city text-3xl text-sky-400"></i>
+            <p class="text-sm font-bold text-white">Vitrina Inmobiliaria y de Activos en Preparación</p>
+            <p class="text-xs text-slate-400 max-w-xl mx-auto">
+              Los inmuebles, terrenos, vehículos y maquinarias aprobados desde la Consola Gerencial aparecerán automáticamente aquí. Si deseas consignar un bien hoy, usa el botón inferior.
+            </p>
+          </div>
+        `;
+      } else {
+        const bcv = Number(cfg.bcvRate) || 1000;
+        grid.innerHTML = filtrados.map(item => {
+          const usd = Number(item.precioUsd) || 0;
+          const bs = usd * bcv;
+          const safeTitle = String(item.titulo || "Activo").replace(/'/g, "\\'");
+          const safeTipo = String(item.tipo || "Inmueble").replace(/'/g, "\\'");
+          const safeUbic = String(item.ubicacion || "").replace(/'/g, "\\'");
+          const imgHtml = item.img
+            ? `<img src="${item.img}" alt="${item.titulo}" class="w-full h-48 object-cover bg-black rounded-xl mb-3 border border-white/10" loading="lazy" />`
+            : `<div class="w-full h-40 bg-black/60 rounded-xl mb-3 flex items-center justify-center border border-white/10 text-sky-300/70 text-xs"><i class="fa-solid fa-building text-2xl mr-2"></i> Ficha Técnica en Verificación</div>`;
+
+          return `
+            <article class="asset-card rounded-2xl p-4 flex flex-col justify-between">
+              <div>
+                ${imgHtml}
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">${item.tipo || "Inmueble"}</span>
+                  <span class="text-[11px] text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-[#d4af37]"></i>${item.ubicacion || "Venezuela"}</span>
+                </div>
+                <h4 class="font-extrabold text-white text-base">${item.titulo}</h4>
+                <p class="text-xs text-slate-300 mt-1 line-clamp-3">${item.descripcion || ""}</p>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-white/10 space-y-2.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-[11px] text-slate-400">Valor Referencial:</span>
+                  <div class="text-right">
+                    <span class="text-lg font-extrabold text-[#d4af37]">$${usd.toLocaleString("en-US", { minimumFractionDigits: 2 })}</span>
+                    <span class="block text-[10px] text-emerald-400 font-bold">Ref. BCV: Bs. ${FitoCore.formatBs(bs)}</span>
+                  </div>
+                </div>
+                <button type="button" onclick="consultarActivoWhatsApp('${safeTitle}', '${safeTipo}', ${usd}, '${safeUbic}')" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-2.5 px-3 rounded-xl text-xs shadow">
+                  <i class="fa-brands fa-whatsapp mr-1"></i> Solicitar Ficha e Inspección
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+    }
+
+    function bootConstruccion() {
+      if (window.FitoCore) {
+        FitoCore.onStateReady(renderConstruccionView);
+      } else {
+        setTimeout(bootConstruccion, 100);
+      }
+    }
+    window.addEventListener("load", bootConstruccion);
+  </script>
+</body>
+</html>
