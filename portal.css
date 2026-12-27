@@ -11,3 +11,5 @@
 .video-actions{display:flex;gap:8px;flex-wrap:wrap}.video-actions .btn{flex:1;white-space:nowrap}
 .dmd-visual{background-color:#1b354c;background-image:linear-gradient(0deg,#10231c44,transparent),url('../DMD-Proyecta360/hero.webp');background-position:center center}
 @media(max-width:620px){.top-nav{flex-wrap:wrap;justify-content:flex-start;column-gap:15px;row-gap:8px}.top-nav a{min-height:30px;display:inline-flex;align-items:center}}
+.catalogue-directory-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.catalogue-directory-heading .btn{flex-shrink:0;font-size:13px;min-height:44px}
+@media(max-width:620px){.catalogue-directory-heading{align-items:flex-start;flex-direction:column;gap:12px}.catalogue-directory-heading .btn{min-height:44px}}
