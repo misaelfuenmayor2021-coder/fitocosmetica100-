@@ -27,7 +27,7 @@
       <span><strong>FITOCIEN</strong><small>FITOCOSMÉTICA AL 100%</small></span>
     </a>
     <nav class="top-nav" aria-label="Navegación principal">
-      <a href="#perfumeria">Perfumería</a><a href="#catalogos" data-show-directory>Catálogos</a><a href="#biblioteca">Explorar</a><a href="#alianzas">Alianzas</a>
+      <a href="#perfumeria">Perfumería</a><a href="#catalogos" data-show-directory>Catálogos</a><a href="#videos">Videos</a><a href="#alianzas">Alianzas</a>
     </nav>
     <a class="header-cta" href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer">Contactar <span aria-hidden="true">↗</span></a>
   </div>
@@ -80,6 +80,31 @@
         </div>
       </div>
     </section>
+    <section id="videos" class="section video-section">
+      <div class="video-panel">
+        <div class="video-copy"><h2>Conoce Fitocien en video</h2><p>Descubre las presentaciones y explicaciones de cada división.</p></div>
+        <div class="video-controls"><label for="video-module">Selecciona una presentación</label>
+          <select id="video-module">
+            <option value="home">Presentación general de Fitocien</option>
+            <option value="perfumeria">Perfumería y layering</option>
+            <option value="frascos">Frascos y envases</option>
+            <option value="insumos">Insumos de perfumería</option>
+            <option value="mayor">Perfumería al mayor</option>
+            <option value="fitocosmetica">Fitocosmética</option>
+            <option value="alimentos">Alimentos y postres</option>
+            <option value="catalogos">Catálogos y FitoCuotas</option>
+            <option value="cursos">Cursos y formación · DMD Academia</option>
+            <option value="construccion">DMD Construcción e Inmobiliaria</option>
+            <option value="agencia">Agencia digital</option>
+            <option value="aliados">Aliados comerciales</option>
+            <option value="proveedores">Proveedores y vitrina</option>
+          </select>
+          <div class="video-actions"><button type="button" id="video-open" class="btn btn-gold">Ver video <span aria-hidden="true">▶</span></button><button type="button" id="video-stop" class="btn btn-glass">Detener <span aria-hidden="true">■</span></button></div>
+        </div>
+        <p id="video-status" class="video-status" role="status" hidden></p>
+        <div id="video-player" class="video-player" hidden></div>
+      </div>
+    </section>
     <section id="biblioteca" class="section library-section">
       <div class="section-heading">
         <div><h2>Tu biblioteca de posibilidades</h2><p>Encuentra el producto, servicio o área que necesitas.</p></div>
@@ -98,16 +123,16 @@
         <div class="directory-heading"><h3>Catálogos de productos</h3><p>Explora por familia de productos. La perfumería conserva su propia experiencia interactiva.</p></div>
         <div class="department-grid">
         <article class="department d-perfume" data-group="productos" data-search="perfume perfumería fragancias colonias frascos envases esencias barra interactiva calculadora">
-          <div class="department-visual perfume-visual"></div><div class="department-body"><span class="category">Productos</span><h4>Perfumería al 100%</h4><p>Consulta fragancias y envases o crea tu perfume en la barra interactiva.</p><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="department-link">Catálogo de perfumes <span aria-hidden="true">↗</span></a><a href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" class="department-link">Calculadora <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual perfume-visual"></div><div class="department-body"><span class="category">Productos</span><h4>Perfumería al 100%</h4><p>Consulta fragancias y envases o crea tu perfume en la barra interactiva.</p><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="department-link">Catálogo de perfumes <span aria-hidden="true">↗</span></a><a href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" class="department-link">Calculadora <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="perfumeria">▶ Video explicativo</button></div>
         </article>
         <article class="department d-botanica" data-group="productos" data-search="fitocosmética aceites esenciales cuidado personal productos naturales botánica">
-          <div class="department-visual nature-visual"></div><div class="department-body"><span class="category">Productos</span><h4>Fitocosmética y aceites</h4><p>Cuidado personal, aceites esenciales y productos de inspiración botánica.</p><a href="fitocosmetica.html" class="department-link legacy">Explorar fitocosmética <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual nature-visual"></div><div class="department-body"><span class="category">Productos</span><h4>Fitocosmética y aceites</h4><p>Cuidado personal, aceites esenciales y productos de inspiración botánica.</p><a href="fitocosmetica.html" class="department-link legacy">Explorar fitocosmética <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="fitocosmetica">▶ Video explicativo</button></div>
         </article>
         <article class="department d-food" data-group="productos" data-search="alimentos postres bebidas yogur gastronomía artesanales">
-          <div class="department-visual color-visual"><span aria-hidden="true">🍃</span><span class="visual-title">Sabores artesanales</span></div><div class="department-body"><span class="category">Productos</span><h4>Alimentos, postres y bebidas</h4><p>Descubre las propuestas artesanales de nuestra división de alimentos.</p><a href="alimentos.html" class="department-link legacy">Ver alimentos <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual color-visual"><span aria-hidden="true">🍃</span><span class="visual-title">Sabores artesanales</span></div><div class="department-body"><span class="category">Productos</span><h4>Alimentos, postres y bebidas</h4><p>Descubre las propuestas artesanales de nuestra división de alimentos.</p><a href="alimentos.html" class="department-link legacy">Ver alimentos <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="alimentos">▶ Video explicativo</button></div>
         </article>
         <article class="department d-variedad" data-group="productos" data-search="variedades multirrubro fitocuotas artículos comercio apartado catálogo">
-          <div class="department-visual color-visual"><span aria-hidden="true">✦</span><span class="visual-title">Más opciones</span></div><div class="department-body"><span class="category">Productos</span><h4>Variedades y FitoCuotas</h4><p>Descubre variedades, productos propios y ofertas de proveedores. Consulta la disponibilidad y las condiciones de compra en su catálogo.</p><a href="multirrubro-fitocuotas.html" class="department-link legacy">Ver variedades <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual color-visual"><span aria-hidden="true">✦</span><span class="visual-title">Más opciones</span></div><div class="department-body"><span class="category">Productos</span><h4>Variedades y FitoCuotas</h4><p>Descubre variedades, productos propios y ofertas de proveedores. Consulta la disponibilidad y las condiciones de compra en su catálogo.</p><a href="multirrubro-fitocuotas.html" class="department-link legacy">Ver variedades <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="catalogos">▶ Video explicativo</button></div>
         </article>
                 </div>
       </section>
@@ -115,13 +140,13 @@
         <div class="directory-heading"><h3>Servicios y formación</h3><p>Accede a cada plataforma especializada.</p></div>
         <div class="department-grid">
         <article class="department d-dmd" data-group="servicios" data-search="dmd construcción inmobiliaria arquitectura ingeniería obras bienes raíces">
-          <div class="department-visual color-visual"><span aria-hidden="true">▥</span><span class="visual-title">DMD</span></div><div class="department-body"><span class="category">Servicios</span><h4>DMD Construcción e Inmobiliaria</h4><p>Consulta servicios de arquitectura, ingeniería, construcción y bienes raíces.</p><a href="construccion-inmobiliaria.html" class="department-link legacy">Conocer servicios <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual color-visual"><span aria-hidden="true">▥</span><span class="visual-title">DMD</span></div><div class="department-body"><span class="category">Servicios</span><h4>DMD Construcción e Inmobiliaria</h4><p>Consulta servicios de arquitectura, ingeniería, construcción y bienes raíces.</p><a href="construccion-inmobiliaria.html" class="department-link legacy">Conocer servicios <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="construccion">▶ Video explicativo</button></div>
         </article>
         <article class="department d-academy" data-group="formacion" data-search="dmd academia educativa cursos aprender formación técnica">
-          <div class="department-visual academy-visual"></div><div class="department-body"><span class="category">Formación</span><h4>DMD Academia Técnica</h4><p>Consulta las áreas de formación y el catálogo educativo en preparación.</p><a href="https://misaelfuenmayor2021-coder.github.io/DMD-Academia-Tecnica/" class="department-link">Explorar la academia <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual academy-visual"></div><div class="department-body"><span class="category">Formación</span><h4>DMD Academia Técnica</h4><p>Explora las áreas de formación y los cursos de la academia.</p><a href="https://misaelfuenmayor2021-coder.github.io/DMD-Academia-Tecnica/" class="department-link">Consultar cursos y academia <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="cursos">▶ Video explicativo</button></div>
         </article>
         <article class="department d-digital" data-group="servicios" data-search="agencia digital tecnología inteligencia artificial ia sitios web fotos videos diseño">
-          <div class="department-visual color-visual"><span aria-hidden="true">✧</span><span class="visual-title">Impulso digital</span></div><div class="department-body"><span class="category">Servicios</span><h4>Agencia digital &amp; Impulso IA</h4><p>Conoce las opciones de diseño, contenido visual y servicios tecnológicos.</p><a href="agencia-digital.html" class="department-link legacy">Ver agencia digital <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual color-visual"><span aria-hidden="true">✧</span><span class="visual-title">Impulso digital</span></div><div class="department-body"><span class="category">Servicios</span><h4>Agencia digital &amp; Impulso IA</h4><p>Conoce las opciones de diseño, contenido visual y servicios tecnológicos.</p><a href="agencia-digital.html" class="department-link legacy">Ver agencia digital <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="agencia">▶ Video explicativo</button></div>
         </article>
                 </div>
       </section>
@@ -129,10 +154,10 @@
         <div class="directory-heading"><h3>Alianzas comerciales</h3><p>Promoción, proveedores y publicación de productos.</p></div>
         <div class="department-grid">
         <article class="department d-promoters" data-group="alianzas" data-search="promotores afiliados difusores comisionistas aliados comerciales clientes referidos">
-          <div class="department-visual color-visual"><span aria-hidden="true">∞</span><span class="visual-title">Conecta y crece</span></div><div class="department-body"><span class="category">Alianzas</span><h4>Promotores y aliados</h4><p>Conoce el programa de promotores de perfumería y el portal de aliados comerciales.</p><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="department-link">Promueve perfumería <span aria-hidden="true">↗</span></a><a href="aliados-clientes.html" class="department-link legacy">Portal de aliados <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual color-visual"><span aria-hidden="true">∞</span><span class="visual-title">Conecta y crece</span></div><div class="department-body"><span class="category">Alianzas</span><h4>Promotores y aliados</h4><p>Conoce el programa de promotores de perfumería y el portal de aliados comerciales.</p><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="department-link">Promueve perfumería <span aria-hidden="true">↗</span></a><a href="aliados-clientes.html" class="department-link legacy">Portal de aliados <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="aliados">▶ Video explicativo</button></div>
         </article>
         <article class="department d-suppliers" data-group="alianzas" data-search="proveedores vitrina publicación productos consignación negocios">
-          <div class="department-visual color-visual"><span aria-hidden="true">◇</span><span class="visual-title">Tu negocio</span></div><div class="department-body"><span class="category">Alianzas</span><h4>Proveedores y vitrina</h4><p>Consulta las opciones para presentar tus productos y servicios en nuestra vitrina.</p><a href="proveedores.html" class="department-link legacy">Conocer opciones <span aria-hidden="true">↗</span></a></div>
+          <div class="department-visual color-visual"><span aria-hidden="true">◇</span><span class="visual-title">Tu negocio</span></div><div class="department-body"><span class="category">Alianzas</span><h4>Proveedores y vitrina</h4><p>Consulta las opciones para presentar tus productos y servicios en nuestra vitrina.</p><a href="proveedores.html" class="department-link legacy">Conocer opciones <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="proveedores">▶ Video explicativo</button></div>
         </article>
         </div>
       </section>

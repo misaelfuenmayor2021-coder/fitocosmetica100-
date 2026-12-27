@@ -927,57 +927,128 @@
     };
   }
 
+  // Motor de reproducción: una sola presentación activa por página.
+  const managedVideoBoxes = new WeakMap();
+  let activeVideoBox = null;
+  let activeVideoObserver = null;
+
+  function videoHttpsUrl(value) {
+    try {
+      const url = new URL(String(value || "").trim());
+      return url.protocol === "https:" && !url.username && !url.password ? url : null;
+    } catch (_) { return null; }
+  }
+
+  function stopManagedVideo() {
+    const entry = activeVideoBox;
+    activeVideoBox = null;
+    if (activeVideoObserver) { activeVideoObserver.disconnect(); activeVideoObserver = null; }
+    if (!entry) return;
+    if (entry.player && entry.player.tagName === "VIDEO") {
+      try { entry.player.pause(); entry.player.removeAttribute("src"); entry.player.load(); } catch (_) {}
+    }
+    entry.player = null;
+    if (entry.el.isConnected && managedVideoBoxes.get(entry.el) === entry) showVideoPoster(entry);
+    else entry.el.replaceChildren();
+  }
+
   function silenceAllMedia(exceptContainerId = "") {
+    const except = exceptContainerId ? document.getElementById(exceptContainerId) : null;
+    if (activeVideoBox && activeVideoBox.el !== except) stopManagedVideo();
     document.querySelectorAll("video").forEach(v => {
-      if (!exceptContainerId || !v.closest(`#${exceptContainerId}`)) {
-        try { v.pause(); } catch (e) {}
-      }
+      if (!except || !except.contains(v)) { try { v.pause(); } catch (_) {} }
     });
     document.querySelectorAll("iframe").forEach(ifr => {
-      if (!exceptContainerId || !ifr.closest(`#${exceptContainerId}`)) {
-        if (ifr.src && (ifr.src.includes("youtube.com") || ifr.src.includes("tiktok.com") || ifr.src.includes("instagram.com") || ifr.src.includes("facebook.com"))) {
-          const src = ifr.src;
-          ifr.src = "";
-          ifr.src = src;
-        }
+      if ((!except || !except.contains(ifr)) && /https:\/\/(?:www\.)?(?:youtube(?:-nocookie)?\.com|tiktok\.com|instagram\.com|facebook\.com)\//i.test(ifr.src || "")) {
+        // Compatibilidad con reproductores antiguos ajenos al motor.
+        const src = ifr.src; ifr.src = "about:blank"; ifr.src = src;
       }
     });
+  }
+
+  function showVideoPoster(entry) {
+    const poster = document.createElement("div");
+    poster.className = "w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center text-xs text-gray-400";
+    const title = document.createElement("p");
+    title.textContent = entry.label;
+    poster.append(title);
+    if (entry.url) {
+      const start = document.createElement("button");
+      start.type = "button";
+      start.className = "px-4 py-3 rounded-lg bg-[#d4af37] text-black font-bold";
+      start.textContent = "▶ Ver video";
+      start.addEventListener("click", () => openManagedVideo(entry));
+      poster.append(start);
+    } else {
+      const hint = document.createElement("span");
+      hint.textContent = "Configurable desde la Consola Gerencial";
+      poster.append(hint);
+    }
+    entry.node = poster;
+    entry.el.replaceChildren(poster);
+  }
+
+  function openManagedVideo(entry) {
+    if (!entry.url || !entry.el.isConnected || managedVideoBoxes.get(entry.el) !== entry) return;
+    stopManagedVideo();
+    silenceAllMedia(entry.el.id);
+    const url = entry.url;
+    const host = url.hostname.toLowerCase();
+    let src = "", vid = "";
+    if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
+      vid = url.searchParams.get("v") || (url.pathname.match(/^\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})(?:\/|$)/) || [])[1];
+    } else if (host === "youtu.be") vid = url.pathname.split("/")[1];
+    if (vid && /^[A-Za-z0-9_-]{11}$/.test(vid)) src = "https://www.youtube-nocookie.com/embed/" + vid + "?playsinline=1&rel=0";
+    if (["tiktok.com", "www.tiktok.com"].includes(host)) {
+      const match = url.pathname.match(/\/video\/(\d+)(?:\/|$)/);
+      if (match) src = "https://www.tiktok.com/embed/v2/" + match[1];
+    }
+    const player = document.createElement(src ? "iframe" : "video");
+    player.src = src || url.href;
+    player.className = "w-full h-full object-contain";
+    if (src) {
+      player.title = entry.label;
+      player.allow = "encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+    } else {
+      player.controls = true; player.playsInline = true; player.preload = "none";
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "relative w-full h-full";
+    const stop = document.createElement("button");
+    stop.type = "button";
+    stop.className = "absolute z-10 top-2 right-2 px-3 py-2 rounded bg-black/90 text-white text-xs font-bold";
+    stop.textContent = "■ Detener";
+    stop.addEventListener("click", stopManagedVideo);
+    wrapper.append(player, stop);
+    entry.node = wrapper;
+    entry.player = player;
+    activeVideoBox = entry;
+    entry.el.replaceChildren(wrapper);
+    if ("IntersectionObserver" in window) {
+      activeVideoObserver = new IntersectionObserver(entries => {
+        if (activeVideoBox === entry && entries.some(item => !item.isIntersecting) && !document.fullscreenElement) stopManagedVideo();
+      });
+      activeVideoObserver.observe(entry.el);
+    }
   }
 
   function renderVideoBox(containerId, url, placeholderText = "Video Informativo Disponible") {
     const el = document.getElementById(containerId);
     if (!el) return;
-    silenceAllMedia(containerId);
-    el.innerHTML = "";
-
-    const cleanUrl = (url || "").trim();
-    if (!cleanUrl) {
-      el.innerHTML = `<div class="p-6 text-center text-xs text-gray-400"><i class="fa-solid fa-film text-xl text-[#d4af37] mb-2 block"></i>${placeholderText}<br><span class="text-[11px] opacity-75">Configurable desde la Consola Gerencial</span></div>`;
-      return;
-    }
-
-    if (cleanUrl.includes("youtube.com") || cleanUrl.includes("youtu.be")) {
-      let vid = "";
-      if (cleanUrl.includes("watch?v=")) vid = cleanUrl.split("watch?v=")[1].split("&")[0];
-      else if (cleanUrl.includes("youtu.be/")) vid = cleanUrl.split("youtu.be/")[1].split("?")[0];
-      else if (cleanUrl.includes("/shorts/")) vid = cleanUrl.split("/shorts/")[1].split("?")[0];
-      else if (cleanUrl.includes("/embed/")) vid = cleanUrl.split("/embed/")[1].split("?")[0];
-      if (vid) {
-        el.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?enablejsapi=1&playsinline=1&rel=0" class="w-full h-full" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-        return;
-      }
-    }
-
-    if (cleanUrl.includes("tiktok.com")) {
-      const m = cleanUrl.match(/\/video\/(\d+)/);
-      if (m && m[1]) {
-        el.innerHTML = `<iframe src="https://www.tiktok.com/embed/v2/${m[1]}" class="w-full h-full" frameborder="0" allowfullscreen></iframe>`;
-        return;
-      }
-    }
-
-    el.innerHTML = `<video src="${cleanUrl}" controls playsinline preload="metadata" onplay="FitoCore.silenceAllMedia('${containerId}')" class="w-full h-full object-contain"></video>`;
+    const safeUrl = videoHttpsUrl(url);
+    const existing = managedVideoBoxes.get(el);
+    if (existing && existing.url?.href === safeUrl?.href && existing.label === placeholderText && el.contains(existing.node)) return;
+    if (activeVideoBox && activeVideoBox.el === el) stopManagedVideo();
+    const entry = { el, url: safeUrl, label: placeholderText, node: null, player: null };
+    managedVideoBoxes.set(el, entry);
+    showVideoPoster(entry);
   }
+
+  window.addEventListener("pagehide", stopManagedVideo);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopManagedVideo(); });
 
   function renderFiscalFrame() {
     const fiscal = (systemState.config && systemState.config.fiscal) || defaultSystemState.config.fiscal;

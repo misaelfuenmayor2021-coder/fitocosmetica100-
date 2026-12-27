@@ -109,4 +109,126 @@
     }, {rootMargin:"160px"});
     observer.observe(gallery);
   } else loadBottles();
+  // Videos existentes: solo GET de campos promocionales explícitamente permitidos.
+  // Sin Firebase SDK, sin leer fito_unified_state completo y sin escrituras.
+  const videoConfigBase = "https://fitocosmeticacatalogo-default-rtdb.firebaseio.com/fito_unified_state/config/";
+  const videoFields = Object.freeze({
+    home: ["videoHome"], perfumeria: ["videoLayering"],
+    frascos: ["videoBottles"], insumos: ["videoSupplies"], mayor: ["videoWholesale"],
+    fitocosmetica: ["videoFitocosmetica"], alimentos: ["videoAlimentos"],
+    catalogos: ["videoCatalogos", "videoFitoCuotas"], construccion: ["videoConstruccionInmob"],
+    agencia: ["videoAgencia"], aliados: ["videoSales"], cursos: [], proveedores: []
+  });
+  const videoModule = document.getElementById("video-module");
+  const videoButton = document.getElementById("video-open");
+  const videoStatus = document.getElementById("video-status");
+  const videoPlayer = document.getElementById("video-player");
+  function videoUrl(value) {
+    if (typeof value !== "string" || !value.trim() || value.length > 3000) return null;
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "https:" && !url.username && !url.password ? url : null;
+    } catch { return null; }
+  }
+  let generation = 0, pendingVideo = null, playerVisibility = null;
+  function stopVideo() {
+    generation++;
+    if (pendingVideo) { pendingVideo.abort(); pendingVideo = null; }
+    if (playerVisibility) { playerVisibility.disconnect(); playerVisibility = null; }
+    const media = videoPlayer?.querySelector("video");
+    if (media) { media.pause(); media.removeAttribute("src"); media.load(); }
+    if (videoPlayer) { videoPlayer.replaceChildren(); videoPlayer.hidden = true; }
+    if (videoStatus) videoStatus.hidden = true;
+    if (videoButton) videoButton.disabled = false;
+  }
+  function showVideo(url) {
+    const host = url.hostname.toLowerCase();
+    let src = null, yt = null;
+    if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
+      yt = url.searchParams.get("v") || url.pathname.match(/^\/(?:shorts|embed)\/([A-Za-z0-9_-]{11})(?:\/|$)/)?.[1];
+    } else if (host === "youtu.be") yt = url.pathname.split("/")[1];
+    if (yt && /^[A-Za-z0-9_-]{11}$/.test(yt)) src = "https://www.youtube-nocookie.com/embed/" + yt + "?playsinline=1&rel=0";
+    if (["tiktok.com", "www.tiktok.com"].includes(host)) {
+      const match = url.pathname.match(/\/video\/(\d+)(?:\/|$)/);
+      if (match) src = "https://www.tiktok.com/embed/v2/" + match[1];
+    }
+    let element;
+    if (src) {
+      element = document.createElement("iframe");
+      element.src = src; element.title = "Video promocional de Fitocien";
+      element.loading = "lazy"; element.allow = "encrypted-media; picture-in-picture; fullscreen";
+      element.allowFullscreen = true; element.referrerPolicy = "strict-origin-when-cross-origin";
+    } else if (/\.(mp4|webm|mov|m4v|ogg)$/i.test(url.pathname)) {
+      element = document.createElement("video");
+      element.src = url.href; element.controls = true; element.playsInline = true; element.preload = "none";
+    } else {
+      element = document.createElement("a");
+      element.href = url.href; element.className = "btn btn-glass";
+      element.target = "_blank"; element.rel = "noopener noreferrer"; element.textContent = "Abrir video en otra pestaña ↗";
+    }
+    videoPlayer.replaceChildren(element); videoPlayer.hidden = false;
+
+  }
+  if (videoModule && videoButton && videoStatus && videoPlayer) {
+    videoModule.addEventListener("change", stopVideo);
+    document.getElementById("video-stop")?.addEventListener("click", stopVideo);
+    window.addEventListener("pagehide", stopVideo);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopVideo(); });
+    document.querySelectorAll('a[href]').forEach(link => link.addEventListener("click", () => {
+      if (link.getAttribute("href") !== "#videos") stopVideo();
+    }));
+    document.querySelectorAll("[data-video-module]").forEach(button => button.addEventListener("click", () => {
+      const selected = button.dataset.videoModule;
+      if (!Object.prototype.hasOwnProperty.call(videoFields, selected)) return;
+      videoModule.value = selected;
+      videoModule.dispatchEvent(new Event("change"));
+      document.getElementById("videos")?.scrollIntoView({block:"start", behavior:"instant"});
+      videoModule.focus({preventScroll:true});
+      videoButton.click();
+    }));
+    videoButton.addEventListener("click", async () => {
+      stopVideo();
+      const current = generation, fields = videoFields[videoModule.value];
+      if (!Object.prototype.hasOwnProperty.call(videoFields, videoModule.value) || !Array.isArray(fields)) return;
+      const selected = videoModule.value;
+      videoPlayer.replaceChildren(); videoPlayer.hidden = true;
+      videoStatus.hidden = false; videoStatus.textContent = "Consultando el video configurado…"; videoButton.disabled = true;
+      const section = document.getElementById("videos");
+      if (section && "IntersectionObserver" in window) {
+        playerVisibility = new IntersectionObserver(entries => {
+          if (current === generation && entries.some(entry => !entry.isIntersecting) && !document.fullscreenElement) stopVideo();
+        });
+        playerVisibility.observe(section);
+      }
+      try {
+        let url = null;
+        for (const field of fields) {
+          const controller = new AbortController(); pendingVideo = controller;
+          const timer = setTimeout(() => controller.abort(), 3500);
+          try {
+            const response = await fetch(videoConfigBase + field + ".json", {method:"GET", cache:"no-cache", signal:controller.signal, credentials:"omit"});
+            if (response.ok) url = videoUrl(await response.json());
+          } catch { /* continuar únicamente con el alternativo autorizado */ }
+          finally { clearTimeout(timer); if (pendingVideo === controller) pendingVideo = null; }
+          if (current !== generation) return;
+          if (url) break;
+        }
+        if (!url && !fields.length) {
+          const controller = new AbortController(); pendingVideo = controller;
+          const timer = setTimeout(() => controller.abort(), 3500);
+          try {
+            const response = await fetch(new URL("videos-publicos.json", location.href).href, {method:"GET", cache:"no-cache", signal:controller.signal, credentials:"omit"});
+            if (response.ok) {
+              const published = await response.json();
+              if (published && Object.prototype.hasOwnProperty.call(published, selected)) url = videoUrl(published[selected]);
+            }
+          } catch { /* video pendiente o inaccesible */ }
+          finally { clearTimeout(timer); if (pendingVideo === controller) pendingVideo = null; }
+        }
+        if (current !== generation) return;
+        if (url) { showVideo(url); videoStatus.hidden = true; }
+        else videoStatus.textContent = fields.length ? "Este video no está disponible en este momento. Puedes consultar el módulo correspondiente." : "Video explicativo pendiente de publicación. Puedes consultar el módulo correspondiente.";
+      } finally { if (current === generation) videoButton.disabled = false; }
+    });
+  }
 })();
