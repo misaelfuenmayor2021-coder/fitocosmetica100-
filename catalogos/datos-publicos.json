@@ -28,7 +28,7 @@
       "tipo": "enlace",
       "estado": "publicado",
       "destino": "alimentos.html",
-      "imagen": null,
+      "imagen": "visual/alimentos.webp",
       "video": null
     },
     {
@@ -38,7 +38,7 @@
       "tipo": "enlace",
       "estado": "publicado",
       "destino": "multirrubro-fitocuotas.html",
-      "imagen": null,
+      "imagen": "visual/variedades.webp",
       "video": null
     },
     {
@@ -58,7 +58,7 @@
       "tipo": "fichas",
       "estado": "borrador",
       "destino": null,
-      "imagen": null,
+      "imagen": "visual/alimentos.webp",
       "video": null
     }
   ],
