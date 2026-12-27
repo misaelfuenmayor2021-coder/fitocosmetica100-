@@ -32,3 +32,43 @@ Realizar prueba visual en teléfono y escritorio, pruebas funcionales en GitHub 
 
 - Control de reproducción: en la portada y en el reproductor compartido histórico, el video no se incrusta hasta que la persona lo solicita. Al iniciar otro, detener, salir del área visible (excepto pantalla completa), ocultar la pestaña o navegar, se pausa y libera el reproductor anterior. La portada invalida y cancela las consultas pendientes al cambiar de sección, evitando que reaparezca un video anterior. No hay mezcla simultánea de reproductores administrados en una misma página. No se controla audio de otros repositorios independientes ni pestañas externas abiertas voluntariamente.
 - Pruebas aisladas con DOM simulado: exclusión mutua de iframe y video nativo, parada explícita, navegación y ocultamiento, validación de URL, ausencia de reproducción inicial y estabilidad ante re-renderizado del mismo video. Las pruebas reales del navegador, pantalla completa y dispositivos siguen pendientes.
+
+## Plan integral de evolución y protección de lo construido
+### Arquitectura de biblioteca
+Fitocien es la entrada pública de marca y el punto de retorno. Los repositorios de perfumes, calculadora, DMD Academia, DMD Proyecta360, DMD Proyectainmobiliaria y Rutas y cobros conservan su aplicación, Máster, datos y flujo. El portal utiliza enlaces y catálogos públicos aprobados; no unifica carritos, tablas ni cuentas por defecto.
+- Perfumería: catálogo y barra interactiva existentes son la referencia oficial; conservar música, frascos, fotos, precios, concentraciones, referidos y ventas. No se vuelve a usar el configurador histórico como motor oficial porque sus condiciones pueden diferir.
+- Formación: acceso directo al catálogo de cursos de DMD Academia y espacio de video de inducción. La comunidad educativa mantiene sus reglas, cuentas y moderación propias.
+- Construcción e inmobiliaria: promoción desde la página comercial histórica, con imagen ilustrativa de DMD. Las dos mesas técnicas conservan independencia; no se promocionan sus herramientas administrativas.
+- Fitocosmética, alimentos, variedades, FitoCuotas, agencia y proveedores: conservar sus páginas públicas y sus motores promocionales. Evolucionar los catálogos por familia sin copiar toda la barra de perfumes.
+- Comunidad general / chat: futura conversación web sin exigir Telegram ni instalar aplicación. Se recomienda chat visitante-operador con bandeja privada, hilo por consulta, conexión cifrada, permisos, protección antispam, consentimiento sobre datos y moderación. WhatsApp permanece como contacto existente hasta que el chat web se implemente, pruebe y tenga operador. No se anuncia un chat inexistente.
+
+### Inventarios y laboratorio
+El motor actual tiene cinco colecciones de almacén explícitas: rawMaterials (materias primas), perfumes (esencias/referencias), bottles (envases), multirrubro (productos terminados / variedades) y supplierStock (productos de terceros). También formulas y movementLog. Agrupar visualmente en tres áreas: insumos de fabricación, productos propios y disponibilidad de proveedores; conservar las cinco colecciones como entidades con reglas distintas.
+- Compras/ingresos: registrar origen, unidad, lote, costo, fecha y movimiento; no confundir insumos con productos vendibles. Al fabricar, validar existencias y unidades, guardar versión de fórmula y cantidades consumidas, descontar una vez y registrar el lote terminado en el almacén correspondiente. Mantener cálculos constatados por el titular; las pruebas serán sobre copias ficticias y sin migraciones irreversibles.
+- Catálogos: publicar identificador, título, foto optimizada, descripción, precio autorizado, modalidad y estado aprobado. Una referencia puede aparecer en múltiples categorías; cada ficha apunta a un único producto y origen. No exportar costos, cantidades internas, fórmulas ni movimientos.
+- Proveedores: confirmar oferta y disponibilidad garantizada, distinguir entrega/encargo, caducidad y aprobaciones. La publicación promocional de terceros es independiente de inventario y venta. No simular stock ni ingresos. 
+- Comisiones: mantener las reglas y porcentajes que ya existen en cada sistema. Distinguir promotor/comisionista independiente, proveedor, cliente y usuario interno por rol y alcance; no cambiar denominaciones ni porcentajes sin aprobación. Comprobar registro de pago efectivo, referencia, historial y deduplicación antes de cualquier integración contable.
+
+### Datos y permisos
+- No se crea ninguna base de datos adicional ahora. Firebase existente queda en su dominio actual; catálogo/calculadora pueden permanecer estáticos; cobros conserva su infraestructura actual. La integración navega por enlaces, no fusiona cuentas.
+- Para módulos nuevos decidir según límites, permisos, costes, respaldo y privacidad: reutilizar proyectos cuando el dominio y los accesos lo permitan, separar datos sensibles por dominio cuando convenga. Evitar dispersión de cuentas para eludir cuotas; revisar planes y condiciones vigentes antes de decidir.
+- Importante: los siete repositorios activos aparecen como públicos en GitHub. «Privado» en una interfaz no es sinónimo de código o datos privados. Antes del lanzamiento revisar autenticación real, reglas de Firebase/Supabase, control de permisos en servidor, datos estáticos publicados, secretos, y mecanismos de copia/recuperación. El motor histórico escucha el estado unificado; separar proyección pública de datos internos es prioritario. No se han consultado datos reales ni se han cambiado reglas.
+- El sitemap contiene páginas comerciales históricas y raíz; meta noindex en operaciones administrativas es higiene SEO, no protección. No redirigir ni eliminar la URL indexada. Probar Search Console tras publicación autorizada.
+
+### Orden de implementación
+1. Portada cinematográfica, biblioteca y motor multimedia en borrador; confirmar visual móvil/TV/escritorio.
+2. Bucle de navegación: seis solicitudes de cambio independientes en borrador (Fitocien como destino público); revisar pruebas de referencia y navegación. DMD Proyecta360 requiere compilar su fuente React y regenerar docs.
+3. Auditar seguridad y publicar la portada solo con autorización; mantener URLs, comprobaciones de Google y copia de reversión de cada rama.
+4. Motor de catálogos configurables: esquema público y editor autorizado, versiones, fotos livianas y campo de video por módulo; primer piloto fitocosmética o alimentos.
+5. Laboratorio: módulo interno ligero, pruebas unitarias y de inventario con copias de casos reales, y contabilidad/roles verificados; después, publicación controlada de productos terminados.
+6. Chat web general: elegir backend, autenticación/bandeja y moderación; ponerlo a disposición tras prueba de seguridad y experiencia.
+
+### Solicitudes de retorno verificadas
+- Fraganciasdisponibles-: https://github.com/misaelfuenmayor2021-coder/Fraganciasdisponibles-/pull/1
+- Barrainteractivadeperfumes: https://github.com/misaelfuenmayor2021-coder/Barrainteractivadeperfumes/pull/1
+- DMD-Academia-Tecnica: https://github.com/misaelfuenmayor2021-coder/DMD-Academia-Tecnica/pull/1
+- DMD-Proyectainmobiliaria-: https://github.com/misaelfuenmayor2021-coder/DMD-Proyectainmobiliaria-/pull/1
+- Rutas-y-cobros: https://github.com/misaelfuenmayor2021-coder/Rutas-y-cobros/pull/1
+- DMD-Proyecta360: https://github.com/misaelfuenmayor2021-coder/DMD-Proyecta360/pull/1 (requiere compilar React y regenerar docs)
+
+Los seis PR están en borrador; se verificó que las respectivas ramas main permanecen sin cambios. No se ha desplegado ninguna de estas mejoras.
