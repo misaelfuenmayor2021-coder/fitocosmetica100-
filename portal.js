@@ -4,6 +4,7 @@
   const search = document.getElementById("library-search");
   const buttons = [...document.querySelectorAll("[data-filter]")];
   const cards = [...document.querySelectorAll(".department")];
+  const groups = [...document.querySelectorAll("[data-directory-group]")];
   const result = document.getElementById("library-result");
   const empty = document.getElementById("library-empty");
   let active = "todos";
@@ -17,15 +18,20 @@
       card.hidden = !show;
       if (show) found++;
     }
+    for (const group of groups) group.hidden = ![...group.querySelectorAll(".department")].some(card => !card.hidden);
     empty.hidden = found !== 0;
     result.textContent = found + (found === 1 ? " departamento encontrado" : " departamentos encontrados");
   }
   search.addEventListener("input", renderFilter);
-  buttons.forEach(button => button.addEventListener("click", () => {
-    active = button.dataset.filter;
-    buttons.forEach(b => { const selected = b === button; b.classList.toggle("active", selected); b.setAttribute("aria-pressed", String(selected)); });
+  function setFilter(value) {
+    active = value;
+    buttons.forEach(b => { const selected = b.dataset.filter === value; b.classList.toggle("active", selected); b.setAttribute("aria-pressed", String(selected)); });
     renderFilter();
-  }));
+  }
+  buttons.forEach(button => button.addEventListener("click", () => setFilter(button.dataset.filter)));
+  for (const link of document.querySelectorAll("[data-show-directory]")) {
+    link.addEventListener("click", () => { search.value = ""; setFilter("todos"); });
+  }
 
   // Los parámetros de los aliados históricos son distintos de ref (promotores del catálogo).
   // Se conservan exclusivamente al navegar hacia las páginas públicas originales.
