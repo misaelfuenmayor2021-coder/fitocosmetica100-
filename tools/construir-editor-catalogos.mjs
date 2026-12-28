@@ -1,4 +1,5 @@
 import fs from "node:fs";import path from "node:path";import {fileURLToPath} from "node:url";
+import {RUTAS} from "./rutas-publicas.mjs";
 const here=path.dirname(fileURLToPath(import.meta.url));
 const out=process.argv[2];if(!out)throw Error("Indique la ruta privada del HTML de salida; no publicar el archivo de trabajo.");
 const source=fs.readFileSync(path.join(here,"generar-catalogos.mjs"),"utf8");
@@ -6,6 +7,6 @@ const validator=source.slice(source.indexOf("export const SITE"),source.indexOf(
 if(!validator.includes("function validate("))throw Error("No se pudo extraer el validador compartido.");
 const baseline=JSON.parse(fs.readFileSync(path.join(here,"../catalogos/datos-publicos.json"),"utf8"));
 const template=fs.readFileSync(path.join(here,"editor-catalogos.template.html"),"utf8");
-const html=template.replace("/*__VALIDATOR__*/",()=>validator).replace("/*__BASELINE__*/",()=>JSON.stringify(baseline).replace(/</g,"\\u003c"));
+const html=template.replace("/*__VALIDATOR__*/",()=>"const RUTAS=Object.freeze("+JSON.stringify(RUTAS)+");\n"+validator).replace("/*__BASELINE__*/",()=>JSON.stringify(baseline).replace(/</g,"\\u003c"));
 fs.writeFileSync(path.resolve(out),html);
 console.log("Editor local preparado; sin publicación automática: "+out);

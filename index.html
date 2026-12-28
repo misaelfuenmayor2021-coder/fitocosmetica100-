@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="portal.css">
 <script defer src="../Fraganciasdisponibles-/referidos.js"></script>
 <script defer src="portal.js"></script>
+<script defer src="integracion-perfumes.js"></script>
 <script defer src="lanzamiento.js"></script>
 <script defer src="visual-motion.js"></script>
 </head>
@@ -75,6 +76,15 @@
         <img src="visual/identidad-perfumes.webp" alt="Frascos de perfume en tonos esmeralda y dorado, imagen ilustrativa" width="1536" height="864" loading="lazy" decoding="async">
         <div class="perfume-scene-copy"><h3>Tu perfume, a tu medida</h3><p>Combina tu fragancia favorita con el frasco y la concentración que prefieras.</p><a class="btn btn-gold" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Crear mi perfume ↗</a></div>
       </div>
+      <!-- INICIO SELECTOR PERFUMES -->
+<section class="perfume-selector" id="buscar-perfume" data-perfume-browser data-catalogo="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" data-calculadora="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" aria-labelledby="buscar-perfume-titulo">
+  <div class="selector-copy"><h3 id="buscar-perfume-titulo">Encuentra tu fragancia</h3><p>Busca directamente en nuestro catálogo original. Elige una referencia y continúa en la barra interactiva.</p></div>
+  <form class="selector-form" data-perfume-form><label for="fito-perfume-search">Nombre o marca de perfume</label><div class="selector-input"><input id="fito-perfume-search" name="fragancia" type="search" placeholder="Ej. Carolina Herrera, Lattafa…" autocomplete="off" maxlength="120"><button class="btn btn-gold" type="submit">Buscar</button></div></form>
+  <p class="selector-status" data-perfume-status role="status" aria-live="polite"></p><div class="selector-results" data-perfume-results></div>
+  <div class="selector-links"><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/">Abrir catálogo completo ↗</a><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Ir a la barra interactiva ↗</a></div>
+  <noscript><p>Abre el catálogo completo para consultar las fragancias.</p></noscript>
+</section>
+<!-- FIN SELECTOR PERFUMES -->
       <div class="bottle-panel">
         <div class="bottle-intro"><h3>Explora los envases</h3><p>Modelos de referencia del catálogo existente. Consulta allí los precios y la disponibilidad.</p><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/">Ver todos los frascos <span aria-hidden="true">↗</span></a></div>
         <div id="bottle-gallery" class="bottle-gallery" aria-label="Modelos de frascos de referencia">

@@ -1,13 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {RUTAS} from "./rutas-publicas.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
-export const SITE = "https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/";
+export const SITE = RUTAS.fitocien;
 const HOST = new URL(SITE).origin;
 const OFFICIAL = new Set([
-  HOST + "/Fraganciasdisponibles-/",
+  RUTAS.catalogo,
   SITE + "fitocosmetica.html",
   SITE + "alimentos.html",
   SITE + "multirrubro-fitocuotas.html"

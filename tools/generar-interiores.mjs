@@ -4,10 +4,8 @@ import {fileURLToPath} from "node:url";
 import {validate,SITE} from "./generar-catalogos.mjs";
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
-const BASE=new URL(SITE).origin;
-const PERF=BASE+"/Fraganciasdisponibles-/";
-const CALC=BASE+"/Barrainteractivadeperfumes/";
-const ACADEMY=BASE+"/DMD-Academia-Tecnica/#catalogo";
+import {RUTAS,selectorPerfumes} from "./rutas-publicas.mjs";
+const {catalogo:PERF,calculadora:CALC,academia:ACADEMY}=RUTAS;
 const contact=(message)=>"https://wa.me/584164030696?text="+encodeURIComponent(message);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 export const DEPARTAMENTOS=[
@@ -35,11 +33,12 @@ export function renderInteriores(data){
 <title>${esc(m.title)} | Fitocien</title><meta name="description" content="${esc(m.intro)}"><link rel="canonical" href="${SITE+m.file}"><meta name="theme-color" content="#102821">
 <meta property="og:title" content="${esc(m.title)} | Fitocien"><meta property="og:description" content="${esc(m.intro)}"><meta property="og:image" content="${esc(new URL(m.image,SITE).href)}"><meta property="og:url" content="${SITE+m.file}">
 <link rel="icon" href="visual/emblema-fitocien.webp"><link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="interiores.css">
-<script defer src="../Fraganciasdisponibles-/referidos.js"></script><script defer src="lanzamiento.js"></script><script defer src="presentaciones.js"></script><script defer src="visual-motion.js"></script></head>
+<script defer src="../Fraganciasdisponibles-/referidos.js"></script>${m.family==="perfumeria"?'<script defer src="integracion-perfumes.js"></script>':""}<script defer src="lanzamiento.js"></script><script defer src="presentaciones.js"></script><script defer src="visual-motion.js"></script></head>
 <body class="interior-page ${m.theme==="azul"?"interior-blue":""}"><a class="skip" href="#contenido">Ir al contenido</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="./" aria-label="Volver a Fitocien"><img class="brand-emblem" src="visual/emblema-fitocien.webp" width="52" height="52" alt="Emblema Fitocien"><span><strong>FITOCIEN</strong><small>FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%</small></span></a><nav class="interior-primary" aria-label="Portal principal"><a href="./#biblioteca">Biblioteca</a><a href="catalogos/">Catálogos</a><a href="${ACADEMY}">Cursos</a></nav><a class="header-cta" href="${contact("Hola, quisiera consultar "+m.nav+".")}">Contactar ↗</a></div><nav class="interior-nav wrap" aria-label="Departamentos">${nav}</nav></header>
 <main id="contenido"><div class="interior-hero"><img class="interior-hero-img" src="${esc(m.image)}" alt="${esc(m.alt)}" width="1536" height="864" fetchpriority="high"><div class="wrap interior-hero-inner"><div class="interior-copy"><span class="prelaunch" data-fitocien-prelaunch><span class="pulse"></span> Próximamente · Vitrina en preparación</span><h1>${esc(m.headline)}</h1><p>${esc(m.intro)}</p><div class="hero-actions">${cta(m.primary)}${cta(m.secondary,"btn-glass")}</div></div><span class="hero-caption">Imagen ilustrativa</span></div></div>
 <div class="wrap interior-content"><section class="section"><div class="section-heading"><div><h2>${esc(m.nav)}</h2><p>Elige lo que deseas consultar.</p></div></div><div class="interior-grid">${cards}</div></section>
+${m.family==="perfumeria"?selectorPerfumes():""}
 ${m.family?`<section id="catalogos-modulo" class="section"><div class="section-heading"><div><h2>Catálogos de ${esc(m.nav)}</h2><p>Solo fichas aprobadas; consulta disponibilidad y condiciones antes de comprar.</p></div><a class="text-link" href="catalogos/">Todos los catálogos ↗</a></div>${links?'<div class="interior-grid">'+links+'</div>':m.family==="perfumeria"?'<div class="interior-empty"><p>El catálogo de fragancias y envases conserva su propia plataforma.</p>'+cta(["Abrir catálogo de perfumes",PERF])+'</div>':'<div class="interior-empty"><p>Nuevas fichas en preparación. Puedes consultar los productos y las condiciones directamente.</p>'+cta(["Consultar disponibilidad",contact("Hola, quisiera consultar la división "+m.nav+".")])+'</div>'}</section>`:""}
 <section id="presentacion" class="section interior-video" data-video-key="${m.video}"><div class="video-panel"><div class="video-copy"><h2>Video explicativo</h2><p>Conoce la presentación de ${esc(m.nav)}.</p></div><div class="video-actions"><button type="button" id="presentation-open" class="btn btn-gold">Ver video ▶</button><button type="button" id="presentation-stop" class="btn btn-glass">Detener ■</button></div><p id="presentation-status" class="video-status" hidden role="status"></p><div id="presentation-player" class="video-player" hidden></div></div></section>
 <section class="section interior-return"><img src="visual/emblema-fitocien.webp" width="110" height="110" loading="lazy" alt=""><div><h2>Explora todo Fitocien</h2><p>Perfumes, fitocosmética, alimentos, cursos y servicios en un solo lugar.</p></div><a class="btn btn-gold" href="./#biblioteca">Volver a Fitocien ↗</a></section></div></main>

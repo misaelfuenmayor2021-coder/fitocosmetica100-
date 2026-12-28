@@ -125,3 +125,26 @@ input::placeholder{color:#a2b9a6}.filter-row{display:flex;gap:9px;flex-wrap:wrap
 .formulation-scene{grid-template-columns:1fr;border-radius:15px}.formulation-image{min-height:270px;max-height:300px}.formulation-image>img{object-position:50% 60%}.formulation-copy{padding:22px}.brand-story{grid-template-columns:minmax(92px,120px) minmax(0,1fr);gap:13px}.brand-story h3{font-size:1.3rem}.brand-story p{font-size:12px}.alliance-scenes{grid-template-columns:1fr;gap:12px;margin:18px 0}.alliance-scene span{padding:12px;font-size:13px}}
 @media(max-width:350px){.brand small{max-width:125px;font-size:7.5px}.header-cta{padding:7px 8px}.brand-emblem{width:36px;height:36px}.formulation-actions .btn,.formulation-actions .module-video{width:100%}}
 @media(prefers-reduced-motion:reduce){[data-visual-reveal].visual-revealed{animation:none!important}}
+
+
+/* Consulta integrada de las referencias originales */
+.perfume-selector{margin:24px 0;padding:clamp(20px,4vw,36px);border:1px solid rgba(209,177,106,.3);border-radius:24px;background:linear-gradient(130deg,#183b32,#102a24 72%);color:#f8f3e8;box-shadow:0 12px 32px #07161028}
+.selector-copy h3{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.15rem);letter-spacing:-.025em}
+.selector-copy p,.selector-status,.selector-result p{color:#cbd9ce;margin:.45rem 0;line-height:1.5}
+.selector-form{margin:20px 0 6px;max-width:780px}
+.selector-form label{display:block;margin-bottom:8px;font-weight:700}
+.selector-input{display:flex;gap:10px;align-items:stretch}
+.selector-input input{min-width:0;flex:1;background:#09231d;border:1px solid #769184;border-radius:12px;padding:14px 16px;color:#fff;font:inherit}
+.selector-input input::placeholder{color:#aabeb2}
+.selector-input input:focus-visible,.selector-input button:focus-visible{outline:2px solid #f3d18b;outline-offset:3px}
+.selector-status:empty,.selector-results:empty{display:none}
+.selector-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 20px}
+.selector-result{padding:16px;border:1px solid #557166;background:#0c2a23;border-radius:15px;display:flex;flex-direction:column;gap:8px}
+.selector-result h4{font-size:1rem;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.selector-result p{font-size:.85rem;margin:0}
+.selector-result-actions,.selector-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.selector-result-actions{margin-top:auto;padding-top:6px}
+.selector-result-actions .btn{padding:9px 12px;font-size:.84rem}
+.selector-links{margin-top:16px}
+.perfume-selector .text-link{color:#f3d18b}
+@media(max-width:480px){.selector-input{flex-direction:column}.selector-input button{width:100%}}
