@@ -124,7 +124,7 @@ function header(page, prefix, canonical, draft=false) {
 <link rel="stylesheet" href="${prefix}portal.css"><link rel="stylesheet" href="${prefix}catalogos/catalogos.css">
 <script defer src="${prefix}../Fraganciasdisponibles-/referidos.js"></script><script defer src="${prefix}catalogos/catalogos.js"></script></head>
 <body class="catalogue-page"><a href="#contenido" class="skip">Ir al contenido</a><header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="${prefix}" aria-label="Volver a Fitocien"><img class="brand-emblem" src="${prefix}../Barrainteractivadeperfumes/icon-192.png" width="52" height="52" alt="Fito 100%"><span><strong>FITOCIEN</strong><small>FITOCOSMÉTICA AL 100%</small></span></a>
+<a class="brand" href="${prefix}" aria-label="Volver a Fitocien"><img class="brand-emblem" src="${prefix}visual/emblema-fitocien.webp" width="52" height="52" alt="Emblema Fitocien"><span><strong>FITOCIEN</strong><small>FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%</small></span></a>
 <nav class="catalogue-nav" aria-label="Navegación"><a href="${prefix}#biblioteca">Biblioteca</a><a href="${prefix}catalogos/">Catálogos</a><a href="${prefix}#servicios">Servicios y cursos</a></nav></div></header><main class="wrap" id="contenido">
 <section class="catalogue-head"><h1>${e(page.nombre)}</h1><p>${e(page.descripcion)}</p>${draft?'<div class="draft-notice">Catálogo en preparación; no se ofrecen productos hasta que se aprueben y publiquen.</div>':""}</section>`;
 }
@@ -189,3 +189,4 @@ function main() {
   console.log("Generados "+outputs.size+" archivos desde la proyección pública validada.");
 }
 if (process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {try {main()} catch(err){console.error(err.message);process.exitCode=1}}
+
