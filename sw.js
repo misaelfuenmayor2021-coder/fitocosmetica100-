@@ -1,5 +1,5 @@
 /* Fitocien: solo caché pública dentro de este proyecto. No intercepta repositorios hermanos. */
-const CACHE_NAME="fitocosmetica-public-v32";
+const CACHE_NAME="fitocosmetica-public-v33";
 const SCOPE=new URL(self.registration.scope);
 const PUBLIC=[
  "./","index.html","perfumeria.html","fitocosmetica.html","alimentos.html","multirrubro-fitocuotas.html",

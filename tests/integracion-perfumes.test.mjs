@@ -13,6 +13,8 @@ assert.equal(base.length,2);
 assert.deepEqual(Object.keys(base[0]),["id","nombre","categoria","disponible"]);
 assert.equal(find(base,"ECLAT rosa")[0].id,"19");
 assert.equal(find(base,"inexistente").length,0);
+assert.equal(find(base,"rosa").length,1);
+assert.equal(find(base,"clásica").length,0);
 const a=links(base[0],RUTAS.catalogo,RUTAS.calculadora),info=new URL(a.info),calc=new URL(a.create);
 assert.equal(info.searchParams.get("fragancia"),base[0].nombre);
 assert.equal(calc.searchParams.get("id"),"19");

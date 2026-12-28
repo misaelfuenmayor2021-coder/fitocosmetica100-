@@ -11,7 +11,7 @@
   }
   function find(items, term) {
     const words=norm(term).split(/\s+/).filter(Boolean);
-    return items.filter(x=>words.every(w=>norm(x.nombre+" "+x.categoria).includes(w))).sort((a,b)=>Number(b.disponible)-Number(a.disponible));
+    return items.filter(x=>x.disponible===true&&words.every(w=>norm(x.nombre+" "+x.categoria).includes(w)));
   }
   function links(item, catalog, calculator) {
     const info=new URL(catalog);
@@ -50,11 +50,11 @@
         if(!response.ok)throw Error("No disponible");
         const items=find(project(await response.json()),term);
         if(run!==lastRun)return;
-        status.textContent=items.length?items.length+" "+(items.length===1?"referencia encontrada":"referencias encontradas")+(items.length>6?" · mostrando las primeras 6":"")+". Confirma existencias y precios en el catálogo.":"No encontramos esa referencia. Prueba otro nombre o abre el catálogo completo.";
+        status.textContent=items.length?items.length+" "+(items.length===1?"referencia encontrada":"referencias encontradas")+(items.length>6?" · mostrando las primeras 6":"")+". Solo fragancias disponibles; confirma precio en la calculadora.":"No encontramos esa fragancia entre las disponibles. Prueba otro nombre o abre el catálogo completo.";
         for(const item of items.slice(0,6)){
           const article=document.createElement("article");article.className="selector-result";
           const title=document.createElement("h4");title.textContent=item.nombre;
-          const caption=document.createElement("p");caption.textContent=item.disponible?"Consulta disponibilidad en el catálogo":"Referencia para consulta";
+          const caption=document.createElement("p");caption.textContent="Disponible en catálogo";
           const row=document.createElement("div");row.className="selector-result-actions";
           const dest=links(item,catalog,calculator);
           row.append(anchor("Ver fragancia ↗",dest.info,"text-link"));
