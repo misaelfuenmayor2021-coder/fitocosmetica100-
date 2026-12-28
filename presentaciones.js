@@ -42,7 +42,7 @@
   }else{
    const el=document.createElement(media.type);
    el.src=media.src;
-   if(media.type==="iframe"){el.title="Presentación explicativa de Fitocien";el.allow="encrypted-media; picture-in-picture; fullscreen";el.allowFullscreen=true;el.referrerPolicy="strict-origin-when-cross-origin";el.loading="lazy";}
+   if(media.type==="iframe"){el.title="Presentación explicativa de Fitocosmética al 100%";el.allow="encrypted-media; picture-in-picture; fullscreen";el.allowFullscreen=true;el.referrerPolicy="strict-origin-when-cross-origin";el.loading="lazy";}
    else{el.controls=true;el.playsInline=true;el.preload="none";}
    player.replaceChildren(el);
   }

@@ -155,7 +155,7 @@
     let element;
     if (src) {
       element = document.createElement("iframe");
-      element.src = src; element.title = "Video promocional de Fitocien";
+      element.src = src; element.title = "Video promocional de Fitocosmética al 100%";
       element.loading = "lazy"; element.allow = "encrypted-media; picture-in-picture; fullscreen";
       element.allowFullscreen = true; element.referrerPolicy = "strict-origin-when-cross-origin";
     } else if (/\.(mp4|webm|mov|m4v|ogg)$/i.test(url.pathname)) {

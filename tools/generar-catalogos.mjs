@@ -122,17 +122,17 @@ function header(page, prefix, canonical, draft=false) {
   return `<!doctype html>
 <!-- Generado por tools/generar-catalogos.mjs; editar datos-publicos.json. -->
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(page.library?"Catálogos de productos":page.nombre)} | Fitocien</title><meta name="description" content="${e(page.descripcion)}">
+<title>${e(page.library?"Catálogos de productos":page.nombre)} | Fitocosmética al 100%</title><meta name="description" content="${e(page.descripcion)}">
 <meta name="theme-color" content="#102821">${draft?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="'+e(canonical)+'">'}
 <link rel="stylesheet" href="${prefix}portal.css"><link rel="stylesheet" href="${prefix}catalogos/catalogos.css">
 <script defer src="${prefix}../Fraganciasdisponibles-/referidos.js"></script><script defer src="${prefix}catalogos/catalogos.js"></script></head>
 <body class="catalogue-page"><a href="#contenido" class="skip">Ir al contenido</a><header class="site-header"><div class="wrap header-inner">
-<a class="brand" href="${prefix}" aria-label="Volver a Fitocien"><img class="brand-emblem" src="${prefix}visual/emblema-fitocien.webp" width="52" height="52" alt="Emblema Fitocien"><span><strong>FITOCIEN</strong><small>FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%</small></span></a>
+<a class="brand" href="${prefix}" aria-label="Volver al portal principal"><img class="brand-corporate" src="${prefix}visual/logo-fitocosmetica-100.webp" width="960" height="320" alt="Fitocosmética, Perfumes, Productos y Servicios al 100%"></a>
 <nav class="catalogue-nav" aria-label="Navegación"><a href="${prefix}#biblioteca">Biblioteca</a><a href="${prefix}catalogos/">Catálogos</a><a href="${prefix}#servicios">Servicios y cursos</a></nav></div></header><main class="wrap" id="contenido">
 <section class="catalogue-head${page.library?" catalogue-library-head":""}"><h1>${e(page.nombre)}</h1><p>${e(page.descripcion)}</p>${draft?'<div class="draft-notice">Catálogo en preparación; no se ofrecen productos hasta que se aprueben y publiquen.</div>':""}</section>`;
 }
 function footer(prefix) {
-  return `</main><footer class="footer"><div class="wrap footer-inner"><div><strong>FITOCIEN</strong><p>Fitocosmética, Perfumes, Productos y Servicios al 100%.</p></div><a href="${prefix}">Volver al portal principal ↗</a><a href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer">Atención y consultas ↗</a></div></footer></body></html>\n`;
+  return `</main><footer class="footer"><div class="wrap footer-inner"><div><strong>FITOCOSMÉTICA AL 100%</strong><p>Fitocosmética, Perfumes, Productos y Servicios al 100%.</p></div><a href="${prefix}">Volver al portal principal ↗</a><a href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer">Atención y consultas ↗</a></div></footer></body></html>\n`;
 }
 function search(placeholder, n) {
   return `<div class="catalogue-search"><div class="search-wrap"><label for="catalogue-search">Buscar</label><input id="catalogue-search" type="search" autocomplete="off" placeholder="${e(placeholder)}"></div><span id="catalogue-count" class="catalogue-count" role="status">${n} ${n===1?"resultado":"resultados"}</span></div>`;
@@ -148,7 +148,7 @@ const familyMeta = {
 };
 const es = new Intl.Collator("es", {sensitivity:"base",numeric:true});
 function renderLibrary(valid) {
-  const page={nombre:"Catálogos de productos",descripcion:"Explora los catálogos de Fitocien por familia de productos. Desde perfumería personalizada hasta alimentos, variedades y nuevas propuestas de proveedores.",library:true};
+  const page={nombre:"Catálogos de productos",descripcion:"Explora los catálogos de Fitocosmética al 100% por familia de productos. Desde perfumería personalizada hasta alimentos, variedades y nuevas propuestas de proveedores.",library:true};
   const list=valid.catalogos.filter(c=>c.estado==="publicado");
   const families=FAMILIAS.filter(f=>list.some(c=>c.familia===f));
   const controls='<div class="catalogue-family-filters" aria-label="Filtrar por familia"><button type="button" class="filter active" data-family-filter="todos" aria-pressed="true">Todas las familias</button>'+families.map(f=>'<button type="button" class="filter" data-family-filter="'+f+'" aria-pressed="false">'+e(familyMeta[f])+'</button>').join("")+'</div>';
@@ -170,7 +170,7 @@ function renderVideo(c) {
 }
 const label = {disponible:"Disponibilidad informada · confirmar",encargo:"Bajo pedido · confirmar condiciones",consultar:"Consulta disponibilidad",agotado:"No disponible"};
 function product(p) {
-  const msg="Hola, quiero consultar el producto "+p.nombre+" ("+p.id+") en Fitocien.";
+  const msg="Hola, quiero consultar el producto "+p.nombre+" ("+p.id+") en Fitocosmética al 100%.";
   const contact="https://wa.me/584164030696?text="+encodeURIComponent(msg);
   const photo=p.imagen?`<button type="button" class="catalogue-photo" data-product-photo="${e(p.imagen)}" aria-label="Ampliar foto de ${e(p.nombre)}">${visual(p.imagen,p.nombre,true)}<span class="photo-action" aria-hidden="true">Ampliar foto ⤢</span></button>`:visual(null,p.nombre,true);
   return `<article class="catalogue-card" data-catalogue-card data-origin="${e(p.origen)}" data-availability="${e(p.disponibilidad)}">${photo}<div class="catalogue-body"><h2>${e(p.nombre)}</h2><p>${e(p.descripcion)}</p><span class="origin">${p.origen==="propio"?"Producto propio":"Oferta de proveedor"}</span><div class="price">${e(p.precio.moneda)} ${e(p.precio.importe)}</div><span class="availability" data-state="${e(p.disponibilidad)}">${e(label[p.disponibilidad])}</span><p>Información del ${e(p.actualizado)}. Confirma antes de comprar.</p><a class="btn btn-gold" href="${e(contact)}" target="_blank" rel="noopener noreferrer">Consultar producto ↗</a></div></article>`;

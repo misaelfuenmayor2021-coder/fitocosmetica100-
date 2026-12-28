@@ -148,3 +148,17 @@ input::placeholder{color:#a2b9a6}.filter-row{display:flex;gap:9px;flex-wrap:wrap
 .selector-links{margin-top:16px}
 .perfume-selector .text-link{color:#f3d18b}
 @media(max-width:480px){.selector-input{flex-direction:column}.selector-input button{width:100%}}
+
+/* Acceso directo al layering, que vive exclusivamente en la calculadora original. */
+.layering-promo{position:relative;display:flex;align-items:center;min-height:240px;overflow:hidden;border:1px solid #c5a47355;border-radius:22px;background:#0b241d;color:var(--ink);margin:24px 0}
+.layering-promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.layering-promo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071b17f5 0%,#081d19d9 40%,#09231d21 100%)}
+.layering-promo>div{position:relative;z-index:1;max-width:560px;padding:clamp(22px,4vw,42px)}
+.layering-promo h3{font-family:var(--serif);font-size:clamp(1.65rem,3.9vw,2.6rem);color:#f3d18b}
+@media(max-width:760px){.layering-promo:after{background:linear-gradient(90deg,#071b17ef,#071b1799)}}
+/* Identidad corporativa general; la etiqueta de perfumería conserva su archivo original. */
+.brand-corporate{width:clamp(214px,25vw,300px);height:auto;object-fit:contain;aspect-ratio:3/1}
+.header-inner .brand{max-width:100%}
+.interior-return .brand-corporate{width:min(260px,100%);height:auto;aspect-ratio:3/1}
+@media(max-width:800px){.header-inner .brand-corporate{width:235px}}
+@media(max-width:560px){.header-inner .brand-corporate{width:min(205px,58vw)}}

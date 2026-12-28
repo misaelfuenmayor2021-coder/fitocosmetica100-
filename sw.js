@@ -1,11 +1,11 @@
 /* Fitocien: solo caché pública dentro de este proyecto. No intercepta repositorios hermanos. */
-const CACHE_NAME="fitocosmetica-public-v31";
+const CACHE_NAME="fitocosmetica-public-v32";
 const SCOPE=new URL(self.registration.scope);
 const PUBLIC=[
  "./","index.html","perfumeria.html","fitocosmetica.html","alimentos.html","multirrubro-fitocuotas.html",
  "construccion-inmobiliaria.html","agencia-digital.html","aliados-clientes.html","proveedores.html",
  "portal.css","portal.js","integracion-perfumes.js","interiores.css","presentaciones.js","visual-motion.js","lanzamiento.js","catalogos/","catalogos/index.html","catalogos/catalogos.css","catalogos/catalogos.js",
- "visual/portada-fitocien.webp","visual/emblema-fitocien.webp","visual/identidad-perfumes.webp",
+ "visual/portada-fitocien.webp","visual/emblema-fitocien.webp","visual/logo-fitocosmetica-100.webp","visual/qr-portal.png","visual/identidad-perfumes.webp",
  "visual/etiqueta-fitocien.webp","visual/alimentos.webp","visual/variedades.webp","visual/alianzas.webp","visual/agencia.webp","visual/vende-con-nosotros.webp","visual/trabaja-con-nosotros.webp","visual/laboratorio-concepto.webp"
 ];
 const permitted=new Set(PUBLIC.map(p=>new URL(p,SCOPE).pathname));

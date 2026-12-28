@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync('lanzamiento.js','utf8');
 async function run(config,{fail=false,ref='FITO-TEST123'}={}){
- const text={textContent:'Fitocien · Próximamente'};
+ const text={textContent:'Fitocosmética al 100% · Próximamente'};
  const handlers={};const attrs={};
  const link={href:'',title:'',querySelector:()=>text,hasAttribute:k=>k==='data-fitocien-ref',addEventListener:(k,f)=>handlers[k]=f,setAttribute:(k,v)=>attrs[k]=v};
  let requests=0;
@@ -11,12 +11,13 @@ async function run(config,{fail=false,ref='FITO-TEST123'}={}){
  return {text:text.textContent,ref:new URL(link.href).searchParams.get('ref')};
 }
 (async()=>{
- assert.deepEqual(await run({aviso:'proximamente',vence:null}),{text:'Fitocien · Próximamente',ref:'FITO-TEST123'});
- assert.equal((await run({aviso:'sin_aviso',vence:null})).text,'Fitocien · Portal público');
- assert.equal((await run({aviso:'proximamente',vence:'2000-01-01T00:00:00Z'})).text,'Fitocien · Portal público');
- assert.equal((await run({aviso:'proximamente',vence:'2099-01-01T00:00:00-04:00'})).text,'Fitocien · Próximamente');
- assert.equal((await run({aviso:'proximamente',vence:'invalid'})).text,'Fitocien · Próximamente');
- assert.equal((await run({aviso:'sin_aviso'},{fail:true})).text,'Fitocien · Próximamente');
+ assert.deepEqual(await run({aviso:'proximamente',vence:null}),{text:'Fitocosmética al 100% · Próximamente',ref:'FITO-TEST123'});
+ assert.equal((await run({aviso:'sin_aviso',vence:null})).text,'Fitocosmética al 100% · Portal público');
+ assert.equal((await run({aviso:'proximamente',vence:'2000-01-01T00:00:00Z'})).text,'Fitocosmética al 100% · Portal público');
+ assert.equal((await run({aviso:'proximamente',vence:'2099-01-01T00:00:00-04:00'})).text,'Fitocosmética al 100% · Próximamente');
+ assert.equal((await run({aviso:'proximamente',vence:'invalid'})).text,'Fitocosmética al 100% · Próximamente');
+ assert.equal((await run({aviso:'sin_aviso'},{fail:true})).text,'Fitocosmética al 100% · Próximamente');
  assert.equal((await run({aviso:'proximamente'},{ref:'<bad>'})).ref,null);
  console.log('PASS: aviso manual, caducidad opcional, fallback sin conexión, código de promotor validado y solo lectura.');
 })().catch(e=>{console.error(e);process.exitCode=1});
+

@@ -1,4 +1,4 @@
-/* Control aislado de los botones de acceso a Fitocien. No modifica datos ni funciones de la aplicación. */
+/* Control aislado de los botones de acceso a Fitocosmética al 100%. No modifica datos ni funciones de la aplicación. */
 (() => {
   "use strict";
   const configUrl = "https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/lanzamiento.json";
@@ -11,8 +11,8 @@
       for (const badge of badges) badge.hidden=open;
       for (const link of links) {
         const label = link.querySelector("[data-fitocien-label]");
-        if (label) label.textContent = open ? "Fitocien · Portal público" : "Fitocien · Próximamente";
-        link.title = open ? "Visita Fitocien, página pública indexada en Google" : "Próximamente: Fitocien, página indexada en Google";
+        if (label) label.textContent = open ? "Fitocosmética al 100% · Portal público" : "Fitocosmética al 100% · Próximamente";
+        link.title = open ? "Visita Fitocosmética al 100%, página pública indexada en Google" : "Próximamente: Fitocosmética al 100%, página indexada en Google";
         link.setAttribute("aria-label", link.title + ". Abre en otra pestaña.");
       }
     };
@@ -44,3 +44,4 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup, {once:true});
   else setup();
 })();
+
