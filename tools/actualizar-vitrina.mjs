@@ -3,6 +3,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {generate} from "./generar-catalogos.mjs";
 import {renderInteriores} from "./generar-interiores.mjs";
+import {renderRootSitemap} from "./mapa-publico.mjs";
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),"..");
 const defaultFile=path.join(root,"catalogos/datos-publicos.json");
 const input=path.resolve(process.argv[2]||defaultFile);
@@ -16,7 +17,7 @@ try {
   if(fs.existsSync(file)&&fs.readFileSync(file,"utf8").includes("Generado por tools/generar-catalogos.mjs")&&!catalogs.has(relative))throw Error("Ruta anterior eliminada: conserve su ID como borrador: "+relative);
  }
  // Ninguna escritura antes de validar ambos generadores y las rutas existentes.
- const outputs=new Map([...Array.from(catalogs,([p,s])=>["catalogos/"+p,s]),...interiors,["catalogos/datos-publicos.json",JSON.stringify(data,null,2)+"\n"]]);
+ const outputs=new Map([...Array.from(catalogs,([p,s])=>["catalogos/"+p,s]),...interiors,["sitemap.xml",renderRootSitemap(data)],["catalogos/datos-publicos.json",JSON.stringify(data,null,2)+"\n"]]);
  for(const [relative,content] of outputs){const p=path.join(root,relative);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,content);}
  console.log("Vitrina regenerada: "+outputs.size+" archivos. No se publica ni se conecta a bases de datos.");
 }catch(e){console.error(e.message);process.exitCode=1;}

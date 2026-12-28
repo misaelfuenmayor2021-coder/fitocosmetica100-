@@ -121,14 +121,14 @@ function header(page, prefix, canonical, draft=false) {
   return `<!doctype html>
 <!-- Generado por tools/generar-catalogos.mjs; editar datos-publicos.json. -->
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${e(page.nombre)} | Fitocien</title><meta name="description" content="${e(page.descripcion)}">
+<title>${e(page.library?"Catálogos de productos":page.nombre)} | Fitocien</title><meta name="description" content="${e(page.descripcion)}">
 <meta name="theme-color" content="#102821">${draft?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="'+e(canonical)+'">'}
 <link rel="stylesheet" href="${prefix}portal.css"><link rel="stylesheet" href="${prefix}catalogos/catalogos.css">
 <script defer src="${prefix}../Fraganciasdisponibles-/referidos.js"></script><script defer src="${prefix}catalogos/catalogos.js"></script></head>
 <body class="catalogue-page"><a href="#contenido" class="skip">Ir al contenido</a><header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="${prefix}" aria-label="Volver a Fitocien"><img class="brand-emblem" src="${prefix}visual/emblema-fitocien.webp" width="52" height="52" alt="Emblema Fitocien"><span><strong>FITOCIEN</strong><small>FITOCOSMÉTICA, PERFUMES, PRODUCTOS Y SERVICIOS AL 100%</small></span></a>
 <nav class="catalogue-nav" aria-label="Navegación"><a href="${prefix}#biblioteca">Biblioteca</a><a href="${prefix}catalogos/">Catálogos</a><a href="${prefix}#servicios">Servicios y cursos</a></nav></div></header><main class="wrap" id="contenido">
-<section class="catalogue-head"><h1>${e(page.nombre)}</h1><p>${e(page.descripcion)}</p>${draft?'<div class="draft-notice">Catálogo en preparación; no se ofrecen productos hasta que se aprueben y publiquen.</div>':""}</section>`;
+<section class="catalogue-head${page.library?" catalogue-library-head":""}"><h1>${e(page.nombre)}</h1><p>${e(page.descripcion)}</p>${draft?'<div class="draft-notice">Catálogo en preparación; no se ofrecen productos hasta que se aprueben y publiquen.</div>':""}</section>`;
 }
 function footer(prefix) {
   return `</main><footer class="footer"><div class="wrap footer-inner"><div><strong>FITOCIEN</strong><p>Fitocosmética, Perfumes, Productos y Servicios al 100%.</p></div><a href="${prefix}">Volver al portal principal ↗</a><a href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer">Atención y consultas ↗</a></div></footer></body></html>\n`;
@@ -140,14 +140,28 @@ function visual(url, alt, product=false) {
   return url ? `<img loading="lazy" decoding="async" width="640" height="360" class="catalogue-image${product?" product-image":""}" src="${e(url)}" alt="${e(alt)}">` :
     `<div class="catalogue-no-image">${product?"Foto pendiente":e(alt)}</div>`;
 }
+const familyMeta = {
+  perfumeria: "Perfumería", fitocosmetica: "Fitocosmética y cuidado personal",
+  alimentos: "Alimentos, postres y bebidas", variedades: "Variedades y multirrubro",
+  proveedores: "Ofertas de proveedores", otros: "Otros catálogos"
+};
+const es = new Intl.Collator("es", {sensitivity:"base",numeric:true});
 function renderLibrary(valid) {
-  const page={nombre:"Catálogos de productos",descripcion:"Elige una familia de productos. Cada catálogo conserva sus características, y la barra interactiva es exclusiva de la perfumería."};
+  const page={nombre:"Catálogos de productos",descripcion:"Explora los catálogos de Fitocien por familia de productos. Desde perfumería personalizada hasta alimentos, variedades y nuevas propuestas de proveedores.",library:true};
   const list=valid.catalogos.filter(c=>c.estado==="publicado");
-  return header(page,"../",SITE+"catalogos/")+search("Ej. perfumes, alimentos, aceites…",list.length)+`<div class="catalogue-grid">${list.map(c=>{
-    const target=c.tipo==="enlace"?c.destino:c.id+"/";
-    const legacy=c.tipo==="enlace" && target.startsWith(SITE);
-    return `<article class="catalogue-card" data-catalogue-card>${visual(c.imagen,c.nombre)}<div class="catalogue-body"><h2>${e(c.nombre)}</h2><p>${e(c.descripcion)}</p><a class="btn btn-gold${legacy?" legacy":""}" href="${e(target)}">Abrir catálogo ↗</a></div></article>`;
-  }).join("")}</div><div id="catalogue-empty" class="catalogue-empty" hidden>No encontramos un catálogo con esa búsqueda.</div>`+footer("../");
+  const families=FAMILIAS.filter(f=>list.some(c=>c.familia===f));
+  const controls='<div class="catalogue-family-filters" aria-label="Filtrar por familia"><button type="button" class="filter active" data-family-filter="todos" aria-pressed="true">Todas las familias</button>'+families.map(f=>'<button type="button" class="filter" data-family-filter="'+f+'" aria-pressed="false">'+e(familyMeta[f])+'</button>').join("")+'</div>';
+  const groups=families.map(f=>{
+    const entries=list.filter(c=>c.familia===f).sort((a,b)=>es.compare(a.nombre,b.nombre));
+    return '<section class="catalogue-family" data-catalogue-group="'+f+'"><div class="catalogue-family-heading"><h2>'+e(familyMeta[f])+'</h2><span class="catalogue-family-count">'+entries.length+(entries.length===1?" catálogo":" catálogos")+'</span></div><div class="catalogue-grid">'+entries.map(c=>{
+      const target=c.tipo==="enlace"?c.destino:c.id+"/";
+      const legacy=c.tipo==="enlace" && target.startsWith(SITE);
+      const n=c.tipo==="fichas"?valid.productos.filter(p=>p.catalogos.includes(c.id)).length:null;
+      const detail=n===null?"Plataforma o catálogo de la división":n+(n===1?" ficha publicada":" fichas publicadas");
+      return '<article class="catalogue-card library-card" data-catalogue-card data-catalogue-family="'+f+'">'+visual(c.imagen,c.nombre)+'<div class="catalogue-body"><span class="catalogue-kind">'+e(detail)+'</span><h3>'+e(c.nombre)+'</h3><p>'+e(c.descripcion)+'</p><a class="btn btn-gold'+(legacy?" legacy":"")+'" href="'+e(target)+'">Abrir catálogo ↗</a></div></article>';
+    }).join("")+'</div></section>';
+  }).join("");
+  return header(page,"../",SITE+"catalogos/")+search("Ej. perfumes, alimentos, aceites…",list.length)+controls+groups+'<div id="catalogue-empty" class="catalogue-empty" hidden>No encontramos un catálogo con esa búsqueda y familia. <button class="btn btn-glass" id="catalogue-reset" type="button">Mostrar todos</button></div>'+footer("../");
 }
 function renderVideo(c) {
   if (!c.videoId) return `<section class="catalogue-video"><div class="video-panel"><div class="video-copy"><h2>Video explicativo</h2><p>Presentación pendiente de publicación.</p></div></div></section>`;
@@ -157,13 +171,16 @@ const label = {disponible:"Disponibilidad informada · confirmar",encargo:"Bajo 
 function product(p) {
   const msg="Hola, quiero consultar el producto "+p.nombre+" ("+p.id+") en Fitocien.";
   const contact="https://wa.me/584164030696?text="+encodeURIComponent(msg);
-  return `<article class="catalogue-card" data-catalogue-card>${visual(p.imagen,p.nombre,true)}<div class="catalogue-body"><h2>${e(p.nombre)}</h2><p>${e(p.descripcion)}</p><span class="origin">${p.origen==="propio"?"Producto propio":"Oferta de proveedor"}</span><div class="price">${e(p.precio.moneda)} ${e(p.precio.importe)}</div><span class="availability" data-state="${e(p.disponibilidad)}">${e(label[p.disponibilidad])}</span><p>Información del ${e(p.actualizado)}. Confirma antes de comprar.</p><a class="btn btn-gold" href="${e(contact)}" target="_blank" rel="noopener noreferrer">Consultar producto ↗</a></div></article>`;
+  const photo=p.imagen?`<button type="button" class="catalogue-photo" data-product-photo="${e(p.imagen)}" aria-label="Ampliar foto de ${e(p.nombre)}">${visual(p.imagen,p.nombre,true)}<span class="photo-action" aria-hidden="true">Ampliar foto ⤢</span></button>`:visual(null,p.nombre,true);
+  return `<article class="catalogue-card" data-catalogue-card data-origin="${e(p.origen)}" data-availability="${e(p.disponibilidad)}">${photo}<div class="catalogue-body"><h2>${e(p.nombre)}</h2><p>${e(p.descripcion)}</p><span class="origin">${p.origen==="propio"?"Producto propio":"Oferta de proveedor"}</span><div class="price">${e(p.precio.moneda)} ${e(p.precio.importe)}</div><span class="availability" data-state="${e(p.disponibilidad)}">${e(label[p.disponibilidad])}</span><p>Información del ${e(p.actualizado)}. Confirma antes de comprar.</p><a class="btn btn-gold" href="${e(contact)}" target="_blank" rel="noopener noreferrer">Consultar producto ↗</a></div></article>`;
 }
 function renderCatalog(c, valid) {
   const draft=c.estado!=="publicado";
-  const products=valid.productos.filter(p=>p.catalogos.includes(c.id));
+  const products=valid.productos.filter(p=>p.catalogos.includes(c.id)).sort((a,b)=>es.compare(a.nombre,b.nombre));
+  const filters='<div class="catalogue-product-filters"><div><label for="catalogue-origin">Origen</label><select id="catalogue-origin"><option value="todos">Todos</option><option value="propio">Productos propios</option><option value="proveedor">Ofertas de proveedores</option></select></div><div><label for="catalogue-availability">Disponibilidad</label><select id="catalogue-availability"><option value="todos">Todas</option><option value="disponible">Disponibilidad informada</option><option value="encargo">Bajo pedido</option><option value="consultar">Consultar</option><option value="agotado">No disponible</option></select></div></div>';
+  const photoDialog='<dialog class="catalogue-lightbox" id="catalogue-lightbox" aria-labelledby="catalogue-photo-title"><div class="lightbox-header"><h2 id="catalogue-photo-title">Foto del producto</h2><button type="button" class="btn btn-glass" id="catalogue-photo-close">Cerrar ×</button></div><img id="catalogue-photo-img" alt=""><p>Imagen de referencia del producto. Confirma sus características antes de comprar.</p></dialog>';
   return header(c,"../../",SITE+"catalogos/"+c.id+"/",draft)+renderVideo(c)+
-    (products.length?search("Buscar producto…",products.length)+`<div class="catalogue-grid">${products.map(product).join("")}</div><div id="catalogue-empty" class="catalogue-empty" hidden>No encontramos productos con esa búsqueda.</div>`:'<p class="catalogue-empty">Aún no hay fichas publicadas en este catálogo.</p>')+footer("../../");
+    (products.length?search("Buscar producto…",products.length)+filters+`<div class="catalogue-grid">${products.map(product).join("")}</div><div id="catalogue-empty" class="catalogue-empty" hidden>No encontramos productos con esa búsqueda y filtros. <button class="btn btn-glass" id="catalogue-reset" type="button">Mostrar todos</button></div>`+(products.some(p=>p.imagen)?photoDialog:""):'<p class="catalogue-empty">Aún no hay fichas publicadas en este catálogo.</p>')+footer("../../");
 }
 export function generate(data) {
   const valid=validate(data);
