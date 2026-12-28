@@ -201,7 +201,7 @@
         playerVisibility.observe(section);
       }
       try {
-        let url = null;
+        let url = null, allowLegacy = false;
         // La configuración pública local evita cualquier lectura de Firebase si ya existe un enlace aprobado.
         {
           const controller = new AbortController(); pendingVideo = controller;
@@ -210,14 +210,17 @@
             const response = await fetch("videos-publicos.json", {method:"GET", cache:"no-cache", signal:controller.signal, credentials:"omit"});
             if (response.ok) {
               const published = await response.json();
-              if (published && Object.prototype.hasOwnProperty.call(published, selected)) url = videoUrl(published[selected]);
+              if (published && typeof published === "object") {
+                allowLegacy = published.modo === "historico";
+                if (Object.prototype.hasOwnProperty.call(published, selected)) url = videoUrl(published[selected]);
+              }
             }
           } catch { /* Se conserva la fuente promocional histórica si hace falta. */ }
           finally { clearTimeout(timer); if (pendingVideo === controller) pendingVideo = null; }
         }
         if (current !== generation) return;
         for (const field of fields) {
-          if (url) break;
+          if (url || !allowLegacy) break;
           const controller = new AbortController(); pendingVideo = controller;
           const timer = setTimeout(() => controller.abort(), 3500);
           try {

@@ -65,8 +65,9 @@
    const published=await read("videos-publicos.json",active);
    if(active!==sequence)return;
    if(published&&Object.prototype.hasOwnProperty.call(published,key))media=parse(published[key]);
+   const allowLegacy=!!published&&published.modo==="historico";
    for(const field of fields[key]){
-    if(media)break;media=parse(await read(endpoint+field+".json",active));if(active!==sequence)return;
+    if(media||!allowLegacy)break;media=parse(await read(endpoint+field+".json",active));if(active!==sequence)return;
    }
    if(active!==sequence)return;
    if(media)render(media);else status.textContent="Presentación pendiente o no disponible por el momento.";
