@@ -1,80 +1,51 @@
-const CACHE_NAME = "fitocosmetica-offline-v28.0";
-const APP_SHELL = [
-  "./",
-  "./index.html",
-  "./operaciones.html",
-  "./perfumeria.html",
-  "./fitocosmetica.html",
-  "./alimentos.html",
-  "./multirrubro-fitocuotas.html",
-  "./construccion-inmobiliaria.html",
-  "./agencia-digital.html",
-  "./aliados-clientes.html",
-  "./proveedores.html",
-  "./cerebro-master.html",
-  "./js_core-fito.js"
+/* Fitocien: solo caché pública dentro de este proyecto. No intercepta repositorios hermanos. */
+const CACHE_NAME="fitocosmetica-public-v30";
+const SCOPE=new URL(self.registration.scope);
+const PUBLIC=[
+ "./","index.html","perfumeria.html","fitocosmetica.html","alimentos.html","multirrubro-fitocuotas.html",
+ "construccion-inmobiliaria.html","agencia-digital.html","aliados-clientes.html","proveedores.html",
+ "portal.css","portal.js","interiores.css","presentaciones.js","visual-motion.js","lanzamiento.js","catalogos/","catalogos/index.html","catalogos/catalogos.css","catalogos/catalogos.js",
+ "visual/portada-fitocien.webp","visual/emblema-fitocien.webp","visual/identidad-perfumes.webp",
+ "visual/etiqueta-fitocien.webp","visual/alimentos.webp","visual/variedades.webp","visual/alianzas.webp","visual/agencia.webp","visual/vende-con-nosotros.webp","visual/trabaja-con-nosotros.webp","visual/laboratorio-concepto.webp"
 ];
-
-self.addEventListener("install", (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return Promise.allSettled(
-        APP_SHELL.map((url) =>
-          fetch(url, { cache: "no-cache" })
-            .then((res) => {
-              if (res && res.ok) return cache.put(url, res);
-            })
-            .catch(() => {})
-        )
-      );
-    })
-  );
+const permitted=new Set(PUBLIC.map(p=>new URL(p,SCOPE).pathname));
+function publicPath(url){
+ if(url.origin!==SCOPE.origin||!url.pathname.startsWith(SCOPE.pathname)||url.search)return false;
+ if(permitted.has(url.pathname))return true;
+ // Solo fichas y fotos públicas; jamás datos de configuración, ERP ni herramientas internas.
+ const p=url.pathname.slice(SCOPE.pathname.length);
+ return /^catalogos\/[a-z0-9]+(?:-[a-z0-9]+)*\/(?:index\.html)?$/.test(p)&&!p.startsWith("catalogos/fotos/") ||
+ /^catalogos\/fotos\/[a-zA-Z0-9._-]+\.(?:webp|avif|jpe?g|png)$/i.test(p);
+}
+self.addEventListener("install",ev=>{
+ self.skipWaiting();
+ ev.waitUntil(caches.open(CACHE_NAME).then(cache=>Promise.allSettled(PUBLIC.map(async p=>{
+  const url=new URL(p,SCOPE);const res=await fetch(url.href,{cache:"no-cache"});
+  if(res.ok&&!res.redirected)await cache.put(url.href,res);
+ }))));
 });
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener("activate",ev=>{
+ ev.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k==="fitocosmetica-offline-v28.0"||k.startsWith("fitocosmetica-public-")&&k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
-
-self.addEventListener("fetch", (event) => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-
-  const url = new URL(req.url);
-  // No interceptar llamadas en tiempo real a Firebase RTDB ni APIs cambiarias
-  if (
-    url.hostname.includes("firebaseio.com") ||
-    url.hostname.includes("googleapis.com") ||
-    url.hostname.includes("dolarapi.com") ||
-    url.hostname.includes("pydolarve.org")
-  ) {
-    return;
+self.addEventListener("fetch",ev=>{
+ const request=ev.request;
+ if(request.method!=="GET")return;
+ const url=new URL(request.url);
+ if(!publicPath(url))return;
+ ev.respondWith((async()=>{
+  try{
+   const response=await fetch(request);
+   if(response.ok&&!response.redirected){const clone=response.clone();try{const cache=await caches.open(CACHE_NAME);await cache.put(request,clone);}catch{/* El contenido sigue funcionando sin caché. */}}
+   return response;
+  }catch{
+   const cache=await caches.open(CACHE_NAME);
+   const saved=await cache.match(request);
+   if(saved)return saved;
+   if(request.mode==="navigate"){
+    const home=await cache.match(new URL("index.html",SCOPE).href)||await cache.match(SCOPE.href);
+    if(home)return home;
+   }
+   return new Response("Sin conexión", {status:503,headers:{"Content-Type":"text/plain; charset=utf-8"}});
   }
-
-  // Estrategia Network-First con respaldo inmediato a caché local (ideal para calle sin señal)
-  event.respondWith(
-    fetch(req)
-      .then((networkRes) => {
-        if (networkRes && networkRes.status === 200 && url.origin === self.location.origin) {
-          const clone = networkRes.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
-        }
-        return networkRes;
-      })
-      .catch(() => {
-        return caches.match(req, { ignoreSearch: true }).then((cached) => {
-          if (cached) return cached;
-          if (req.mode === "navigate") {
-            return caches.match("./operaciones.html") || caches.match("./index.html");
-          }
-          return new Response("Offline", { status: 503, statusText: "Offline" });
-        });
-      })
-  );
+ })());
 });

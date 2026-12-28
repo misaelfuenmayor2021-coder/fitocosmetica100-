@@ -13,14 +13,15 @@ const OFFICIAL = new Set([
   SITE + "multirrubro-fitocuotas.html"
 ]);
 const reserved = new Set(["index", "fotos", "datos-publicos", "catalogos"]);
+export const FAMILIAS = ["perfumeria","fitocosmetica","alimentos","variedades","proveedores","otros"];
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const money = /^(?:0|[1-9]\d{0,7})\.\d{2}$/;
 const isoDay = /^\d{4}-\d{2}-\d{2}$/;
 
 function fail(at, message) { throw new Error(at + ": " + message); }
-function object(value, at, keys) {
+function object(value, at, keys, optional = []) {
   if (!value || typeof value !== "object" || Array.isArray(value)) fail(at, "se esperaba objeto");
-  for (const key of Object.keys(value)) if (!keys.includes(key)) fail(at, "campo no autorizado: " + key);
+  for (const key of Object.keys(value)) if (!keys.includes(key) && !optional.includes(key)) fail(at, "campo no autorizado: " + key);
   for (const key of keys) if (!Object.hasOwn(value, key)) fail(at, "falta campo: " + key);
 }
 function str(value, at, max) {
@@ -78,7 +79,7 @@ export function validate(data) {
   const seenCatalogs = new Set(), seenProducts = new Set();
   const catalogos = data.catalogos.map((c, i) => {
     const at = "catalogos[" + i + "]";
-    object(c, at, ["id","nombre","descripcion","tipo","estado","destino","imagen","video"]);
+    object(c, at, ["id","nombre","descripcion","tipo","estado","destino","imagen","video"], ["familia"]);
     const key = id(c.id, at+".id");
     if (seenCatalogs.has(key)) fail(at, "id duplicado");
     seenCatalogs.add(key);
@@ -89,7 +90,8 @@ export function validate(data) {
       destino = https(c.destino, at+".destino").href;
       if (!OFFICIAL.has(destino)) fail(at, "destino no incluido en enlaces públicos aprobados");
     } else if (c.destino !== null) fail(at, "un catálogo de fichas no necesita destino externo");
-    return {id:key,nombre:str(c.nombre,at+".nombre",100),descripcion:str(c.descripcion,at+".descripcion",500),tipo,estado,destino,imagen:image(c.imagen,at+".imagen"),videoId:videoId(c.video,at+".video")};
+    const familia = Object.hasOwn(c,"familia") ? checkEnum(c.familia,FAMILIAS,at+".familia") : "otros";
+    return {id:key,familia,nombre:str(c.nombre,at+".nombre",100),descripcion:str(c.descripcion,at+".descripcion",500),tipo,estado,destino,imagen:image(c.imagen,at+".imagen"),videoId:videoId(c.video,at+".video")};
   });
   const byId = new Map(catalogos.map(c=>[c.id,c]));
   const productos = data.productos.map((p,i) => {

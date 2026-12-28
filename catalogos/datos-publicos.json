@@ -9,7 +9,8 @@
       "estado": "publicado",
       "destino": "https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/",
       "imagen": "../Fraganciasdisponibles-/visual/fito-cine.webp",
-      "video": null
+      "video": null,
+      "familia": "perfumeria"
     },
     {
       "id": "fitocosmetica",
@@ -19,7 +20,8 @@
       "estado": "publicado",
       "destino": "fitocosmetica.html",
       "imagen": "../Fraganciasdisponibles-/visual/fito-naturaleza.webp",
-      "video": null
+      "video": null,
+      "familia": "fitocosmetica"
     },
     {
       "id": "alimentos",
@@ -29,7 +31,8 @@
       "estado": "publicado",
       "destino": "alimentos.html",
       "imagen": "visual/alimentos.webp",
-      "video": null
+      "video": null,
+      "familia": "alimentos"
     },
     {
       "id": "variedades",
@@ -39,7 +42,8 @@
       "estado": "publicado",
       "destino": "multirrubro-fitocuotas.html",
       "imagen": "visual/variedades.webp",
-      "video": null
+      "video": null,
+      "familia": "variedades"
     },
     {
       "id": "fitocosmetica-nuevo",
@@ -49,7 +53,8 @@
       "estado": "borrador",
       "destino": null,
       "imagen": "../Fraganciasdisponibles-/visual/fito-naturaleza.webp",
-      "video": null
+      "video": null,
+      "familia": "fitocosmetica"
     },
     {
       "id": "alimentos-nuevo",
@@ -59,7 +64,8 @@
       "estado": "borrador",
       "destino": null,
       "imagen": "visual/alimentos.webp",
-      "video": null
+      "video": null,
+      "familia": "alimentos"
     }
   ],
   "productos": []

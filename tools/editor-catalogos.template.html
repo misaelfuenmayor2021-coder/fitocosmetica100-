@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Fitocien — Taller de catálogos</title>
+<style>
+:root{--bg:#091b14;--panel:#142f22;--line:#d0ad6155;--gold:#f2d28a;--ink:#fff5df;--muted:#c0d0c3;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#224632,transparent 50%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header,main{max-width:1100px;margin:auto;padding:22px}header{border-bottom:1px solid var(--line)}header h1{font:400 clamp(2.25rem,5vw,3.8rem)/1.05 Georgia,serif;margin:8px 0;color:var(--gold)}h2{font:400 1.85rem Georgia,serif;margin:0 0 14px}h3{margin:0 0 7px}p{margin:0 0 13px;color:var(--muted)}button,input,select,textarea{font:inherit}button{cursor:pointer}button,.button{border:1px solid var(--line);border-radius:9px;min-height:44px;padding:9px 15px;background:#0c2218;color:var(--ink);font-weight:650}button.primary{background:var(--gold);color:#10291b}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.bar,.actions{display:flex;flex-wrap:wrap;gap:10px}.bar{margin:14px 0 10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}.field label{font-size:13px;font-weight:700;color:#e0eacb}input,select,textarea{width:100%;min-height:44px;border-radius:8px;border:1px solid #9db39e77;background:#071b12;color:var(--ink);padding:9px 10px}textarea{min-height:86px;resize:vertical}.notice{background:#10271b;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0}.status{padding:11px 14px;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.status.good{background:#194a2c;color:#e5ffdf}.status.bad{background:#572420;color:#ffe3dc}.item{margin:10px 0;padding:13px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;gap:12px;justify-content:space-between}.item>div{min-width:0;overflow-wrap:anywhere}.item small{display:block;color:var(--muted)}.item button{flex-shrink:0}.badg{color:var(--gold);font-size:12px;font-weight:700}.stats{display:flex;gap:12px;flex-wrap:wrap}.stats>div{flex:1;min-width:110px;padding:12px;background:#10281b;border-radius:10px}.stats strong{font-size:29px;display:block;color:var(--gold)}.stats span{font-size:12px;color:var(--muted)}[hidden]{display:none!important}.checklist{max-height:210px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:8px}.checklist label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:36px}.checklist input{width:20px;min-height:20px;accent-color:#e2b95f}.footer{font-size:12px;color:var(--muted);padding:15px 0}code{overflow-wrap:anywhere}@media(max-width:730px){header,main{padding:17px}.two,.row{grid-template-columns:1fr}.panel{padding:17px}.bar button{flex:1}.item{align-items:flex-start}.item button{min-width:75px}}
+</style></head><body>
+<header><span class="badg">FITOCIEN · Herramienta local de preparación</span><h1>Taller de catálogos</h1><p>Prepara fichas comerciales sin tocar inventarios, precios internos ni bases de datos.</p></header>
+<main>
+<div class="notice"><strong>Tu archivo de trabajo permanece en tu dispositivo.</strong> Esta herramienta no tiene conexión a Firebase o Supabase ni publica cambios. Guarda tu copia privada y exporta solo la proyección revisada para que se genere en GitHub. No introduzcas claves, costos, fórmulas ni datos de clientes.</div>
+<div class="stats"><div><strong id="catalogCount">0</strong><span>Catálogos de fichas</span></div><div><strong id="productCount">0</strong><span>Productos preparados</span></div><div><strong id="publishedCount">0</strong><span>Catálogos listos para revisión</span></div></div>
+<div class="bar"><button id="load">Abrir archivo de trabajo</button><button id="save">Guardar copia privada</button><button id="export" class="primary">Exportar JSON para revisión</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<p id="message" role="status" aria-live="polite" class="status" hidden></p>
+<div class="two">
+<section class="panel"><h2>Catálogos</h2><div id="catalogList"></div><button id="newCatalog">+ Nuevo catálogo</button></section>
+<section class="panel"><h2 id="catalogTitle">Nuevo catálogo</h2><form id="catalogForm">
+<div class="field"><label for="catId">Identificador estable (ej. cremas-corporales)</label><input id="catId" required maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*"></div>
+<div class="field"><label for="catName">Nombre público</label><input id="catName" required maxlength="100"></div>
+<div class="row"><div class="field"><label for="family">Familia</label><select id="family"><option value="fitocosmetica">Fitocosmética</option><option value="alimentos">Alimentos</option><option value="variedades">Variedades</option><option value="proveedores">Proveedores</option><option value="perfumeria">Perfumería (sin duplicar la barra)</option><option value="otros">Otros</option></select></div><div class="field"><label for="catState">Estado</label><select id="catState"><option value="borrador">Borrador privado</option><option value="publicado">Listo para revisión</option></select></div></div>
+<div class="field"><label for="catDesc">Descripción</label><textarea id="catDesc" required maxlength="500"></textarea></div>
+<div class="field"><label for="catImage">URL de fotografía autorizada (opcional)</label><input id="catImage" placeholder="visual/nombre.webp"></div>
+<div class="field"><label for="catVideo">Enlace de YouTube (opcional)</label><input id="catVideo" placeholder="https://www.youtube.com/watch?v=…"></div>
+<div class="actions"><button class="primary" type="submit">Guardar catálogo</button><button type="button" id="cancelCatalog">Nuevo</button></div></form></section>
+<section class="panel"><h2>Productos y fichas</h2><div class="field"><label for="findProduct">Buscar por nombre o identificador</label><input id="findProduct" type="search" placeholder="Buscar…"></div><div id="productList"></div><button id="newProduct">+ Nuevo producto</button></section>
+<section class="panel"><h2 id="productTitle">Nuevo producto</h2><form id="productForm">
+<div class="row"><div class="field"><label for="prodId">Identificador único</label><input id="prodId" required maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*"></div><div class="field"><label for="prodName">Nombre público</label><input id="prodName" required maxlength="140"></div></div>
+<div class="field"><label for="prodDesc">Descripción comercial</label><textarea id="prodDesc" required maxlength="1600"></textarea></div>
+<div class="field"><label for="prodImage">URL de fotografía autorizada (opcional)</label><input id="prodImage" placeholder="catalogos/fotos/nombre.webp"></div>
+<div class="row"><div class="field"><label for="prodCurrency">Moneda del precio aprobado</label><select id="prodCurrency"><option>USD</option><option>VES</option></select></div><div class="field"><label for="prodPrice">Precio aprobado (ej. 12.50)</label><input id="prodPrice" required inputmode="decimal" pattern="(0|[1-9][0-9]{0,7})\.[0-9]{2}"></div></div>
+<div class="row"><div class="field"><label for="prodOrigin">Origen</label><select id="prodOrigin"><option value="propio">Producto propio</option><option value="proveedor">Oferta de proveedor</option></select></div><div class="field"><label for="prodAvailability">Disponibilidad informada</label><select id="prodAvailability"><option value="consultar">Consultar</option><option value="disponible">Disponible físicamente</option><option value="encargo">Bajo pedido</option><option value="agotado">No disponible</option></select></div></div>
+<div class="field"><label for="prodDate">Fecha de confirmación de la información</label><input id="prodDate" required type="date"></div>
+<div class="field"><label>Catálogos donde aparecerá (una sola ficha, varios catálogos)</label><div id="associations" class="checklist"></div></div>
+<div class="actions"><button type="submit" class="primary">Guardar ficha</button><button id="cancelProduct" type="button">Nuevo</button><button id="deleteProduct" type="button" hidden>Quitar ficha</button></div></form></section>
+</div>
+<section class="panel"><h2>Antes de exportar</h2><p>El archivo final excluye los productos de catálogos en borrador. Los catálogos oficiales enlazados no se pueden editar aquí. La revisión y publicación de GitHub siguen siendo etapas separadas.</p><ol><li>Confirma fotos, precios de venta y modalidad de cada producto.</li><li>Marca como «Listo para revisión» solo los catálogos completos.</li><li>Exporta el JSON y conserva tu copia de trabajo privada.</li></ol></section>
+<div class="footer">Fitocien · No se realiza ninguna transacción, publicación ni consulta externa desde este taller.</div>
+</main><script>
+/*__VALIDATOR__*/
+const BASELINE=/*__BASELINE__*/;
+const $=id=>document.getElementById(id), copy=v=>structuredClone(v);
+let work=copy(BASELINE),editingCat=null,editingProd=null;
+const show=(text,bad=false)=>{const el=$("message");el.textContent=text;el.className="status "+(bad?"bad":"good");el.hidden=false;};
+const val=id=>$(id).value.trim(), set=(id,v)=>{$(id).value=v??"";};
+function validateWork(d){
+ const candidate=copy(d);
+ // Se validan también fichas locales de borradores sin convertirlas en publicación.
+ if(Array.isArray(candidate.catalogos)&&Array.isArray(candidate.productos)){
+  for(const c of candidate.catalogos){
+   if(c&&c.tipo==="fichas"&&c.estado==="borrador"&&candidate.productos.some(p=>p&&Array.isArray(p.catalogos)&&p.catalogos.includes(c.id)))c.estado="publicado";
+  }
+ }
+ validate(candidate);
+ for(const base of BASELINE.catalogos.filter(c=>c.tipo==="enlace")){
+  const same=d.catalogos.find(c=>c.id===base.id);if(!same||JSON.stringify(same)!==JSON.stringify(base))throw Error("No modificar el enlace oficial "+base.id);
+ }
+ return d;
+}
+function project(d){
+ validateWork(d);
+ const ids=new Set(d.catalogos.filter(c=>c.estado==="publicado").map(c=>c.id));
+ const catalogos=d.catalogos.filter(c=>ids.has(c.id)).map(copy);
+ // Conservar únicamente los borradores que ya tienen una ruta conocida; usar su metadato previo y no el borrador privado editado.
+ for(const base of BASELINE.catalogos){if(base.tipo==="fichas"&&!ids.has(base.id))catalogos.push({...copy(base),estado:"borrador"});}
+ const productos=d.productos.map(p=>({...copy(p),catalogos:p.catalogos.filter(id=>ids.has(id))})).filter(p=>p.catalogos.length);
+ const result={version:1,catalogos,productos};
+ validate(result);return result;
+}
+function download(data,name){const blob=new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function item(name,detail,btn,handler){const root=document.createElement("div");root.className="item";const div=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=name;small.textContent=detail;div.append(strong,small);root.append(div);if(handler){const b=document.createElement("button");b.type="button";b.textContent=btn;b.addEventListener("click",handler);root.append(b);}return root;}
+function drawAssociations(selected=[]){const root=$("associations");root.replaceChildren();for(const c of work.catalogos.filter(c=>c.tipo==="fichas")){const label=document.createElement("label"),input=document.createElement("input");input.type="checkbox";input.value=c.id;input.checked=selected.includes(c.id);label.append(input,document.createTextNode(c.nombre+" · "+(c.estado==="publicado"?"Revisión":"Borrador")));root.append(label);}}
+function draw(){const cats=$("catalogList"),prods=$("productList"),filter=val("findProduct").toLocaleLowerCase();
+ cats.replaceChildren();prods.replaceChildren();
+ $("catalogCount").textContent=work.catalogos.filter(c=>c.tipo==="fichas").length;$("productCount").textContent=work.productos.length;$("publishedCount").textContent=work.catalogos.filter(c=>c.tipo==="fichas"&&c.estado==="publicado").length;
+ for(const c of work.catalogos)cats.append(item(c.nombre,c.tipo==="enlace"?"Plataforma oficial · protegida":c.id+" · "+(c.estado==="publicado"?"Listo para revisión":"Borrador"),"Editar",c.tipo==="fichas"?()=>editCat(c):null));
+ for(const p of work.productos.filter(p=>(p.nombre+" "+p.id).toLocaleLowerCase().includes(filter)))prods.append(item(p.nombre,p.precio.moneda+" "+p.precio.importe+" · "+p.origen+" · "+p.catalogos.length+" catálogo(s)","Editar",()=>editProd(p)));
+ if(!prods.children.length){const p=document.createElement("p");p.textContent="No hay fichas para mostrar.";prods.append(p);}
+ drawAssociations(Array.from($("associations").querySelectorAll("input:checked"),x=>x.value));
+}
+function editCat(c){editingCat=c?.id??null;$("catalogForm").reset();$("catId").readOnly=!!c;$("catalogTitle").textContent=c?"Editar catálogo":"Nuevo catálogo";if(c){set("catId",c.id);set("catName",c.nombre);set("family",c.familia||"otros");set("catState",c.estado);set("catDesc",c.descripcion);set("catImage",c.imagen);set("catVideo",c.video);}else{set("catState","borrador");set("family","fitocosmetica");}$("catName").focus();}
+function editProd(p){editingProd=p?.id??null;$("productForm").reset();$("prodId").readOnly=!!p;$("deleteProduct").hidden=!p;$("productTitle").textContent=p?"Editar ficha":"Nuevo producto";if(p){set("prodId",p.id);set("prodName",p.nombre);set("prodDesc",p.descripcion);set("prodImage",p.imagen);set("prodCurrency",p.precio.moneda);set("prodPrice",p.precio.importe);set("prodOrigin",p.origen);set("prodAvailability",p.disponibilidad);set("prodDate",p.actualizado);}else{const local=new Date();set("prodDate",local.getFullYear()+"-"+String(local.getMonth()+1).padStart(2,"0")+"-"+String(local.getDate()).padStart(2,"0"));}drawAssociations(p?.catalogos||[]);syncOrigin();$("prodName").focus();}
+function syncOrigin(){const opt=$("prodAvailability").querySelector('option[value="disponible"]');opt.disabled=val("prodOrigin")==="proveedor";if(opt.disabled&&val("prodAvailability")==="disponible")set("prodAvailability","consultar");}
+$("prodOrigin").addEventListener("change",syncOrigin);
+$("catalogForm").addEventListener("submit",ev=>{ev.preventDefault();try{const next=copy(work),c={id:val("catId"),nombre:val("catName"),descripcion:val("catDesc"),tipo:"fichas",estado:val("catState"),destino:null,imagen:val("catImage")||null,video:val("catVideo")||null,familia:val("family")};if(editingCat){const i=next.catalogos.findIndex(x=>x.id===editingCat);next.catalogos[i]=c;}else{if(next.catalogos.some(x=>x.id===c.id))throw Error("El identificador ya existe.");next.catalogos.push(c);}validateWork(next);work=next;draw();editCat(c);show("Catálogo guardado localmente. No se ha publicado.");}catch(e){show(e.message,true);}});
+$("productForm").addEventListener("submit",ev=>{ev.preventDefault();try{const next=copy(work),p={id:val("prodId"),nombre:val("prodName"),descripcion:val("prodDesc"),imagen:val("prodImage")||null,precio:{moneda:val("prodCurrency"),importe:val("prodPrice")},origen:val("prodOrigin"),disponibilidad:val("prodAvailability"),actualizado:val("prodDate"),catalogos:Array.from($("associations").querySelectorAll("input:checked"),x=>x.value)};if(editingProd){const i=next.productos.findIndex(x=>x.id===editingProd);next.productos[i]=p;}else{if(next.productos.some(x=>x.id===p.id))throw Error("El identificador ya existe.");next.productos.push(p);}validateWork(next);work=next;draw();editProd(p);show("Ficha guardada localmente. Una ficha puede pertenecer a varios catálogos.");}catch(e){show(e.message,true);}});
+$("deleteProduct").onclick=()=>{if(!editingProd||!confirm("¿Quitar esta ficha de tu archivo local?"))return;try{const next=copy(work);next.productos=next.productos.filter(p=>p.id!==editingProd);validateWork(next);work=next;draw();editProd();show("Ficha retirada de la copia local.");}catch(e){show("Antes de quitar la última ficha, deja su catálogo en borrador. "+e.message,true);}};
+$("newCatalog").onclick=$("cancelCatalog").onclick=()=>editCat();$("newProduct").onclick=$("cancelProduct").onclick=()=>editProd();
+$("findProduct").addEventListener("input",draw);
+$("save").onclick=()=>{try{validateWork(work);download(work,"Fitocien_Catalogos_Trabajo_Privado.json");show("Copia de trabajo preparada para descargar. Consérvala fuera del repositorio público.");}catch(e){show(e.message,true);}};
+$("export").onclick=()=>{try{const data=project(work);download(data,"datos-publicos.json");show("Proyección preparada: "+data.productos.length+" fichas para revisión. No se ha publicado nada.");}catch(e){show(e.message,true);}};
+$("load").onclick=()=>$("file").click();
+$("file").addEventListener("change",async()=>{const f=$("file").files[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error("El archivo supera 12 MB.");const d=JSON.parse(await f.text());validateWork(d);work=d;editingCat=editingProd=null;draw();editCat();editProd();show("Copia de trabajo cargada.");}catch(e){show("No se pudo abrir: "+e.message,true);}finally{$("file").value="";}});
+draw();editCat();editProd();
+</script></body></html>

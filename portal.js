@@ -202,7 +202,22 @@
       }
       try {
         let url = null;
+        // La configuración pública local evita cualquier lectura de Firebase si ya existe un enlace aprobado.
+        {
+          const controller = new AbortController(); pendingVideo = controller;
+          const timer = setTimeout(() => controller.abort(), 3500);
+          try {
+            const response = await fetch("videos-publicos.json", {method:"GET", cache:"no-cache", signal:controller.signal, credentials:"omit"});
+            if (response.ok) {
+              const published = await response.json();
+              if (published && Object.prototype.hasOwnProperty.call(published, selected)) url = videoUrl(published[selected]);
+            }
+          } catch { /* Se conserva la fuente promocional histórica si hace falta. */ }
+          finally { clearTimeout(timer); if (pendingVideo === controller) pendingVideo = null; }
+        }
+        if (current !== generation) return;
         for (const field of fields) {
+          if (url) break;
           const controller = new AbortController(); pendingVideo = controller;
           const timer = setTimeout(() => controller.abort(), 3500);
           try {
@@ -211,19 +226,6 @@
           } catch { /* continuar únicamente con el alternativo autorizado */ }
           finally { clearTimeout(timer); if (pendingVideo === controller) pendingVideo = null; }
           if (current !== generation) return;
-          if (url) break;
-        }
-        if (!url && !fields.length) {
-          const controller = new AbortController(); pendingVideo = controller;
-          const timer = setTimeout(() => controller.abort(), 3500);
-          try {
-            const response = await fetch(new URL("videos-publicos.json", location.href).href, {method:"GET", cache:"no-cache", signal:controller.signal, credentials:"omit"});
-            if (response.ok) {
-              const published = await response.json();
-              if (published && Object.prototype.hasOwnProperty.call(published, selected)) url = videoUrl(published[selected]);
-            }
-          } catch { /* video pendiente o inaccesible */ }
-          finally { clearTimeout(timer); if (pendingVideo === controller) pendingVideo = null; }
         }
         if (current !== generation) return;
         if (url) { showVideo(url); videoStatus.hidden = true; }
@@ -232,3 +234,4 @@
     });
   }
 })();
+

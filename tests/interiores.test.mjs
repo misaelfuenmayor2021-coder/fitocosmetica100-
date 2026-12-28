@@ -1,0 +1,30 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import {renderInteriores,DEPARTAMENTOS} from "../tools/generar-interiores.mjs";
+const data=JSON.parse(fs.readFileSync(new URL("../catalogos/datos-publicos.json",import.meta.url)));
+const outputs=renderInteriores(data);
+assert.equal(outputs.size,8);
+for(const d of DEPARTAMENTOS){
+ const text=outputs.get(d.file);
+ assert.ok(text.includes('href="https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/'+d.file+'"'));
+ assert.ok(text.includes('data-video-key="'+d.video+'"'));
+ assert.ok(text.includes('id="presentation-stop"'));
+ assert.ok(text.includes('href="./#biblioteca"'));
+ assert.ok(!text.includes("js_core-fito.js"));assert.ok(!text.includes("firebase-app-compat"));
+ assert.ok(!text.includes("cerebro-master.html"));assert.ok(!text.includes("operaciones.html"));
+ assert.ok(!text.includes("<iframe"));assert.ok(!text.includes("firebase-database"));
+}
+assert.ok(outputs.get("perfumeria.html").includes("Barrainteractivadeperfumes/"));
+assert.ok(outputs.get("perfumeria.html").includes("Fraganciasdisponibles-/"));
+assert.ok(outputs.get("construccion-inmobiliaria.html").includes("DMD-Academia-Tecnica/#catalogo"));
+assert.ok(!outputs.get("fitocosmetica.html").includes("fitocosmetica-nuevo/"));
+const sample=structuredClone(data);
+sample.catalogos.push({id:"prueba-interior",nombre:"Prueba <segura>",descripcion:"Datos de prueba",tipo:"fichas",estado:"publicado",destino:null,imagen:null,video:null,familia:"fitocosmetica"});
+sample.productos.push({id:"producto-prueba",nombre:"Prueba",descripcion:"Prueba",imagen:null,precio:{moneda:"USD",importe:"1.20"},origen:"propio",disponibilidad:"consultar",actualizado:"2026-12-27",catalogos:["prueba-interior"]});
+const test=renderInteriores(sample);
+assert.ok(test.get("fitocosmetica.html").includes("catalogos/prueba-interior/"));
+assert.ok(test.get("fitocosmetica.html").includes("Prueba &lt;segura&gt;"));
+assert.ok(!test.get("alimentos.html").includes("catalogos/prueba-interior/"));
+sample.catalogos.at(-1).familia="interno";
+assert.throws(()=>renderInteriores(sample),/valor no admitido/);
+console.log("PASS: ocho URL estables, vínculos oficiales, videos bajo demanda, sin motor ERP, familias y escape HTML.");
