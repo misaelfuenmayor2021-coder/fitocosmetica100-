@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {mergeVideos} from "../tools/importar-videos-publicos.mjs";
+import fs from "node:fs";
+const base=JSON.parse(fs.readFileSync(new URL("../videos-publicos.json",import.meta.url),"utf8"));
+const existing={...base,alimentos:"https://www.youtube.com/watch?v=BBBBBBBBBBB"};
+const copy=JSON.stringify(existing);
+const merged=mergeVideos(existing,{home:"https://www.youtube.com/watch?v=AAAAAAAAAAA"});
+assert.equal(merged.home,"https://www.youtube.com/watch?v=AAAAAAAAAAA");
+assert.equal(merged.alimentos,existing.alimentos);
+assert.equal(merged.modo,"historico");
+assert.equal(JSON.stringify(existing),copy);
+assert.throws(()=>mergeVideos(existing,{config:{}}),/Campo no autorizado/);
+assert.throws(()=>mergeVideos(existing,{home:"https://example.com/x?token=secret"}),/Solo se importan/);
+assert.throws(()=>mergeVideos(existing,{modo:"solo_local"}),/Campo no autorizado/);
+assert.throws(()=>mergeVideos(existing,{home:null}),/Solo se importan/);
+console.log("PASS: combinación de videos revisados, sin borrar enlaces existentes ni aceptar copias internas.");

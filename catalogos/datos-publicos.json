@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "catalogos": [
+    {
+      "id": "perfumes",
+      "nombre": "Perfumería al 100%",
+      "descripcion": "Fragancias, fotografías de frascos y la barra interactiva de perfumes.",
+      "tipo": "enlace",
+      "estado": "publicado",
+      "destino": "https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/",
+      "imagen": "../Fraganciasdisponibles-/visual/fito-cine.webp",
+      "video": null,
+      "familia": "perfumeria"
+    },
+    {
+      "id": "fitocosmetica",
+      "nombre": "Fitocosmética y aceites",
+      "descripcion": "Productos de cuidado personal y propuestas de inspiración botánica.",
+      "tipo": "enlace",
+      "estado": "publicado",
+      "destino": "fitocosmetica.html",
+      "imagen": "../Fraganciasdisponibles-/visual/fito-naturaleza.webp",
+      "video": null,
+      "familia": "fitocosmetica"
+    },
+    {
+      "id": "alimentos",
+      "nombre": "Alimentos, postres y bebidas",
+      "descripcion": "Productos y propuestas de la división de alimentos artesanales.",
+      "tipo": "enlace",
+      "estado": "publicado",
+      "destino": "alimentos.html",
+      "imagen": "visual/alimentos.webp",
+      "video": null,
+      "familia": "alimentos"
+    },
+    {
+      "id": "variedades",
+      "nombre": "Variedades y FitoCuotas",
+      "descripcion": "Productos propios y ofertas de proveedores, con las condiciones de cada catálogo.",
+      "tipo": "enlace",
+      "estado": "publicado",
+      "destino": "multirrubro-fitocuotas.html",
+      "imagen": "visual/variedades.webp",
+      "video": null,
+      "familia": "variedades"
+    },
+    {
+      "id": "fitocosmetica-nuevo",
+      "nombre": "Fitocosmética y aceites",
+      "descripcion": "Nuevo formato de catálogo, preparado para fichas públicas de productos aprobados.",
+      "tipo": "fichas",
+      "estado": "borrador",
+      "destino": null,
+      "imagen": "../Fraganciasdisponibles-/visual/fito-naturaleza.webp",
+      "video": null,
+      "familia": "fitocosmetica"
+    },
+    {
+      "id": "alimentos-nuevo",
+      "nombre": "Alimentos, postres y bebidas",
+      "descripcion": "Nuevo formato de catálogo de alimentos, preparado para productos aprobados.",
+      "tipo": "fichas",
+      "estado": "borrador",
+      "destino": null,
+      "imagen": "visual/alimentos.webp",
+      "video": null,
+      "familia": "alimentos"
+    }
+  ],
+  "productos": []
+}

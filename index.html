@@ -1,472 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fitocosmética, Perfumes, Productos y Servicios al 100% | Catálogo Oficial</title>
-  <meta name="description" content="Fitocosmética, Perfumes, Productos y Servicios al 100%. Perfumería personalizada desde el 5% hasta el 100%, fitocosmética natural, alimentos artesanales, variedades, FitoCuotas, agencia digital IA y división inmobiliaria." />
-  <meta name="keywords" content="Fitocosmética, Perfumes al 100%, perfumería personalizada Venezuela, aceites esenciales, yogures artesanales, FitoCuotas, diseño web IA, Ocumare del Tuy" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-  <!-- Motor Central Compartido -->
-  <script src="js_core-fito.js" onerror="var s=document.createElement('script');s.src='core-fito.js';document.head.appendChild(s);"></script>
-  <style>
-    body {
-      background: radial-gradient(circle at top, #132c1f 0%, #0d1712 52%, #060b09 100%);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    }
-    .hub-card {
-      background: linear-gradient(165deg, rgba(16, 32, 24, 0.94) 0%, rgba(9, 18, 14, 0.97) 100%);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .hub-card:hover {
-      transform: translateY(-3px);
-      border-color: #d4af37;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    }
-    .hub-card-ca {
-      background: linear-gradient(165deg, rgba(13, 27, 49, 0.95) 0%, rgba(8, 16, 30, 0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .hub-card-ca:hover {
-      transform: translateY(-3px);
-      border-color: #38bdf8;
-    }
-    .hub-card-agency {
-      background: linear-gradient(165deg, rgba(34, 20, 62, 0.95) 0%, rgba(14, 18, 36, 0.98) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.4);
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .hub-card-agency:hover {
-      transform: translateY(-3px);
-      border-color: #d4af37;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitocosmética, Perfumes, Productos y Servicios al 100% | Catálogo Oficial</title>
+<meta name="description" content="Fitocosmética, Perfumes, Productos y Servicios al 100%. Perfumería personalizada desde el 5% hasta el 100%, fitocosmética natural, alimentos artesanales, variedades, FitoCuotas, agencia digital IA y división inmobiliaria.">
+<meta name="theme-color" content="#102821">
+<link rel="canonical" href="https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fitocosmética, Perfumes, Productos y Servicios al 100%">
+<meta property="og:description" content="Descubre perfumes a medida, fitocosmética, alimentos artesanales, formación, inmobiliaria y servicios.">
+<meta property="og:url" content="https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/">
+<meta property="og:image" content="https://misaelfuenmayor2021-coder.github.io/fitocosmetica100-/visual/portada-fitocien.webp">
+<link rel="icon" href="visual/emblema-fitocien.webp">
+<link rel="preload" as="image" href="visual/portada-fitocien.webp">
+<link rel="stylesheet" href="portal.css">
+<script defer src="../Fraganciasdisponibles-/referidos.js"></script>
+<script defer src="portal.js"></script>
+<script defer src="integracion-perfumes.js"></script>
+<script defer src="lanzamiento.js"></script>
+<script defer src="visual-motion.js"></script>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- CINTILLO PRELANZAMIENTO (GESTIONADO POR JS_CORE-FITO.JS) -->
-  <div id="fitoPrelaunchBanner" class="bg-[#082315] text-[#d4af37] text-center py-2 px-3 text-xs font-bold border-b border-[#d4af37]/30 sticky top-0 z-50">
-    Sitio en etapa de prelanzamiento / Catálogo informativo — Próximamente apertura oficial
-  </div>
-
-  <!-- ENCABEZADO MATRIZ -->
-  <header class="bg-[#0d1712]/95 backdrop-blur border-b border-[#d4af37]/40 sticky top-[33px] z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <img id="brandLogoHeader" src="" alt="Logo Fitocosmética al 100%" class="w-11 h-11 rounded-full object-cover border-2 border-[#d4af37] bg-black shrink-0" />
-        <div>
-          <span class="text-[10px] uppercase tracking-wider font-extrabold text-emerald-400 block">Ecosistema Comercial y de Servicios</span>
-          <h1 class="text-sm sm:text-lg font-extrabold text-white leading-tight">
-            Fitocosmética, Perfumes, Productos y Servicios al 100%
-          </h1>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2.5">
-        <div class="bg-black/60 border border-[#d4af37]/40 rounded-xl px-3 py-1.5 text-right">
-          <span class="text-[10px] text-gray-400 block">Tasa Oficial BCV</span>
-          <span id="headerBcvDisplay" class="text-xs font-extrabold text-emerald-400">Bs. 1.000,00 / $</span>
-        </div>
-
-        <button type="button" onclick="toggleCartDrawer(true)" class="relative bg-[#0f6b43] hover:bg-emerald-700 text-white font-bold px-3.5 py-2.5 rounded-xl border border-[#d4af37]/50 text-xs flex items-center gap-2 shadow-lg">
-          <i class="fa-solid fa-cart-shopping text-[#d4af37]"></i>
-          <span class="hidden sm:inline">Carrito</span>
-          <span id="hubCartBadge" class="bg-[#d4af37] text-black font-extrabold px-2 py-0.5 rounded-full text-[11px]">0</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- BARRA DE ACCESO DIRECTO A DEPARTAMENTOS -->
-    <nav class="bg-black/55 border-t border-white/10 overflow-x-auto">
-      <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-2 text-xs whitespace-nowrap">
-        <span class="px-3 py-1 rounded-lg bg-[#0f6b43] text-white font-extrabold border border-[#d4af37]/50"><i class="fa-solid fa-house mr-1 text-[#d4af37]"></i>Portal Central</span>
-        <a href="perfumeria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">✨ Perfumería al 100%</a>
-        <a href="fitocosmetica.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🌿 Fitocosmética</a>
-        <a href="alimentos.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🍰 Alimentos y Postres</a>
-        <a href="multirrubro-fitocuotas.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-gray-200 font-semibold">🛍️ Variedades y Cuotas</a>
-        <a href="agencia-digital.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-purple-200 font-semibold">🚀 Agencia Digital & IA</a>
-        <a href="construccion-inmobiliaria.html" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/15 text-sky-200 font-semibold">🏗️ Bienes Raíces y Obras (C.A.)</a>
-      </div>
+<body>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Fitocosmética al 100%, inicio">
+      <img class="brand-corporate" src="visual/logo-fitocosmetica-100.webp" width="960" height="320" alt="Fitocosmética, Perfumes, Productos y Servicios al 100%">
+    </a>
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a href="#perfumeria">Plataformas</a><a href="#catalogos" data-show-directory>Catálogos</a><a href="#servicios" data-show-directory>Servicios y cursos</a><a href="#videos">Videos</a><a href="#alianzas">Alianzas</a>
     </nav>
-  </header>
-
-  <main class="max-w-6xl mx-auto w-full px-4 py-6 flex-grow space-y-8">
-
-    <!-- HERO DE BIENVENIDA + VIDEO OFICIAL -->
-    <section class="rounded-3xl bg-gradient-to-br from-[#143022] via-[#0d1712] to-[#08100c] border border-[#d4af37]/45 p-5 sm:p-8 shadow-2xl">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <span class="inline-flex items-center gap-1.5 bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/40 text-[11px] font-bold px-3 py-1 rounded-full uppercase">
-            <i class="fa-solid fa-crown"></i> Calidad Certificada • Atención Personalizada
-          </span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
-            Todo Nuestro Ecosistema Organizado por Especialidad
-          </h2>
-          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
-            Selecciona el departamento de tu interés: desde alta perfumería personalizada (del 5% al 100% puro) y cosmética botánica, hasta alimentos artesanales frescos, variedades en cuotas, agencia digital con IA y nuestra división aliada de bienes raíces y construcción.
-          </p>
-
-          <div id="advisorBannerBox" class="hidden bg-emerald-950/90 border border-emerald-400/50 rounded-xl px-4 py-2.5 text-xs text-emerald-200">
-            <i class="fa-solid fa-user-check mr-1.5 text-emerald-400"></i> Estás comprando con el acompañamiento de: <b id="advisorNameSpan"></b>
-          </div>
-
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <a href="perfumeria.html" class="bg-[#0f6b43] hover:bg-emerald-700 text-white font-extrabold px-5 py-3 rounded-xl text-xs border border-[#d4af37]/60 shadow-lg">
-              ✨ Crear Mi Perfume al 100%
-            </a>
-            <a id="heroWhatsAppBtn" href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold px-5 py-3 rounded-xl text-xs shadow-lg">
-              <i class="fa-brands fa-whatsapp mr-1.5 text-sm"></i> Atención Directa WhatsApp
-            </a>
-          </div>
+    <a class="header-cta" href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer">Contactar <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="contenido">
+  <div class="hero">
+    <div class="hero-inner wrap">
+      <div class="hero-copy">
+        <span class="prelaunch" data-fitocien-prelaunch><span class="pulse"></span> Próximamente · Vitrina en preparación</span>
+        <h1>Fitocosmética, Perfumes, Productos y Servicios <em>al 100%</em></h1>
+        <p>Elige tu fragancia, crea un perfume a tu medida y descubre un universo de productos, conocimiento y servicios.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#perfumeria">Explorar plataformas <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-glass" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Crear mi perfume <span aria-hidden="true">↗</span></a>
         </div>
-
-        <div class="lg:col-span-5">
-          <div class="bg-black/75 border border-[#d4af37]/45 rounded-2xl p-2.5 shadow-xl">
-            <div class="flex items-center justify-between px-1 pb-2 text-[11px]">
-              <span class="font-bold text-[#d4af37]"><i class="fa-solid fa-circle-play mr-1"></i> Presentación Oficial</span>
-              <span class="text-gray-400">Toca para reproducir</span>
-            </div>
-            <div id="videoContainerHome" class="w-full aspect-video bg-black rounded-xl overflow-hidden flex items-center justify-center border border-white/10">
-              <p class="text-xs text-gray-500 p-4 text-center">Cargando video oficial...</p>
-            </div>
-          </div>
-        </div>
+        <p id="fitoRefStatus" class="ref-status" hidden aria-live="polite"></p>
       </div>
-    </section>
-
-    <!-- BANNER PROMOCIONAL DESTACADO: PUBLICA EN NUESTRA VITRINA -->
-    <section class="rounded-2xl bg-gradient-to-r from-[#2c1d09] via-[#172b1e] to-[#0f2419] border-2 border-[#d4af37] p-4 sm:p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
-      <div class="space-y-1 max-w-2xl">
-        <span class="inline-block bg-[#d4af37] text-black text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
-          📣 Impulsa tus Ventas con Nuestra Red de Aliados
-        </span>
-        <h3 class="text-base sm:text-lg font-extrabold text-white">
-          ¿Tienes un Negocio, Postres, Ropa o Propiedades? Publica Aquí
-        </h3>
-        <p class="text-xs text-gray-200">
-          Activa tu <b>Prueba Gratis por 7 días</b> (hasta 3 productos), contrata el <b>Plan Impulso ($3 por 15 días / $5 por 30 días)</b> o únete como <b>Proveedor Aliado ($0 fijo)</b> y pon a toda nuestra fuerza de ventas a promover tu mercancía.
-        </p>
-      </div>
-      <a href="proveedores.html" class="bg-[#d4af37] hover:bg-amber-400 text-black font-extrabold px-5 py-3 rounded-xl text-xs shadow-lg shrink-0">
-        <i class="fa-solid fa-bullhorn mr-1.5"></i> Publicar Mi Producto Ahora
-      </a>
-    </section>
-
-    <!-- LAS 6 SALAS ESPECIALIZADAS DEL ECOSISTEMA (CERO MEZCLA DE RUBROS) -->
-    <section class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase text-[#d4af37] tracking-wider">Navegación por Rubro</span>
-          <h3 class="text-xl font-extrabold text-white">Explora Nuestras Salas Especializadas</h3>
-        </div>
-        <p class="text-xs text-gray-400">Tu carrito guarda productos y servicios de cualquier sala en un solo pedido.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- 1. PERFUMERÍA AL 100% -->
-        <a href="perfumeria.html" class="hub-card rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="w-11 h-11 rounded-xl bg-emerald-950 border border-[#d4af37]/50 flex items-center justify-center text-xl">✨</span>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-[#d4af37]/20 text-[#d4af37]">5% al 100% Puro</span>
-            </div>
-            <h4 class="text-lg font-extrabold text-white group-hover:text-[#d4af37] transition">Perfumería al 100%</h4>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              Configurador interactivo de fragancias para dama, caballero y unisex, frascos finos, esencias puras y paquetes mayoristas.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold text-emerald-400 pt-2 border-t border-white/10">
-            <span id="statPerfumesCount">Ver carta olfativa</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-
-        <!-- 2. FITOCOSMÉTICA -->
-        <a href="fitocosmetica.html" class="hub-card rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="w-11 h-11 rounded-xl bg-emerald-950 border border-emerald-400/50 flex items-center justify-center text-xl">🌿</span>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">Botánica Natural</span>
-            </div>
-            <h4 class="text-lg font-extrabold text-white group-hover:text-emerald-300 transition">Fitocosmética y Aceites</h4>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              Extractos hidroglicólicos HG, aceites esenciales puros, cremas bio-regeneradoras y activos para el cuidado facial y capilar.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold text-emerald-400 pt-2 border-t border-white/10">
-            <span>Explorar línea natural</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-
-        <!-- 3. ALIMENTOS Y POSTRES -->
-        <a href="alimentos.html" class="hub-card rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="w-11 h-11 rounded-xl bg-amber-950 border border-amber-400/50 flex items-center justify-center text-xl">🍰</span>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">Ambiente Exclusivo</span>
-            </div>
-            <h4 class="text-lg font-extrabold text-white group-hover:text-amber-300 transition">Alimentos, Postres y Bebidas</h4>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              Yogures artesanales, quesillos, postres y bebidas frescas en una sala gastronómica independiente, sin mezcla con otros rubros.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold text-amber-300 pt-2 border-t border-white/10">
-            <span>Entrar al menú fresco</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-
-        <!-- 4. VARIEDADES Y FITOCUOTAS -->
-        <a href="multirrubro-fitocuotas.html" class="hub-card rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="w-11 h-11 rounded-xl bg-emerald-950 border border-[#d4af37]/50 flex items-center justify-center text-xl">🛍️</span>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-[#d4af37]/20 text-[#d4af37]">Planes en Cuotas</span>
-            </div>
-            <h4 class="text-lg font-extrabold text-white group-hover:text-[#d4af37] transition">Variedades y FitoCuotas</h4>
-            <p class="text-xs text-gray-300 leading-relaxed">
-              Catálogo multirrubro, inventario de proveedores aliados y sistema de Apartado FitoCuotas con garantía de cambio de 60 días.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold text-[#d4af37] pt-2 border-t border-white/10">
-            <span>Ver variedades y cuotas</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-
-        <!-- 5. AGENCIA DIGITAL & IMPULSO IA -->
-        <a href="agencia-digital.html" class="hub-card-agency rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="w-11 h-11 rounded-xl bg-purple-950 border border-purple-400/50 flex items-center justify-center text-xl">🚀</span>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-200 border border-purple-400/30">Web • Fotos & Video IA</span>
-            </div>
-            <h4 class="text-lg font-extrabold text-white group-hover:text-purple-200 transition">Agencia Digital & Impulso IA</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Creación de páginas web y catálogos interactivos con tasa BCV, fotografía publicitaria con IA y videos comerciales para impulsar negocios.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold text-purple-300 pt-2 border-t border-white/10">
-            <span>Ver paquetes y ofertas digitales</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-
-        <!-- 6. BIENES RAÍCES, ARQUITECTURA Y OBRAS (COMPAÑÍA ANÓNIMA) -->
-        <a href="construccion-inmobiliaria.html" class="hub-card-ca rounded-2xl p-5 flex flex-col justify-between space-y-4 group">
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="w-11 h-11 rounded-xl bg-sky-950 border border-sky-400/50 flex items-center justify-center text-xl">🏗️</span>
-              <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30">
-                Alianza C.A. (En Desarrollo)
-              </span>
-            </div>
-            <h4 class="text-lg font-extrabold text-white group-hover:text-sky-300 transition">
-              Bienes Raíces y Obras Civiles
-            </h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Vitrina de casas, terrenos, vehículos, planos y remodelaciones (pisos SPC). Operado bajo <strong>Compañía Anónima independiente</strong>.
-            </p>
-          </div>
-          <div class="flex items-center justify-between text-xs font-bold text-sky-300 pt-2 border-t border-white/10">
-            <span>Entrar a División Inmobiliaria</span>
-            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- MÉTODOS DE PAGO OFICIALES -->
-    <section class="rounded-2xl bg-[#0d1712]/90 border border-[#d4af37]/35 p-5 space-y-3">
-      <h3 class="text-base font-extrabold text-[#d4af37]"><i class="fa-solid fa-wallet mr-2"></i>Medios de Pago Habilitados</h3>
-      <div id="hubBankMethodsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
-    </section>
-
-    <!-- ACCESOS A ALIANZAS COMERCIALES, PROVEEDORES Y CONSULTA DE CLIENTES -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <a href="aliados-clientes.html" class="rounded-2xl bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#1d4ed8] border-2 border-sky-400/60 p-5 flex items-center justify-between gap-4 shadow-xl hover:brightness-110 transition">
-        <div class="space-y-1">
-          <span class="text-[10px] font-extrabold uppercase text-amber-300">Red de Comisionistas & Clientes</span>
-          <h4 class="text-base font-extrabold text-white">ALIANZAS COMERCIALES Y CLIENTES</h4>
-          <p class="text-xs text-sky-100">Postúlate como aliado independiente, especialista IA o consulta tu cuenta FitoCuotas.</p>
-        </div>
-        <i class="fa-solid fa-handshake-angle text-3xl text-amber-300 shrink-0"></i>
-      </a>
-
-      <a href="proveedores.html" class="rounded-2xl bg-gradient-to-r from-[#064e3b] to-[#022c22] border-2 border-[#d4af37]/70 p-5 flex items-center justify-between gap-4 shadow-xl hover:brightness-110 transition">
-        <div class="space-y-1">
-          <span class="text-[10px] font-extrabold uppercase text-[#d4af37]">Almacén Externo & Emprendedores</span>
-          <h4 class="text-base font-extrabold text-white">PROVEEDORES Y VITRINA ALIADA</h4>
-          <p class="text-xs text-emerald-100">Integra tus productos, postres o bienes raíces a nuestra vitrina comercial.</p>
-        </div>
-        <i class="fa-solid fa-warehouse text-3xl text-[#d4af37] shrink-0"></i>
-      </a>
-    </section>
-
-    <!-- REDES SOCIALES OFICIALES -->
-    <section class="text-center space-y-3 pt-2">
-      <p class="text-xs font-bold text-gray-400 uppercase tracking-wider">Canales Oficiales de Difusión</p>
-      <div id="hubSocialLinks" class="flex flex-wrap justify-center gap-2.5"></div>
-    </section>
-
-  </main>
-
-  <!-- DRAWER CARRITO COMPARTIDO -->
-  <div id="hubCartModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex justify-end">
-    <div class="bg-[#0d1712] border-l border-[#d4af37]/40 w-full max-w-md h-full flex flex-col p-4">
-      <div class="flex items-center justify-between pb-3 border-b border-white/15">
-        <h3 class="font-extrabold text-white text-base"><i class="fa-solid fa-basket-shopping text-[#d4af37] mr-2"></i>Tu Pedido Global</h3>
-        <button type="button" onclick="toggleCartDrawer(false)" class="bg-white/10 hover:bg-white/20 text-white px-3 py-1 rounded-lg text-xs font-bold">Cerrar</button>
-      </div>
-      <div id="hubCartItemsList" class="flex-grow overflow-y-auto py-3 space-y-2 text-xs"></div>
-      <div class="pt-3 border-t border-white/15 space-y-3">
-        <div class="flex justify-between items-baseline text-xs">
-          <span class="text-gray-400">Total Referencial:</span>
-          <div class="text-right">
-            <span id="hubCartTotalUsd" class="text-lg font-extrabold text-[#d4af37]">$0.00</span>
-            <span id="hubCartTotalBs" class="block text-xs text-emerald-400 font-bold">Bs. 0,00</span>
-          </div>
-        </div>
-        <button type="button" onclick="FitoCore.checkoutCartWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-black font-extrabold py-3 rounded-xl text-xs shadow-lg">
-          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> Enviar Pedido por WhatsApp
-        </button>
-      </div>
+      <span class="hero-caption">Imagen ilustrativa</span>
     </div>
   </div>
-
-  <!-- PIE FISCAL BLINDADO -->
-  <footer id="fitoFiscalFooter" onclick="handleDiscreetAdminEntry()" class="bg-[#060b09] border-t border-[#d4af37]/30 py-4 px-4 text-center text-xs text-gray-400 mt-8 cursor-pointer select-none">
-    © Fitocosmética, Perfumes, Productos y Servicios al 100% — Ocumare del Tuy, Edo. Miranda, Venezuela.
-  </footer>
-
-  <script>
-    let footerTapCounter = 0;
-    let footerTapTimer = null;
-
-    function handleDiscreetAdminEntry() {
-      footerTapCounter++;
-      clearTimeout(footerTapTimer);
-      footerTapTimer = setTimeout(() => { footerTapCounter = 0; }, 1800);
-      if (footerTapCounter >= 5) {
-        footerTapCounter = 0;
-        window.location.href = "cerebro-master.html";
-      }
-    }
-
-    function toggleCartDrawer(open) {
-      const m = document.getElementById("hubCartModal");
-      if (m) m.classList.toggle("hidden", !open);
-    }
-
-    function renderHubView(state, cart, advisor) {
-      const cfg = state.config || {};
-      FitoCore.renderVideoBox("videoContainerHome", cfg.videoHome, "Video Oficial • Fitocosmética, Perfumes, Productos y Servicios al 100%");
-
-      const logoEl = document.getElementById("brandLogoHeader");
-      if (logoEl) {
-        const customLogo = cfg.branding && cfg.branding.logoImg;
-        logoEl.src = customLogo || ("data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><rect width="120" height="120" rx="60" fill="#0d1712"/><circle cx="60" cy="60" r="52" fill="none" stroke="#d4af37" stroke-width="4"/><text x="60" y="66" font-family="serif" font-size="24" font-weight="bold" fill="#d4af37" text-anchor="middle">100%</text></svg>'));
-      }
-
-      const waPhone = FitoCore.getWhatsAppPhone();
-      const heroWa = document.getElementById("heroWhatsAppBtn");
-      if (heroWa) heroWa.href = `https://wa.me/${waPhone}`;
-
-      const advBox = document.getElementById("advisorBannerBox");
-      const advSpan = document.getElementById("advisorNameSpan");
-      if (advBox && advSpan) {
-        if (advisor && advisor.name) {
-          advSpan.textContent = advisor.name;
-          advBox.classList.remove("hidden");
-        } else {
-          advBox.classList.add("hidden");
-        }
-      }
-
-      const perfCount = (state.perfumes || []).length;
-      const statPerf = document.getElementById("statPerfumesCount");
-      if (statPerf && perfCount > 0) {
-        statPerf.textContent = `${perfCount} fragancias disponibles`;
-      }
-
-      const b = cfg.bank || {};
-      const bankGrid = document.getElementById("hubBankMethodsGrid");
-      if (bankGrid) {
-        bankGrid.innerHTML = `
-          <div class="bg-black/50 border border-white/10 rounded-xl p-3">
-            <strong class="text-[#d4af37] block">1. PagoMóvil Banesco (0134)</strong>
-            <span class="text-gray-300">${b.pmPhone || "Consultar"}</span>
-          </div>
-          <div class="bg-black/50 border border-white/10 rounded-xl p-3">
-            <strong class="text-[#d4af37] block">2. Transferencia Bancaria</strong>
-            <span class="text-gray-300">${b.account || "Consultar"}</span>
-          </div>
-          <div class="bg-black/50 border border-white/10 rounded-xl p-3">
-            <strong class="text-[#d4af37] block">3. Binance Pay (USDT)</strong>
-            <span class="text-gray-300">UID: ${b.binanceId || "Consultar"}</span>
-          </div>
-          <div class="bg-black/50 border border-white/10 rounded-xl p-3">
-            <strong class="text-emerald-400 block">4. Divisas y Bolívares</strong>
-            <span class="text-gray-300">Efectivo $ o Bs. a tasa BCV</span>
-          </div>
-        `;
-      }
-
-      const s = cfg.socialLinks || {};
-      const socialEl = document.getElementById("hubSocialLinks");
-      if (socialEl) {
-        const btns = [
-          `<a href="https://wa.me/${waPhone}" target="_blank" rel="noopener noreferrer" class="bg-[#25D366] text-black font-bold px-3.5 py-2 rounded-xl text-xs"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>`
-        ];
-        if (s.youtube) btns.push(`<a href="${s.youtube}" target="_blank" rel="noopener noreferrer" class="bg-red-900/70 border border-red-500/40 text-white font-bold px-3.5 py-2 rounded-xl text-xs"><i class="fa-brands fa-youtube mr-1"></i>YouTube</a>`);
-        if (s.tiktok) btns.push(`<a href="${s.tiktok}" target="_blank" rel="noopener noreferrer" class="bg-white/10 border border-white/20 text-white font-bold px-3.5 py-2 rounded-xl text-xs"><i class="fa-brands fa-tiktok mr-1"></i>TikTok</a>`);
-        if (s.instagram) btns.push(`<a href="${s.instagram}" target="_blank" rel="noopener noreferrer" class="bg-pink-950/70 border border-pink-500/40 text-pink-200 font-bold px-3.5 py-2 rounded-xl text-xs"><i class="fa-brands fa-instagram mr-1"></i>Instagram</a>`);
-        if (s.facebook) btns.push(`<a href="${s.facebook}" target="_blank" rel="noopener noreferrer" class="bg-blue-950/70 border border-blue-500/40 text-blue-200 font-bold px-3.5 py-2 rounded-xl text-xs"><i class="fa-brands fa-facebook-f mr-1"></i>Facebook</a>`);
-        socialEl.innerHTML = btns.join("");
-      }
-
-      const badge = document.getElementById("hubCartBadge");
-      if (badge) badge.textContent = cart.reduce((sum, x) => sum + (Number(x.qtyUnits) || 1), 0);
-
-      const listEl = document.getElementById("hubCartItemsList");
-      if (listEl) {
-        listEl.innerHTML = cart.length
-          ? cart.map((c, idx) => `
-              <div class="bg-black/60 border border-white/10 rounded-xl p-2.5 flex justify-between items-center gap-2">
-                <div>
-                  <span class="text-[10px] font-bold text-[#d4af37] uppercase">[${c.dept}]</span>
-                  <p class="font-bold text-white">${c.name}</p>
-                  <span class="text-[11px] text-gray-400">${c.detail} • $${Number(c.usd).toFixed(2)}</span>
+  <div class="wrap">
+    <section id="perfumeria" class="section">
+      <div class="section-heading feature-heading"><div><h2>Elige tu plataforma</h2><p>Accede directamente a nuestras experiencias de perfumería, formación y servicios.</p></div><a class="text-link" href="#biblioteca">Ver todo el portal <span aria-hidden="true">↓</span></a></div>
+      <div class="platform-grid" aria-label="Accesos directos a las plataformas existentes">
+        <a class="platform-card" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/">
+          <img src="../Fraganciasdisponibles-/visual/fito-naturaleza.webp" width="760" height="428" loading="lazy" alt="Composición ilustrativa de fragancias y naturaleza">
+          <div class="platform-content"><h3>Catálogo de perfumes</h3><p>Fragancias y frascos.</p><span class="platform-cta">Explorar catálogo <span aria-hidden="true">↗</span></span></div>
+        </a>
+        <a class="platform-card calc-platform" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">
+          <img src="../Fraganciasdisponibles-/visual/fito-cine.webp" width="760" height="428" loading="lazy" alt="Imagen ilustrativa de la experiencia interactiva de perfumes">
+          <div class="platform-content"><h3>Barra interactiva</h3><p>Crea tu perfume a tu medida.</p><span class="platform-cta">Abrir calculadora <span aria-hidden="true">↗</span></span></div>
+        </a>
+        <a class="platform-card academy-platform" href="https://misaelfuenmayor2021-coder.github.io/DMD-Academia-Tecnica/#catalogo">
+          <img src="../DMD-Academia-Tecnica/assets/campus.webp" width="760" height="428" loading="lazy" alt="Imagen de presentación de DMD Academia Técnica">
+          <div class="platform-content"><h3>DMD Educativa</h3><p>Formación y cursos técnicos.</p><span class="platform-cta">Explorar cursos <span aria-hidden="true">↗</span></span></div>
+        </a>
+        <a class="platform-card dmd-platform legacy" href="construccion-inmobiliaria.html">
+          <img src="../DMD-Proyecta360/hero.webp" width="760" height="428" loading="lazy" alt="Imagen ilustrativa de arquitectura y construcción de DMD">
+          <div class="platform-content"><h3>DMD Construcción</h3><p>Construcción e inmobiliaria.</p><span class="platform-cta">Conocer servicios <span aria-hidden="true">↗</span></span></div>
+        </a>
+      </div>
+      <div class="perfume-scene" data-visual-reveal>
+        <img src="visual/identidad-perfumes.webp" alt="Frascos de perfume en tonos esmeralda y dorado, imagen ilustrativa" width="1536" height="864" loading="lazy" decoding="async">
+        <div class="perfume-scene-copy"><h3>Tu perfume, a tu medida</h3><p>Combina tu fragancia favorita con el frasco y la concentración que prefieras.</p><a class="btn btn-gold" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Crear mi perfume ↗</a></div>
+      </div>
+      <!-- INICIO SELECTOR PERFUMES -->
+<section class="perfume-selector" id="buscar-perfume" data-perfume-browser data-catalogo="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" data-calculadora="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" aria-labelledby="buscar-perfume-titulo">
+  <div class="selector-copy"><h3 id="buscar-perfume-titulo">Encuentra tu fragancia</h3><p>Busca directamente en nuestro catálogo original. Elige una referencia y continúa en la barra interactiva.</p></div>
+  <form class="selector-form" data-perfume-form><label for="fito-perfume-search">Nombre o marca de perfume</label><div class="selector-input"><input id="fito-perfume-search" name="fragancia" type="search" placeholder="Ej. Carolina Herrera, Lattafa…" autocomplete="off" maxlength="120"><button class="btn btn-gold" type="submit">Buscar</button></div></form>
+  <p class="selector-status" data-perfume-status role="status" aria-live="polite"></p><div class="selector-results" data-perfume-results></div>
+  <div class="selector-links"><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/">Abrir catálogo completo ↗</a><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/">Ir a la barra interactiva ↗</a></div>
+  <noscript><p>Abre el catálogo completo para consultar las fragancias.</p></noscript>
+</section>
+<!-- FIN SELECTOR PERFUMES -->
+      <a class="layering-promo" href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/#layering"><img src="visual/identidad-perfumes.webp" width="1536" height="864" alt="Frascos de perfumes en tonos esmeralda y dorado" loading="lazy"><div><h3>Layering · Crea tu firma olfativa</h3><p>Elige dos o tres fragancias disponibles, selecciona tu frasco y ajusta la concentración, con precio en dólares y bolívares.</p><span class="btn btn-gold">Explorar layering ↗</span></div></a>
+      <div class="bottle-panel">
+        <div class="bottle-intro"><h3>Explora los envases</h3><p>Modelos de referencia del catálogo existente. Consulta allí los precios y la disponibilidad.</p><a class="text-link" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/">Ver todos los frascos <span aria-hidden="true">↗</span></a></div>
+        <div id="bottle-gallery" class="bottle-gallery" aria-label="Modelos de frascos de referencia">
+          <figure class="bottle"><img src="../Fraganciasdisponibles-/spray-3ml.webp" alt="Spray plástico 3 ml" width="160" height="160" loading="lazy"><figcaption>Spray 3 ml</figcaption></figure>
+          <figure class="bottle"><img src="../Fraganciasdisponibles-/rollon-9ml-estudio.webp" alt="Roll-on plástico 9 ml" width="160" height="160" loading="lazy"><figcaption>Roll-on 9 ml</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="biblioteca" class="section library-section">
+      <div class="section-heading">
+        <div><h2>Explora productos y servicios</h2><p>Encuentra el producto, servicio o área que necesitas.</p></div>
+        <div class="search-wrap"><label for="library-search">Buscar departamento</label><input type="search" id="library-search" placeholder="Ej. alimentos, DMD, aceites…" autocomplete="off"></div>
+      </div>
+      <div class="filter-row" aria-label="Filtrar departamentos">
+        <button type="button" class="filter active" data-filter="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filter" data-filter="productos" aria-pressed="false">Productos</button>
+        <button type="button" class="filter" data-filter="servicios" aria-pressed="false">Servicios</button>
+        <button type="button" class="filter" data-filter="formacion" aria-pressed="false">Formación</button>
+        <button type="button" class="filter" data-filter="alianzas" aria-pressed="false">Alianzas</button>
+      </div>
+      <p id="library-result" class="sr-only" aria-live="polite"></p>
+      <div id="department-grid" class="directory">
+      <section id="catalogos" class="directory-group" data-directory-group>
+        <div class="directory-heading catalogue-directory-heading"><div><h3>Catálogos de productos</h3><p>Explora por familia de productos. La perfumería conserva su propia experiencia interactiva.</p></div><a class="btn btn-glass legacy" href="catalogos/">Ver todos los catálogos ↗</a></div>
+        <div class="department-grid">
+        <article class="department d-perfume" data-group="productos" data-search="perfume perfumería fragancias colonias frascos envases esencias barra interactiva calculadora">
+          <img class="department-visual" src="../Fraganciasdisponibles-/visual/fito-cine.webp" width="836" height="470" loading="lazy" alt="Perfumería, imagen ilustrativa"><div class="department-body"><span class="category">Productos</span><h4>Perfumería al 100%</h4><p>Consulta fragancias y envases o crea tu perfume en la barra interactiva.</p><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="department-link">Catálogo de perfumes <span aria-hidden="true">↗</span></a><a href="https://misaelfuenmayor2021-coder.github.io/Barrainteractivadeperfumes/" class="department-link">Calculadora <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="perfumeria">▶ Video explicativo</button></div>
+        </article>
+        <article class="department d-botanica" data-group="productos" data-search="fitocosmética aceites esenciales cuidado personal productos naturales botánica">
+          <img class="department-visual" src="../Fraganciasdisponibles-/visual/fito-naturaleza.webp" width="836" height="470" loading="lazy" alt="Naturaleza y fitocosmética, imagen ilustrativa"><div class="department-body"><span class="category">Productos</span><h4>Fitocosmética y aceites</h4><p>Cuidado personal, aceites esenciales y productos de inspiración botánica.</p><a href="fitocosmetica.html" class="department-link legacy">Explorar fitocosmética <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="fitocosmetica">▶ Video explicativo</button></div>
+        </article>
+        <article class="department d-food" data-group="productos" data-search="alimentos postres bebidas yogur gastronomía artesanales">
+          <img class="department-visual" src="visual/alimentos.webp" width="836" height="470" loading="lazy" alt="Alimentos artesanales, imagen ilustrativa"><div class="department-body"><span class="category">Productos</span><h4>Alimentos, postres y bebidas</h4><p>Descubre las propuestas artesanales de nuestra división de alimentos.</p><a href="alimentos.html" class="department-link legacy">Ver alimentos <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="alimentos">▶ Video explicativo</button></div>
+        </article>
+        <article class="department d-variedad" data-group="productos" data-search="variedades multirrubro fitocuotas artículos comercio apartado catálogo">
+          <img class="department-visual" src="visual/variedades.webp" width="836" height="470" loading="lazy" alt="Variedades para el hogar, imagen ilustrativa"><div class="department-body"><span class="category">Productos</span><h4>Variedades y FitoCuotas</h4><p>Descubre variedades, productos propios y ofertas de proveedores. Consulta la disponibilidad y las condiciones de compra en su catálogo.</p><a href="multirrubro-fitocuotas.html" class="department-link legacy">Ver variedades <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="catalogos">▶ Video explicativo</button></div>
+        </article>
                 </div>
-                <button type="button" onclick="FitoCore.removeFromCart(${idx})" class="bg-red-900/70 hover:bg-red-800 text-white px-2.5 py-1.5 rounded-lg text-[11px]">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
-              </div>
-            `).join("")
-          : `<p class="text-gray-500 text-center py-8">Tu carrito está vacío. Explora cualquiera de nuestras salas para agregar productos.</p>`;
-      }
-
-      const totUsd = cart.reduce((sum, x) => sum + (Number(x.usd) || 0), 0);
-      const totBs = cart.reduce((sum, x) => sum + (Number(x.bs) || 0), 0);
-      document.getElementById("hubCartTotalUsd").textContent = `$${totUsd.toFixed(2)}`;
-      document.getElementById("hubCartTotalBs").textContent = `Bs. ${FitoCore.formatBs(totBs)}`;
-    }
-
-    function bootHub() {
-      if (window.FitoCore) {
-        FitoCore.onStateReady(renderHubView);
-      } else {
-        setTimeout(bootHub, 100);
-      }
-    }
-    window.addEventListener("load", bootHub);
-  </script>
+      </section>
+      <section id="servicios" class="directory-group" data-directory-group>
+        <div class="directory-heading"><h3>Servicios y formación</h3><p>Accede a cada plataforma especializada.</p></div>
+        <div class="department-grid">
+        <article class="department d-dmd" data-group="servicios" data-search="dmd construcción inmobiliaria arquitectura ingeniería obras bienes raíces">
+          <img class="department-visual" src="../DMD-Proyecta360/hero.webp" width="836" height="470" loading="lazy" alt="Imagen ilustrativa de diseño arquitectónico y construcción de DMD"><div class="department-body"><span class="category">Servicios</span><h4>DMD Construcción e Inmobiliaria</h4><p>Consulta servicios de arquitectura, ingeniería, construcción y bienes raíces.</p><a href="construccion-inmobiliaria.html" class="department-link legacy">Conocer servicios <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="construccion">▶ Video explicativo</button></div>
+        </article>
+        <article class="department d-academy" data-group="formacion" data-search="dmd academia educativa cursos aprender formación técnica">
+          <img class="department-visual" src="../DMD-Academia-Tecnica/assets/campus.webp" width="836" height="470" loading="lazy" alt="Imagen ilustrativa de la academia DMD"><div class="department-body"><span class="category">Formación</span><h4>DMD Academia Técnica</h4><p>Explora las áreas de formación y los cursos de la academia.</p><a href="https://misaelfuenmayor2021-coder.github.io/DMD-Academia-Tecnica/#catalogo" class="department-link">Consultar catálogo de cursos <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="cursos">▶ Video explicativo</button></div>
+        </article>
+        <article class="department d-digital" data-group="servicios" data-search="agencia digital tecnología inteligencia artificial ia sitios web fotos videos diseño">
+          <img class="department-visual" src="visual/agencia.webp" width="836" height="471" loading="lazy" alt="Servicios creativos digitales, imagen ilustrativa"><div class="department-body"><span class="category">Servicios</span><h4>Agencia digital &amp; Impulso IA</h4><p>Conoce las opciones de diseño, contenido visual y servicios tecnológicos.</p><a href="agencia-digital.html" class="department-link legacy">Ver agencia digital <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="agencia">▶ Video explicativo</button></div>
+        </article>
+                </div>
+      </section>
+      <section id="comercial" class="directory-group" data-directory-group>
+        <div class="directory-heading"><h3>Alianzas comerciales</h3><p>Promoción, proveedores y publicación de productos.</p></div>
+        <div class="department-grid">
+        <article class="department d-promoters" data-group="alianzas" data-search="promotores afiliados difusores comisionistas aliados comerciales clientes referidos">
+          <img class="department-visual" src="visual/vende-con-nosotros.webp" width="1536" height="837" loading="lazy" alt="Vende con nosotros, promoción comercial"><div class="department-body"><span class="category">Alianzas</span><h4>Promotores y aliados</h4><p>Conoce el programa de promotores de perfumería y el portal de aliados comerciales.</p><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="department-link">Promueve perfumería <span aria-hidden="true">↗</span></a><a href="aliados-clientes.html" class="department-link legacy">Portal de aliados <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="aliados">▶ Video explicativo</button></div>
+        </article>
+        <article class="department d-suppliers" data-group="alianzas" data-search="proveedores vitrina publicación productos consignación negocios">
+          <img class="department-visual" src="visual/variedades.webp" width="836" height="470" loading="lazy" alt="Variedades y productos de proveedores, imagen ilustrativa"><div class="department-body"><span class="category">Alianzas</span><h4>Proveedores y vitrina</h4><p>Consulta las opciones para presentar tus productos y servicios en nuestra vitrina.</p><a href="proveedores.html" class="department-link legacy">Conocer opciones <span aria-hidden="true">↗</span></a><button type="button" class="module-video" data-video-module="proveedores">▶ Video explicativo</button></div>
+        </article>
+        </div>
+      </section>
+      </div>
+      <p id="library-empty" class="empty" hidden>No encontramos un departamento con esa búsqueda. Prueba otro término.</p>
+    </section>
+    <section id="formulacion" class="section formulation-section" aria-labelledby="formulacion-title">
+      <div class="formulation-scene" data-visual-reveal>
+        <figure class="formulation-image"><img src="visual/laboratorio-concepto.webp" width="858" height="1536" loading="lazy" decoding="async" alt="Instrumental de formulación y laboratorio, imagen ilustrativa"><figcaption>Imagen ilustrativa</figcaption></figure>
+        <div class="formulation-copy"><h2 id="formulacion-title">Fitocosmética y formulación</h2><p>Explora la línea de cuidado personal, aceites esenciales y productos de inspiración botánica.</p>
+          <div class="formulation-actions"><a class="btn btn-gold legacy" href="fitocosmetica.html">Conocer fitocosmética ↗</a><button class="module-video" type="button" data-video-module="fitocosmetica">▶ Video explicativo</button></div>
+          <div class="brand-story"><img src="visual/etiqueta-fitocien.webp" width="600" height="600" loading="lazy" decoding="async" alt="Etiqueta Fitocosmética, Perfumes, Productos y Servicios al 100%"><div><h3>Nuestra identidad</h3><p>Un emblema que reúne la naturaleza, la perfumería y todos nuestros productos y servicios.</p></div></div>
+        </div>
+      </div>
+    </section>
+    <section id="videos" class="section video-section">
+      <div class="video-panel">
+        <div class="video-copy"><h2>Conoce nuestra plataforma en video</h2><p>Descubre las presentaciones y explicaciones de cada división.</p></div>
+        <div class="video-controls"><label for="video-module">Selecciona una presentación</label>
+          <select id="video-module">
+            <option value="home">Presentación general</option>
+            <option value="perfumeria">Perfumería y layering</option>
+            <option value="frascos">Frascos y envases</option>
+            <option value="insumos">Insumos de perfumería</option>
+            <option value="mayor">Perfumería al mayor</option>
+            <option value="fitocosmetica">Fitocosmética</option>
+            <option value="alimentos">Alimentos y postres</option>
+            <option value="catalogos">Catálogos y FitoCuotas</option>
+            <option value="cursos">Cursos y formación · DMD Academia</option>
+            <option value="construccion">DMD Construcción e Inmobiliaria</option>
+            <option value="agencia">Agencia digital</option>
+            <option value="aliados">Aliados comerciales</option>
+            <option value="proveedores">Proveedores y vitrina</option>
+          </select>
+          <div class="video-actions"><button type="button" id="video-open" class="btn btn-gold">Ver video <span aria-hidden="true">▶</span></button><button type="button" id="video-stop" class="btn btn-glass">Detener <span aria-hidden="true">■</span></button></div>
+        </div>
+        <p id="video-status" class="video-status" role="status" hidden></p>
+        <div id="video-player" class="video-player" hidden></div>
+      </div>
+    </section>
+    <section id="alianzas" class="section allies">
+      <div class="allies-copy">
+        <h2>Crece con nosotros</h2><p>Explora las oportunidades para promover, ofrecer servicios y publicar productos dentro del ecosistema Fitocosmética al 100%.</p>
+        <div class="alliance-scenes" data-visual-reveal>
+          <a class="alliance-scene" href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/"><img src="visual/vende-con-nosotros.webp" width="1536" height="837" loading="lazy" decoding="async" alt="Vende con nosotros, tu éxito, nuestro compromiso"><span>Conocer el programa de promotores ↗</span></a>
+          <a class="alliance-scene alliance-work" href="https://wa.me/584164030696?text=Hola%2C%20quisiera%20consultar%20oportunidades%20de%20colaboraci%C3%B3n%20en%20Fitocosmética al 100%." target="_blank" rel="noopener noreferrer"><img src="visual/trabaja-con-nosotros.webp" width="1536" height="838" loading="lazy" decoding="async" alt="Trabaja con nosotros"><span>Consultar oportunidades de colaboración ↗</span></a>
+        </div>
+        <div class="ally-actions"><a href="https://misaelfuenmayor2021-coder.github.io/Fraganciasdisponibles-/" class="btn btn-gold">Programa de promotores <span aria-hidden="true">↗</span></a><a href="proveedores.html" class="btn btn-glass legacy">Proveedores y vitrina <span aria-hidden="true">↗</span></a><a href="aliados-clientes.html" class="btn btn-glass legacy">Aliados comerciales y clientes <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><strong>FITOCOSMÉTICA AL 100%</strong><p>Fitocosmética, Perfumes, Productos y Servicios al 100%.</p><small><span data-fitocien-prelaunch>Vitrina en preparación. </span>Imágenes ilustrativas; consulta condiciones, disponibilidad y precios en cada unidad comercial.</small></div><a href="https://wa.me/584164030696" target="_blank" rel="noopener noreferrer">Atención y consultas ↗</a><a href="#contenido">Volver arriba ↑</a></div></footer>
 </body>
 </html>
+
