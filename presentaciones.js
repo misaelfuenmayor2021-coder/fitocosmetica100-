@@ -65,7 +65,7 @@
    const published=await read("videos-publicos.json",active);
    if(active!==sequence)return;
    if(published&&Object.prototype.hasOwnProperty.call(published,key))media=parse(published[key]);
-   const allowLegacy=!!published&&published.modo==="historico";
+   const allowLegacy=!!published&&published.modo==="historico"&&published[key]!==false;
    for(const field of fields[key]){
     if(media||!allowLegacy)break;media=parse(await read(endpoint+field+".json",active));if(active!==sequence)return;
    }
