@@ -125,7 +125,7 @@ function header(page, prefix, canonical, draft=false) {
 <title>${e(page.library?"Catálogos de productos":page.nombre)} | Fitocosmética al 100%</title><meta name="description" content="${e(page.descripcion)}">
 <meta name="theme-color" content="#102821">${draft?'<meta name="robots" content="noindex,nofollow">':'<link rel="canonical" href="'+e(canonical)+'">'}
 <link rel="stylesheet" href="${prefix}portal.css"><link rel="stylesheet" href="${prefix}catalogos/catalogos.css">
-<script defer src="${prefix}../Fraganciasdisponibles-/referidos.js"></script><script defer src="${prefix}catalogos/catalogos.js"></script></head>
+<script defer src="${prefix}../Fraganciasdisponibles-/referidos.js"></script><script defer src="${prefix}catalogos/catalogos.js"></script><script defer src="${prefix}master-acceso.js?v=1"></script><script defer src="${prefix}catalogos/dinamicos.js?v=1"></script><script defer src="${prefix}../Fraganciasdisponibles-/estadisticas.js?v=6" data-app="catalogos"></script></head>
 <body class="catalogue-page"><a href="#contenido" class="skip">Ir al contenido</a><header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="${prefix}" aria-label="Volver al portal principal"><img class="brand-corporate" src="${prefix}visual/logo-fitocosmetica-100.webp" width="960" height="320" alt="Fitocosmética, Perfumes, Productos y Servicios al 100%"></a>
 <nav class="catalogue-nav" aria-label="Navegación"><a href="${prefix}#biblioteca">Biblioteca</a><a href="${prefix}catalogos/">Catálogos</a><a href="${prefix}#servicios">Servicios y cursos</a></nav></div></header><main class="wrap" id="contenido">
