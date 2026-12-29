@@ -211,7 +211,7 @@
             if (response.ok) {
               const published = await response.json();
               if (published && typeof published === "object") {
-                allowLegacy = published.modo === "historico";
+                allowLegacy = published.modo === "historico" && published[selected] !== false;
                 if (Object.prototype.hasOwnProperty.call(published, selected)) url = videoUrl(published[selected]);
               }
             }
